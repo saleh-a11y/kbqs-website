@@ -3,7 +3,7 @@
 
 Edit the content here, then run:  python3 build.py
 """
-import json, html, os, urllib.parse
+import json, html, os, urllib.parse, hashlib
 
 SITE = "https://www.kbqs.co.za"
 PHONE, PHONE_INTL = "082 321 3329", "+27823213329"
@@ -282,6 +282,21 @@ def org_jsonld():
     }, ensure_ascii=False)
 
 
+_VER = None
+
+
+def ver():
+    """Short fingerprint of the styles, script and data, so browsers never mix old and new files."""
+    global _VER
+    if _VER is None:
+        h = hashlib.sha1()
+        for f in ("assets/site.css", "assets/site.js"):
+            h.update(open(os.path.join(ROOT, f), "rb").read())
+        h.update(json.dumps({"towns": TOWNS, "cats": CATS, "projects": P}).encode())
+        _VER = h.hexdigest()[:8]
+    return _VER
+
+
 def head(title, desc, path, extra=""):
     canon = SITE + "/" + ("" if path == "index.html" else path)
     return f"""<!doctype html>
@@ -303,7 +318,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-{extra}<link rel="stylesheet" href="assets/site.css">
+{extra}<link rel="stylesheet" href="assets/site.css?v={ver()}">
 <script type="application/ld+json">{org_jsonld()}</script>
 </head>
 """
@@ -396,7 +411,7 @@ def footer(wa_text="Hi Nawaaz, I found you on your website."):
 
 def scripts(leaflet=False):
     lf = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n' if leaflet else ""
-    return f'{lf}<script src="assets/data.js"></script>\n<script src="assets/site.js"></script>\n</body>\n</html>\n'
+    return f'{lf}<script src="assets/data.js?v={ver()}"></script>\n<script src="assets/site.js?v={ver()}"></script>\n</body>\n</html>\n'
 
 
 def page(path, title, desc, body, body_class="", wa_text="Hi Nawaaz, I found you on your website.", leaflet=False):
@@ -500,22 +515,22 @@ def qs_band():
 
 
 ENTRIES = [
-    ("Fix it", "Something leaking, broken or worn out, at home or at work.", "photo-1676210134190-3f2c0d5cf58d",
-     ["plumbing", "electrical", "waterproofing-roofing", "maintenance-repairs", "commercial-complexes"]),
-    ("Renovate", "Change or add to what you have: kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
-     ["renovations-extensions"]),
-    ("Build turnkey", "A new house, warehouse, school or masjid, from plans to handover.", "photo-1767926190150-219df0f0640f",
-     ["new-builds-turnkey"]),
-    ("Cost and manage it", "Quantity surveying and project management for your own project.", "photo-1503387837-b154d5074bd2",
-     ["qs-project-management"]),
+    ("Fix it", "Leaks, burst pipes, faults and repairs.", "photo-1676210134190-3f2c0d5cf58d",
+     [("plumbing", "Plumbing"), ("electrical", "Electrical"), ("waterproofing-roofing", "Roofing"), ("maintenance-repairs", "Repairs"), ("commercial-complexes", "Complexes")]),
+    ("Renovate", "Kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
+     [("renovations-extensions", "Renovations and extensions")]),
+    ("Build turnkey", "Plans, approval, costing, building and handover, by one team.", "photo-1767926190150-219df0f0640f",
+     [("new-builds-turnkey", "New builds")]),
+    ("Cost and manage it", "Bills of quantities, estimates, payment certificates and project management.", "photo-1503387837-b154d5074bd2",
+     [("qs-project-management", "QS and project management")]),
 ]
 
 
 def entry_cards():
     out = []
     for title, text, photo, slugs in ENTRIES:
-        links = "".join(f'<li><a href="{k}.html">{e(SVC[k]["short"])}{icon("chevr")}</a></li>' for k in slugs)
-        out.append(f'''<div class="entry"><div class="entry-photo" style="background-image:url('{img(photo, 900)}')"></div><div class="entry-body"><h3>{e(title)}</h3><p>{e(text)}</p><ul class="entry-links">{links}</ul></div></div>''')
+        links = "".join(f'<li><a href="{k}.html" title="{e(SVC[k]["short"])}">{e(label)}{icon("chevr")}</a></li>' for k, label in slugs)
+        out.append(f'''<div class="entry" style="background-image:url('{img(photo, 1000)}')"><div><h3>{e(title)}</h3><p>{e(text)}</p><ul class="entry-links">{links}</ul></div></div>''')
     return "".join(out)
 
 
