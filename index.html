@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bismilla &amp; Associates | Turnkey Construction &amp; Maintenance</title>
+<meta name="description" content="Bismilla &amp; Associates: turnkey construction and maintenance, from plans to handover. Architecture, quantity surveying, project management, construction and maintenance under one roof. In South Africa's built environment since 1965.">
+<meta property="og:title" content="Bismilla &amp; Associates | Turnkey Construction &amp; Maintenance">
+<meta property="og:description" content="From plans to handover, one team handles it all. Call or WhatsApp 082 321 3329.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#804080;--purple-dark:#6A336A;--blue:#5BC0DE;--yellow:#F3D841;--ink:#1F1A24;--muted:#4A4350;--line:#E8E2EA;--soft:#F6F3F7;--night:#2E1A33}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:Montserrat,system-ui,sans-serif}
+a{color:var(--purple)}a:hover{color:var(--purple-dark)}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{margin:0 0 12px;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--purple)}
+.h2{margin:0;font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.15}
+.lead{margin:20px 0 0;font-size:18px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--purple);cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--purple);color:#fff}.btn-primary:hover{background:var(--purple-dark);color:#fff}
+.btn-ghost{background:#fff;color:var(--purple)}.btn-ghost:hover{background:var(--soft)}
+.blueprint{background-color:var(--soft);background-image:linear-gradient(rgba(128,64,128,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(128,64,128,.07) 1px,transparent 1px);background-size:32px 32px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* header */
+.site-header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;display:block}
+.brand span{font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em;color:var(--purple)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:15px;font-weight:500}
+.nav a.link{color:var(--ink);text-decoration:none}.nav a.link:hover{color:var(--purple)}
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:80px;padding-bottom:80px}
+.hero-text{flex:1 1 480px;min-width:0}
+.hero h1{margin:0;font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+.hero .lead{font-size:19px;max-width:560px;margin-top:24px}
+.actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px}
+.since{margin:26px 0 0;font-size:15px;color:var(--muted)}
+.steps{flex:1 1 380px;min-width:0;background:var(--purple);color:#fff;border-radius:12px;padding:34px}
+.steps p{margin:0 0 20px;font-family:Montserrat,sans-serif;font-weight:700;font-size:20px}
+.steps ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.steps li{display:flex;gap:16px}
+.steps li b.n{font-family:Montserrat,sans-serif;font-weight:800;color:var(--yellow);min-width:28px}
+/* strip */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;padding-top:34px;padding-bottom:34px}
+.strip .big{margin:0;font-family:Montserrat,sans-serif;font-size:30px;font-weight:800}
+.strip .small{margin:4px 0 0;color:#D9D3DD}
+/* services */
+.section{padding:88px 0}
+.cards{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:10px;padding:28px;background:#fff}
+.card svg{width:36px;height:36px;stroke:var(--purple)}
+.card h3{margin:16px 0 8px;font-size:20px;font-weight:700}
+.card p{margin:0;color:var(--muted)}
+/* sectors */
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.split>div,.split>ul{flex:1 1 400px;min-width:0}
+.chips{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.chips li{background:#fff;border:1px solid #D9CFDC;border-radius:999px;padding:12px 22px;font-weight:600}
+/* about */
+.about{align-items:center}
+.about .logo-col{flex:1 1 280px;display:flex;justify-content:center}
+.about .logo-col img{width:100%;max-width:320px;height:auto}
+.about .text-col{flex:2 1 480px}
+/* contact */
+.contact{background:var(--night);color:#fff}
+.contact .eyebrow{color:var(--yellow)}
+.contact .lead{color:#D9D3DD}
+.label{margin:26px 0 0;font-size:14px;letter-spacing:.12em;font-weight:600;color:#D9D3DD}
+.person{margin:4px 0 0;font-family:Montserrat,sans-serif;font-size:22px;font-weight:700}
+.phone{display:inline-block;margin-top:2px;font-family:Montserrat,sans-serif;font-size:34px;font-weight:800;color:var(--yellow);text-decoration:none}
+.phone:hover{color:#fff}
+.contact a.mail{font-size:20px;color:#fff}
+form.enquiry{background:#fff;color:var(--ink);border-radius:12px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field textarea{font:inherit;padding:12px 14px;border:1px solid #BDB3C2;border-radius:6px;min-height:46px;width:100%}
+.field textarea{resize:vertical}
+.form-note{margin:0;font-size:14px;color:var(--muted)}
+/* footer */
+.site-footer{background:var(--ink);color:#D9D3DD}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:36px;padding-bottom:36px}
+.site-footer .brandline{display:flex;align-items:center;gap:14px}
+.site-footer img{width:46px;height:46px;display:block}
+.site-footer p{margin:0}
+.site-footer .name{font-family:Montserrat,sans-serif;font-weight:800;color:#fff;letter-spacing:.02em}
+.site-footer .small{font-size:14px}
+@media (max-width:640px){
+ .site-header{position:static}
+ .hero .wrap{padding-top:48px;padding-bottom:56px}
+ .section{padding:64px 0}
+ .phone{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="48" height="48"><span>BISMILLA &amp; ASSOCIATES</span></a>
+  <nav class="nav" aria-label="Main">
+   <a class="link" href="#services">Services</a>
+   <a class="link" href="#sectors">Sectors</a>
+   <a class="link" href="#about">About</a>
+   <a class="link" href="#contact">Contact</a>
+   <a class="btn btn-primary" href="tel:+27823213329">Call 082 321 3329</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero blueprint">
+ <div class="wrap">
+  <div class="hero-text">
+   <p class="eyebrow">TURNKEY CONSTRUCTION &amp; MAINTENANCE</p>
+   <h1>From plans to handover, one team handles it all.</h1>
+   <p class="lead">We design, cost, manage, build and maintain. You deal with one company and one contact, from the first drawing to the day you get the keys, and after that too.</p>
+   <div class="actions">
+    <a class="btn btn-primary" href="https://wa.me/27823213329">WhatsApp Nawaaz</a>
+    <a class="btn btn-ghost" href="mailto:info@kbqs.co.za">Email info@kbqs.co.za</a>
+   </div>
+   <p class="since">In South Africa’s built environment since 1965.</p>
+  </div>
+  <div class="steps">
+   <p>Your project, start to finish</p>
+   <ol>
+    <li><b class="n">01</b><span><strong>Design</strong> – architectural plans and approvals</span></li>
+    <li><b class="n">02</b><span><strong>Cost</strong> – quantity surveying and a budget you can trust</span></li>
+    <li><b class="n">03</b><span><strong>Manage</strong> – project management on site</span></li>
+    <li><b class="n">04</b><span><strong>Build</strong> – construction through to handover</span></li>
+    <li><b class="n">05</b><span><strong>Maintain</strong> – ongoing maintenance once you’ve moved in</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="strip" aria-label="At a glance">
+ <div class="wrap">
+  <div><p class="big" style="color:var(--yellow)">Since 1965</p><p class="small">Six decades in the built environment</p></div>
+  <div><p class="big" style="color:var(--blue)">One contact</p><p class="small">From plans to handover and beyond</p></div>
+  <div><p class="big">B-BBEE</p><p class="small">Committed to empowerment since 1997</p></div>
+ </div>
+</section>
+
+<section id="services" class="section">
+ <div class="wrap">
+  <p class="eyebrow">WHAT WE DO</p>
+  <h2 class="h2" style="max-width:720px">Every service your project needs, under one roof</h2>
+  <div class="cards">
+   <article class="card">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+    <h3>Architecture &amp; design</h3>
+    <p>Plans, drawings and council approvals that turn your idea into a project ready to build.</p>
+   </article>
+   <article class="card">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>
+    <h3>Quantity surveying</h3>
+    <p>Bills of quantities, cost estimates and payment certificates that keep the budget honest.</p>
+   </article>
+   <article class="card">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 12l2 2 4-4"/><path d="M9 18h6"/></svg>
+    <h3>Project management</h3>
+    <p>Programmes, contractors and site meetings managed so the job runs on time and on budget.</p>
+   </article>
+   <article class="card">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M4 21V10h7v11"/><path d="M11 21V4h9v17"/><path d="M14 8h3M14 12h3M14 16h3M7 14h1"/></svg>
+    <h3>Construction</h3>
+    <p>New builds, extensions and renovations, built by our team and trusted subcontractors.</p>
+   </article>
+   <article class="card">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+    <h3>Maintenance</h3>
+    <p>Planned and call-out maintenance that keeps your building safe and working after handover.</p>
+   </article>
+   <article class="card">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+    <h3>Cost &amp; commercial management</h3>
+    <p>Cost control, contract and commercial advice, and consulting for clients and developers.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="sectors" class="section blueprint">
+ <div class="wrap split">
+  <div>
+   <p class="eyebrow">WHO WE WORK FOR</p>
+   <h2 class="h2">Public and private clients across South Africa</h2>
+   <p class="lead">We work with state-owned enterprises at municipal and national level, and with private companies across many industries.</p>
+  </div>
+  <ul class="chips" aria-label="Sectors">
+   <li>Infrastructure</li><li>Mining</li><li>Civil</li><li>Property</li><li>Natural resources</li>
+  </ul>
+ </div>
+</section>
+
+<section id="about" class="section">
+ <div class="wrap split about">
+  <div class="logo-col"><img src="logo.svg" alt="" width="320" height="320"></div>
+  <div class="text-col">
+   <p class="eyebrow">ABOUT US</p>
+   <h2 class="h2">Experience you can build on</h2>
+   <p class="lead">Our firm has worked in South Africa’s built environment since 1965, starting in quantity surveying and project management. Today Bismilla &amp; Associates brings architecture, quantity surveying, project management, construction and maintenance together, so you have one accountable team for the whole job.</p>
+   <p class="lead" style="margin-top:16px">We have been committed to broad-based black economic empowerment since 1997.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="section contact">
+ <div class="wrap split">
+  <div>
+   <p class="eyebrow">CONTACT</p>
+   <h2 class="h2">Start your project</h2>
+   <p class="lead">Tell us what you need and we’ll come back to you with a plan and a price.</p>
+   <p class="label">CALL OR WHATSAPP</p>
+   <p class="person">Nawaaz Bismilla</p>
+   <a class="phone" href="tel:+27823213329">082 321 3329</a>
+   <p class="label">EMAIL</p>
+   <a class="mail" href="mailto:info@kbqs.co.za">info@kbqs.co.za</a>
+  </div>
+  <form class="enquiry" id="enquiry">
+   <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+   <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+   <div class="field"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+   <div class="field"><label for="f-msg">What do you need?</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
+   <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+   <p class="form-note">This opens WhatsApp with your message ready to send to Nawaaz.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="brandline">
+   <img src="logo.svg" alt="" width="46" height="46">
+   <div><p class="name">BISMILLA &amp; ASSOCIATES</p><p class="small">Turnkey construction &amp; maintenance · From plans to handover</p></div>
+  </div>
+  <p class="small">© <span id="year">2026</span> Bismilla &amp; Associates · kbqs.co.za</p>
+ </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('enquiry').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var lines = [
+    'Hi Nawaaz, I have an enquiry from the website.',
+    'Name: ' + f.name.value.trim(),
+    'Phone: ' + f.phone.value.trim()
+  ];
+  if (f.email.value.trim()) lines.push('Email: ' + f.email.value.trim());
+  lines.push('', f.message.value.trim());
+  window.open('https://wa.me/27823213329?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
