@@ -6,7 +6,7 @@ Edit the content here, then run:  python3 build.py
 import json, html, os, urllib.parse
 
 SITE = "https://kbqs.co.za"
-PHONE, PHONE_INTL, PHONE2, PHONE2_INTL = "082 321 3329", "+27823213329", "068 093 9416", "+27680939416"
+PHONE, PHONE_INTL = "082 321 3329", "+27823213329"
 EMAIL = "info@kbqs.co.za"
 ADDRESS = "14 Manie Maritz Street, Beyers Park, Boksburg"
 WA = "https://wa.me/27823213329"
@@ -353,7 +353,6 @@ def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quo
    <div class="head"><h2 id="quote-h">{e(heading)}</h2><p>{e(intro)}</p></div>
    <div class="reach">
     <div><span class="k">Call or WhatsApp Nawaaz Bismilla</span><a class="v big" href="tel:{PHONE_INTL}">{PHONE}</a></div>
-    <div><span class="k">Also call</span><a class="v" href="tel:{PHONE2_INTL}">{PHONE2}</a></div>
     <div><span class="k">Email</span><a class="v" href="mailto:{EMAIL}">{EMAIL}</a></div>
     <div><span class="k">Office</span><address class="v">{ADDRESS}</address><a class="v map-link" href="https://www.google.com/maps/search/?api=1&amp;query=14+Manie+Maritz+Street+Beyers+Park+Boksburg">Open in Google Maps</a></div>
    </div>
@@ -384,7 +383,7 @@ def footer(wa_text="Hi Nawaaz, I found you on your website."):
   <div class="foot-col1"><div class="foot-brand"><img src="logo.svg" alt="" width="72" height="72"><div><b>BISMILLA &amp; ASSOCIATES</b>Turnkey construction and maintenance. From plans to handover.</div></div></div>
   <div><h3>Services</h3><ul>{svc_links}</ul></div>
   <div><h3>Company</h3><ul><li><a href="projects.html">Projects</a></li><li><a href="areas.html">Areas we cover</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact and quote</a></li></ul></div>
-  <div><h3>Contact</h3><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="tel:{PHONE2_INTL}">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
   <div class="legal"><span>© <span data-year>2026</span> Bismilla &amp; Associates. Reg. no. 1997/009628/23, VAT no. 433 0165 319</span><span>Stock video: Mixkit. Stock photos: Unsplash. Map: © OpenStreetMap contributors, © CARTO</span></div>
  </div>
 </footer>
@@ -752,7 +751,6 @@ def contact_page():
    <h2 id="c-h" style="font-size:32px">Get in touch</h2>
    <div class="creds" style="margin-top:24px">
     <div><b>Call or WhatsApp Nawaaz</b><span><a href="tel:{PHONE_INTL}">{PHONE}</a></span></div>
-    <div><b>Also call</b><span><a href="tel:{PHONE2_INTL}">{PHONE2}</a></span></div>
     <div><b>Email</b><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
     <div><b>Office</b><span>{ADDRESS}</span></div>
    </div>
