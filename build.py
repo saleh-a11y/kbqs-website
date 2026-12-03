@@ -164,6 +164,7 @@ ICONS = {
     "wa": '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
     "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
     "chev": '<path d="M6 9l6 6 6-6"/>',
+    "chevr": '<path d="M9 6l6 6-6 6"/>',
 }
 
 
@@ -498,6 +499,26 @@ def qs_band():
 """
 
 
+ENTRIES = [
+    ("Fix it", "Something leaking, broken or worn out, at home or at work.", "photo-1676210134190-3f2c0d5cf58d",
+     ["plumbing", "electrical", "waterproofing-roofing", "maintenance-repairs", "commercial-complexes"]),
+    ("Renovate", "Change or add to what you have: kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
+     ["renovations-extensions"]),
+    ("Build turnkey", "A new house, warehouse, school or masjid, from plans to handover.", "photo-1767926190150-219df0f0640f",
+     ["new-builds-turnkey"]),
+    ("Cost and manage it", "Quantity surveying and project management for your own project.", "photo-1503387837-b154d5074bd2",
+     ["qs-project-management"]),
+]
+
+
+def entry_cards():
+    out = []
+    for title, text, photo, slugs in ENTRIES:
+        links = "".join(f'<li><a href="{k}.html">{e(SVC[k]["short"])}{icon("chevr")}</a></li>' for k in slugs)
+        out.append(f'''<div class="entry"><div class="entry-photo" style="background-image:url('{img(photo, 900)}')"></div><div class="entry-body"><h3>{e(title)}</h3><p>{e(text)}</p><ul class="entry-links">{links}</ul></div></div>''')
+    return "".join(out)
+
+
 def home():
     rail = "".join(f'<li><a href="#{sid}" data-stage="{sid}"><span>{int(num)}</span>{t}</a></li>' for sid, num, t, *_ in STAGES)
     stages = "".join(f"""<article class="stage" id="{sid}" style="background-image:url('{img(ph)}')"><div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">{num}</div><h3>{t}</h3><p>{e(txt)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in chips)}</ul></div></div></article>""" for sid, num, t, ph, txt, chips in STAGES)
@@ -525,25 +546,13 @@ def home():
 
 <section class="band" aria-labelledby="need-h">
  <div class="wrap">
-  <div class="head head--center"><h2 id="need-h">What do you need?</h2><p>Pick where you are, and we’ll take it from there.</p></div>
-  <div class="entries">
-   <a class="entry" href="plumbing.html" style="background-image:url('{img("photo-1676210134190-3f2c0d5cf58d", 1000)}')"><div><b>Fix it</b><p>Leaks, burst pipes, geysers, electrical faults, roof leaks and repairs.</p><span>Plumbing, electrical, roofing, repairs</span></div></a>
-   <a class="entry" href="renovations-extensions.html" style="background-image:url('{img("photo-1618832515490-e181c4794a45", 1000)}')"><div><b>Renovate</b><p>Kitchens, bathrooms, extra rooms, garages and boundary walls.</p><span>Renovations and extensions</span></div></a>
-   <a class="entry" href="new-builds-turnkey.html" style="background-image:url('{img("photo-1767926190150-219df0f0640f", 1000)}')"><div><b>Build turnkey</b><p>Plans, approval, costing, building and handover, by one team.</p><span>New builds and turnkey</span></div></a>
-   <a class="entry" href="qs-project-management.html" style="background-image:url('{img("photo-1503387837-b154d5074bd2", 1000)}')"><div><b>Cost and manage it</b><p>Bills of quantities, estimates, payment certificates and project management.</p><span>Quantity surveying</span></div></a>
-  </div>
+  <div class="head head--center"><h2 id="need-h">What do you need?</h2><p>Choose the kind of job, then the service. Every service we offer is listed here.</p></div>
+  <div class="entries">{entry_cards()}</div>
  </div>
 </section>
 
 {trust()}
 {qs_band()}
-<section class="band band--soft" aria-labelledby="svc-h">
- <div class="wrap">
-  <div class="head head--center"><h2 id="svc-h">Our services</h2><p>Every trade and every professional service your property needs.</p></div>
-  <div class="svc-grid">{SVC_CARDS}</div>
- </div>
-</section>
-
 <section class="band" style="padding-bottom:70px" aria-labelledby="story-h">
  <div class="wrap head head--center">
   <span class="kicker">Turnkey since 2017</span>
