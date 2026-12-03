@@ -35,13 +35,15 @@ TOWNS = {
     "duduza": ["Duduza", -26.372, 28.405], "tsakane": ["Tsakane", -26.352, 28.37], "daveyton": ["Daveyton and Etwatwa", -26.13, 28.43],
     "tokoza": ["Tokoza", -26.355, 28.135], "katlehong": ["Katlehong and Zonkizizwe", -26.345, 28.168], "vosloorus": ["Vosloorus", -26.35, 28.205],
     "leslie": ["Leslie, Mpumalanga", -26.38, 28.93], "rustenburg": ["Rustenburg", -25.667, 27.242],
+    "tubatse": ["Burgersfort, Limpopo", -24.6604, 30.3116],
 }
 CATS = [
-    ["all", "All projects"], ["tk", "Turnkey"], ["fire", "Fire stations and transport"], ["police", "Police stations"],
+    ["all", "All projects"], ["tk", "Turnkey"], ["shop", "Shopfitting"], ["fire", "Fire stations and transport"], ["police", "Police stations"],
     ["health", "Clinics and hospitals"], ["edu", "Schools and colleges"], ["lib", "Libraries"], ["house", "Social housing"],
     ["ind", "Industrial and commercial"], ["rel", "Religious and residential"], ["maint", "Maintenance contracts"],
 ]
 P = [
+    {"n": "Levisons shopfitting, Tubatse Crossing Mall", "c": "shop", "y": "2026", "t": "tubatse"},
     {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
     {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
     {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
@@ -146,6 +148,25 @@ def cert_grid():
     return f'<div class="certs">{cards}</div>'
 
 
+LEVISONS = [  # own photos: Levisons, Tubatse Crossing Mall (November 2026)
+    ("levisons-storefront", 820, 615, "Levisons shopfront with lit signage and display windows"),
+    ("levisons-interior", 820, 615, "Store interior with ring pendant lights and lit display walls"),
+    ("levisons-shop-floor", 820, 615, "Shop floor with display tables and wall bays"),
+    ("levisons-cash-desk", 615, 820, "Display plinths and the curved cash desk"),
+    ("levisons-window", 615, 820, "Window display with mannequins and a lightbox"),
+    ("levisons-shoe-wall", 820, 615, "Lit shoe display wall"),
+    ("levisons-suit-bay", 820, 615, "Suit display bay with shelf and hanging rail"),
+    ("levisons-display-table", 820, 615, "Steel and glass display table"),
+    ("levisons-display-bay", 820, 615, "Wall display bay with LED edge lighting"),
+]
+LEV_CARD = ("levisons-storefront-sm.jpg", 820, 615, "Levisons store entrance at Tubatse Crossing Mall", "Shopfitting", "Levisons, Tubatse Crossing Mall, Burgersfort", "2026")
+
+
+def shots(items):
+    cells = "".join(f'''<a class="shot" href="img/{f}.jpg" data-lightbox data-caption="{e(alt)}. Levisons, Tubatse Crossing Mall, November 2026."><img src="img/{f}-sm.jpg" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></a>''' for f, w, h, alt in items)
+    return f'<div class="shots">{cells}</div>'
+
+
 CLIENTS = ["City of Ekurhuleni", "City of Tshwane", "City of Johannesburg", "Department of Public Works", "Department of Transport",
            "Department of Environmental Affairs", "Gauteng Department of Education", "Gauteng Department of Infrastructure Development",
            "DBSA", "Johannesburg Development Agency", "JOSHCO", "Ekurhuleni West TVET College", "Bliss Brands", "Crownmed Day Hospital",
@@ -165,6 +186,7 @@ ICONS = {
     "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
     "chev": '<path d="M6 9l6 6 6-6"/>',
     "chevr": '<path d="M9 6l6 6-6 6"/>',
+    "shop": '<path d="M4 4h16l1.5 5H2.5z"/><path d="M2.5 9a3.2 3.2 0 0 0 6.3 0 3.2 3.2 0 0 0 6.4 0 3.2 3.2 0 0 0 6.3 0"/><path d="M4 12v8h16v-8"/><path d="M10 20v-5h4v5"/>',
 }
 
 
@@ -240,6 +262,17 @@ SERVICES = [
          body=["Since 2017 we have delivered full turnkey projects, with our own professional and building team of consultants and artisans.",
                "Recent turnkey projects include a new masjid in Rustenburg, the Mifta ul Khair masjid in Mackenzie Park, and warehouses, roads and a plant extension for Bliss Brands."],
          related=["tk"]),
+    dict(slug="shopfitting", short="Shopfitting", icon="shop", blurb="Shops and stores, fitted out and ready to trade",
+         title="Shopfitting & Retail Fit-outs | Bismilla & Associates",
+         desc="Shopfitting and retail store fit-outs: ceilings, lighting, display walls, counters and finishes, costed by a quantity surveyor. Recent work: Levisons, Tubatse Crossing Mall. Call or WhatsApp 082 321 3329.",
+         h1="Shopfitting and retail fit-outs", photo="photo-1441986300917-64674bd600d8",
+         lede="Shops fitted out from bare walls to opening day: ceilings, lighting, display walls, counters and finishes, by one team.",
+         wa="Hi Nawaaz, I need a quote for shopfitting.", urgent=None,
+         jobs=["Complete store fit-outs", "Ceilings and bulkheads", "Track lights, downlights and feature lights", "Lit display walls and shelving",
+               "Cash desks and counters", "Display tables and plinths", "Floor tiling and finishes", "Shopfronts and window displays"],
+         body=["We recently completed the Levisons store at Tubatse Crossing Mall in Burgersfort, in November 2026. You can see the photos below.",
+               "Every fit-out is costed by our quantity surveyor before work starts and planned around your opening date, whether you run a national chain or are opening your first shop."],
+         related=["shop"]),
     dict(slug="commercial-complexes", short="Commercial and complexes", icon="build", blurb="Planned maintenance for complexes and businesses",
          title="Body Corporate & Commercial Maintenance Contractor | Bismilla & Associates",
          desc="Planned maintenance for body corporates, complexes, shops, offices, schools, mosques and churches across Gauteng. Call or WhatsApp 082 321 3329.",
@@ -519,8 +552,8 @@ ENTRIES = [
      ["plumbing", "electrical", "waterproofing-roofing", "maintenance-repairs", "commercial-complexes"]),
     ("Renovate", "Change or add to what you have: kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
      ["renovations-extensions"]),
-    ("Build turnkey", "A new house, warehouse, school or masjid, from plans to handover.", "photo-1767926190150-219df0f0640f",
-     ["new-builds-turnkey"]),
+    ("Build turnkey", "A new house, warehouse, school, masjid or shop, from plans to handover.", "photo-1767926190150-219df0f0640f",
+     ["new-builds-turnkey", "shopfitting"]),
     ("Cost and manage it", "Quantity surveying and project management for your own project.", "photo-1503387837-b154d5074bd2",
      ["qs-project-management"]),
 ]
@@ -589,8 +622,8 @@ def home():
 
 <section class="band band--soft" aria-labelledby="recent-h">
  <div class="wrap">
-  <div class="head"><h2 id="recent-h">Recent jobs</h2><p>Projects designed, managed and built by our own team.</p></div>
-  {gallery(GALLERY[:8])}
+  <div class="head"><h2 id="recent-h">Recent jobs</h2><p>Recent work by our own team.</p></div>
+  {gallery([LEV_CARD] + GALLERY[:7])}
   <p class="also"><a class="btn btn--line" href="projects.html">See all projects</a></p>
  </div>
 </section>
@@ -619,6 +652,8 @@ def service_page(s):
     if s["slug"] == "qs-project-management":
         extra = f"""<section class="band" aria-labelledby="qual-h"><div class="wrap"><div class="head"><h2 id="qual-h">Qualifications</h2><p>Nawaaz Bismilla’s degree, professional registration and membership. Tap a certificate to view it.</p></div>{cert_grid()}</div></section>
 <section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
+    if s["slug"] == "shopfitting":
+        extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
         extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we’ve delivered</h2></div>{gallery(GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
@@ -653,6 +688,13 @@ def projects_page():
  <div class="wrap">
   <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>From building site to handover at the new masjid in Rustenburg.</p></div>
   {compare_block()}
+ </div>
+</section>
+<section class="band" aria-labelledby="lev-h">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Shopfitting</span><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>
+  {shots(LEVISONS)}
+  <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="tk-h">

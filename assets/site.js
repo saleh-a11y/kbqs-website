@@ -177,7 +177,7 @@
         var icon = L.divIcon({ className: '', html: '<div class="pin">' + n + '</div>', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
         var html = '<h4>' + esc(D.towns[k][0]) + '</h4><ul>' + byTown[k].map(function (p) { return '<li>' + esc(p.n) + (p.y ? ' <span class="y">' + esc(p.y) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
         markers[k] = L.marker([D.towns[k][1], D.towns[k][2]], { icon: icon, title: D.towns[k][0] }).bindPopup(html, { maxWidth: 300 }).addTo(layer);
-        if (!(towns.length > 3 && (k === 'rustenburg' || k === 'leslie'))) bounds.push([D.towns[k][1], D.towns[k][2]]);
+        if (!(towns.length > 3 && (k === 'rustenburg' || k === 'leslie' || k === 'tubatse'))) bounds.push([D.towns[k][1], D.towns[k][2]]);
       });
       if (bounds.length > 1) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 11 });
       else if (bounds.length === 1) map.setView(bounds[0], 11);
