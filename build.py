@@ -313,12 +313,16 @@ def header(path):
     links = "".join(f'<a href="{href}"{" aria-current=\"page\"" if path == href else ""}>{label}</a>' for href, label in NAV_PAGES)
     return f"""<header class="top" id="top-bar">
  <div class="wrap">
-  <a class="brand" href="index.html"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="76" height="76"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="104" height="104"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
+  <div class="top-contact">
+   <a class="tc-phone" href="tel:{PHONE_INTL}">{icon("phone")}<span><small>Call or WhatsApp Nawaaz</small><b>{PHONE}</b></span></a>
+   <a class="btn btn--yellow" href="contact.html">Get a quote</a>
+  </div>
   <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main">
    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-panel">Services {icon("chev")}</button><div class="dd-panel" id="dd-panel">{items}</div></div>
    {links}
-   <a class="btn btn--yellow" href="tel:{PHONE_INTL}">Call<span class="num">{PHONE}</span></a>
+   <a class="btn btn--yellow nav-call" href="tel:{PHONE_INTL}">Call {PHONE}</a>
   </nav>
  </div>
 </header>

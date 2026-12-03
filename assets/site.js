@@ -10,7 +10,10 @@
   // Header: see-through over the home video, solid everywhere else
   var bar = $('#top-bar');
   var isHome = document.body.classList.contains('home');
-  function onScroll() { if (isHome) bar.classList.toggle('solid', window.scrollY > window.innerHeight * 0.55); }
+  function onScroll() {
+    bar.classList.toggle('compact', window.scrollY > 80);
+    if (isHome) bar.classList.toggle('solid', window.scrollY > window.innerHeight * 0.55);
+  }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Menu and services dropdown
