@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bismilla &amp; Associates | Quantity Surveyors &amp; Turnkey Construction, Boksburg</title>
+<title>Bismilla &amp; Associates | Turnkey Construction &amp; Maintenance, Boksburg</title>
 <meta name="description" content="Bismilla &amp; Associates, Boksburg: quantity surveying, project management and turnkey construction and maintenance, from plans to handover. Level 1 B-BBEE contributor. Practice established in 1965.">
-<meta property="og:title" content="Bismilla &amp; Associates | Turnkey Construction &amp; Maintenance">
-<meta property="og:description" content="From plans to handover. Call or WhatsApp 082 321 3329.">
+<meta property="og:title" content="Bismilla &amp; Associates | From plans to handover">
+<meta property="og:description" content="Turnkey construction and maintenance in Gauteng. Call or WhatsApp 082 321 3329.">
 <meta property="og:image" content="og-image.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
  --purple:#804080; --purple-dk:#663266; --purple-soft:#F4EDF4;
- --night:#21122A; --night-2:#2D1937;
+ --night:#1C0F24; --night-2:#2A1733;
  --blue:#5BC0DE; --yellow:#F3D841;
  --ink:#1F1A24; --text:#3F3846; --muted:#675F6D;
- --line:#E6E1E9; --bg-soft:#F7F6F9;
+ --line:#E6E1E9; --soft:#F7F6F9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,78 +34,129 @@ a{color:var(--purple)}a:hover{color:var(--purple-dk)}
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.band{padding:100px 0}
-.band--soft{background:var(--bg-soft)}
+.band{padding:110px 0}
+.band--soft{background:var(--soft)}
 .head{max-width:720px}
-.head h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.15}
-.head p{margin-top:14px;font-size:19px;color:var(--muted)}
+.head h2{font-size:clamp(32px,3.8vw,48px);font-weight:800;line-height:1.1}
+.head p{margin-top:16px;font-size:19px;color:var(--muted)}
 .head--center{margin:0 auto;text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.kicker{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:var(--purple-soft);color:var(--purple);font-weight:700;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn svg{width:20px;height:20px;flex:none}
 .btn--yellow{background:var(--yellow);color:var(--night)}.btn--yellow:hover{background:#FFE45C;color:var(--night)}
-.btn--white{border-color:rgba(255,255,255,.7);color:#fff}.btn--white:hover{background:#fff;color:var(--night)}
+.btn--ghost{border-color:rgba(255,255,255,.75);color:#fff}.btn--ghost:hover{background:#fff;color:var(--night)}
 .btn--purple{background:var(--purple);color:#fff}.btn--purple:hover{background:var(--purple-dk);color:#fff}
 
-/* header */
-.top{background:#fff;box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:30}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
-.brand img{width:72px;height:72px}
-.brand-name{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;line-height:1.1;color:var(--purple);letter-spacing:.01em}
-.brand-sub{display:block;margin-top:4px;font-size:14px;font-weight:500;color:var(--muted)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-weight:600;font-size:15px}
-.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--purple)}
-.nav a.btn{min-height:46px;padding:10px 20px;font-size:15px;color:#fff}
+/* header: transparent over the video, solid once you scroll */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{width:64px;height:64px;border-radius:4px}
+.brand-name{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:21px;line-height:1.1;color:#fff;letter-spacing:.01em}
+.brand-sub{display:block;margin-top:3px;font-size:13px;font-weight:500;color:rgba(255,255,255,.85)}
+.nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
+.nav a{color:#fff;text-decoration:none}.nav a:hover{color:var(--yellow)}
+.nav a.btn{min-height:46px;padding:10px 20px;font-size:15px;color:var(--night)}
+.menu-btn{display:none;background:none;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:6px;width:48px;height:48px;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.top.solid{background:#fff;box-shadow:0 1px 0 var(--line),0 6px 24px rgba(30,10,40,.06)}
+.top.solid .brand-name{color:var(--purple)}
+.top.solid .brand-sub{color:var(--muted)}
+.top.solid .nav a:not(.btn){color:var(--ink)}
+.top.solid .nav a:not(.btn):hover{color:var(--purple)}
+.top.solid .menu-btn{color:var(--ink);border-color:var(--line)}
 
 /* hero */
-.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 20%,rgba(128,64,128,.55),transparent 60%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:88px;padding-bottom:96px}
-.hero-logo{width:128px;height:128px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.hero h1{margin-top:32px;color:#fff;font-size:clamp(38px,5vw,62px);font-weight:800;line-height:1.08}
-.hero .tagline{margin-top:14px;font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:var(--yellow)}
-.hero .lede{margin-top:22px;font-size:19px;color:#DCD3E0;max-width:560px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--night) url("https://assets.mixkit.co/videos/4010/4010-thumb-720-0.jpg") center/cover no-repeat;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,28,.88) 0%,rgba(20,8,28,.6) 45%,rgba(20,8,28,.25) 100%),linear-gradient(0deg,rgba(20,8,28,.9) 0%,transparent 45%)}
+.hero-inner{width:100%;position:relative;z-index:1;padding-top:150px;padding-bottom:56px}
+.hero h1{color:#fff;font-size:clamp(40px,6.2vw,84px);font-weight:900;line-height:1.02;max-width:900px;letter-spacing:-.02em}
+.hero .tagline{margin-top:18px;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,32px);color:var(--yellow)}
+.hero .lede{margin-top:20px;font-size:20px;color:#E8E0EC;max-width:600px}
 .hero .ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 170px;gap:14px}
-.mosaic figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:var(--night-2)}
-.mosaic img{width:100%;height:100%;object-fit:cover}
-.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(20,10,25,.85))}
-.mosaic .tall{grid-row:span 2}
-.mosaic .wide{grid-column:span 2}
+.counters{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.18);background:rgba(20,8,28,.55);backdrop-filter:blur(6px)}
+.counters .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.counter{padding:26px 22px;border-left:1px solid rgba(255,255,255,.14)}
+.counter:first-child{border-left:0;padding-left:0}
+.counter b{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,44px);line-height:1;color:#fff}
+.counter b small{font-size:.6em;color:var(--yellow);margin-left:2px}
+.counter>span{display:block;margin-top:8px;font-size:15px;color:#D9CFDE}
 
-/* trust strip */
-.trust{background:#fff;border-bottom:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.trust .wrap>div{padding:30px 24px;border-left:1px solid var(--line)}
-.trust .wrap>div:first-child{border-left:0;padding-left:0}
-.trust b{display:block;font-family:Montserrat,sans-serif;font-size:22px;font-weight:800;color:var(--purple)}
-.trust span{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
+/* story: from plans to handover */
+.story-intro{padding:110px 0 70px;background:#fff}
+.story{position:relative;background:var(--night)}
+.rail{position:absolute;top:0;bottom:0;left:max(24px,calc((100vw - 1200px)/2 + 24px));width:190px;z-index:3;pointer-events:none}
+.rail ol{position:sticky;top:calc(50vh - 120px);margin-top:calc(50vh - 120px)!important;list-style:none;margin:0;padding:0;display:grid;gap:14px;pointer-events:auto}
+.rail a{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.6);text-decoration:none;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px}
+.rail a span{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:13px;flex:none;transition:all .25s}
+.rail a.on{color:#fff}
+.rail a.on span{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
+.stage{position:relative;min-height:100vh;display:flex;align-items:center;background-size:cover;background-position:center;background-attachment:fixed}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,28,.85) 0%,rgba(20,8,28,.55) 55%,rgba(20,8,28,.2) 100%)}
+.stage .wrap{position:relative;z-index:2;width:100%}
+.stage-card{margin-left:240px;max-width:620px;color:#EDE6F0;opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.stage.in .stage-card{opacity:1;transform:none}
+.stage-num{font-family:Montserrat,sans-serif;font-weight:900;font-size:120px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(243,216,65,.85)}
+.stage h3{margin-top:18px;color:#fff;font-size:clamp(34px,4.4vw,56px);font-weight:900;line-height:1.05}
+.stage p{margin-top:16px;font-size:19px}
+.stage ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.stage li{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:600;color:#fff}
 
-/* services */
-.services{margin-top:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.service{background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px 30px;transition:box-shadow .2s,border-color .2s}
-.service:hover{border-color:#D6C4D6;box-shadow:0 12px 30px rgba(60,20,60,.08)}
-.service .ic{width:56px;height:56px;border-radius:50%;background:var(--purple-soft);display:grid;place-items:center}
-.service .ic svg{width:28px;height:28px;stroke:var(--purple)}
-.service h3{margin-top:20px;font-size:20px;font-weight:700}
-.service p{margin-top:8px;color:var(--muted);font-size:16px}
-.qs-stages{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 30px}
-.qs-stages h3{font-size:18px;font-weight:700}
-.qs-stages ol{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:s}
-.qs-stages li{counter-increment:s;padding:8px 16px 8px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}
-.qs-stages li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--purple);color:#fff;font-size:12px;font-weight:700}
+/* before / after */
+.compare{position:relative;margin-top:48px;aspect-ratio:2.1/1;border-radius:14px;overflow:hidden;background:var(--night);box-shadow:0 30px 60px rgba(30,10,40,.18);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;background:var(--yellow);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--pos,50%);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
+.compare .knob svg{width:28px;height:28px;stroke:var(--night)}
+.compare .tag{position:absolute;top:18px;padding:6px 14px;border-radius:999px;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;pointer-events:none}
+.compare .tag--b{left:18px;background:rgba(20,8,28,.8);color:#fff}
+.compare .tag--a{right:18px;background:var(--yellow);color:var(--night)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare-note{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
 
-/* process */
-.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
-.steps::before{content:"";position:absolute;top:27px;left:10%;right:10%;height:2px;background:#D9CDDA}
-.steps li{position:relative;text-align:center}
-.steps .num{width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;box-shadow:0 0 0 8px var(--bg-soft)}
-.steps h3{margin-top:18px;font-size:20px;font-weight:700}
-.steps p{margin-top:6px;color:var(--muted);font-size:16px}
+/* map */
+.map-band{background:var(--night);color:#E8E0EC;position:relative;overflow:hidden}
+.map-band::before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1636706519609-988babca3dd5?fm=jpg&q=60&w=2000&auto=format&fit=crop") center/cover;opacity:.18}
+.map-band .wrap{position:relative}
+.map-band .head h2{color:#fff}
+.map-band .head p{color:#D2C7D8}
+.chips{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.chip:hover{border-color:var(--yellow)}
+.chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
+.map-wrap{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+#map{height:560px;border-radius:14px;background:#2A1733;z-index:1}
+.places{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px;max-height:560px;overflow:auto}
+.places h3{color:#fff;font-size:18px}
+.places .sum{margin-top:4px;font-size:14px;color:#BFB3C6}
+.places ul{list-style:none;margin:16px 0 0;padding:0}
+.places li button{width:100%;display:flex;justify-content:space-between;gap:12px;font:inherit;font-size:15px;text-align:left;color:#fff;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:12px 4px;cursor:pointer;min-height:44px}
+.places li button:hover{color:var(--yellow)}
+.places li b{font-family:Montserrat,sans-serif;color:var(--yellow)}
+.map-note{margin-top:12px;font-size:14px;color:#BFB3C6}
+.pin{width:100%;height:100%;border-radius:50%;background:var(--purple);border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:800 13px Montserrat,sans-serif}
+.leaflet-popup-content{font:15px/1.5 Inter,sans-serif;margin:14px 16px}
+.leaflet-popup-content h4{margin:0 0 6px;font:800 16px Montserrat,sans-serif;color:var(--ink)}
+.leaflet-popup-content ul{margin:0;padding-left:18px}
+.leaflet-popup-content li{margin:2px 0}
+.leaflet-popup-content .y{color:var(--purple);font-weight:700}
+.list-panel{margin-top:40px;background:#fff;color:var(--text);border-radius:14px;padding:28px 30px}
+.list-panel h3{font-size:20px}
+.sched{margin-top:14px;width:100%;border-collapse:collapse;font-size:16px}
+.sched th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.sched td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top}
+.sched td.t{color:var(--muted)}
+.sched td.y{text-align:right;font-weight:700;color:var(--purple);white-space:nowrap}
+.sched th:last-child{text-align:right}
+.more-btn{margin-top:20px}
+.tk-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--yellow);color:var(--night);font-size:12px;font-weight:700;vertical-align:1px}
 
-/* projects */
+/* gallery of own projects */
 .gallery{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
-.work{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.work{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.work:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,10,40,.1)}
 .work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .work figcaption{padding:14px 16px 16px}
 .work b{display:block;font-family:Montserrat,sans-serif;font-size:16px;line-height:1.3;color:var(--ink)}
@@ -112,204 +165,228 @@ img{max-width:100%;display:block}
 .also{margin-top:28px;color:var(--muted)}
 .also b{color:var(--ink)}
 
-/* experience */
-.tabs{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px}
-.tab{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
-.tab:hover{border-color:var(--purple)}
-.tab[aria-selected="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
-.panel{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 30px}
-.js .panel[hidden]{display:none}
-html:not(.js) .tabs{display:none}
-.panel h3{font-size:20px;font-weight:700}
-.panel .for{margin-top:2px;color:var(--muted);font-size:15px}
-.sched{margin-top:16px;width:100%;border-collapse:collapse}
-.sched th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line)}
-.sched td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.sched tr:last-child td{border-bottom:0}
-.sched th:last-child,.sched td:last-child{text-align:right;width:130px;font-variant-numeric:tabular-nums}
-.sched td:last-child{font-weight:700;color:var(--purple)}
-.clients{margin-top:72px}
-.clients h3{font-size:22px;font-weight:700;text-align:center}
-.client-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.client-grid li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:76px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;line-height:1.3;color:var(--ink)}
-
-/* team */
+/* clients, team, about */
+.client-grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.client-grid li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:80px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;line-height:1.3;color:var(--ink)}
 .team{margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.person{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 26px;text-align:center}
+.person{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 26px;text-align:center}
 .avatar{width:84px;height:84px;margin:0 auto;border-radius:50%;background:var(--purple-soft);color:var(--purple);display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:26px}
 .person h3{margin-top:18px;font-size:18px;font-weight:700;line-height:1.3}
 .person .role{margin-top:4px;color:var(--purple);font-weight:600;font-size:15px}
 .person ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .person li{padding:2px 0}
 .person--lead{border:2px solid var(--purple)}
-
-/* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-.about .head p{font-size:18px}
-.about .pill{display:inline-block;margin-top:22px;padding:8px 16px;border-radius:999px;background:var(--purple-soft);color:var(--purple);font-weight:700;font-size:15px}
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.timeline li{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.timeline li{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
 .timeline .yr{font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;color:var(--purple)}
-.timeline p{color:var(--text);font-size:16px}
+.timeline p{font-size:16px}
 
 /* contact */
-.contact{background:var(--night);color:#E5DDE9;position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 10% 90%,rgba(128,64,128,.45),transparent 55%);pointer-events:none}
+.contact{position:relative;color:#E5DDE9;background:var(--night) url("https://images.unsplash.com/photo-1581006867287-9f90a3f3a8b0?fm=jpg&q=60&w=2000&auto=format&fit=crop") center/cover;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:rgba(20,8,28,.86)}
 .contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .contact .head h2{color:#fff}
 .contact .head p{color:#D2C7D8}
 .reach{margin-top:36px;display:grid;gap:22px}
 .reach .k{display:block;font-size:14px;color:#BFB3C6}
 .reach .v{display:block;color:#fff;font-weight:600;font-size:19px;text-decoration:none}
-.reach a.big{font-family:Montserrat,sans-serif;font-size:clamp(32px,4vw,46px);font-weight:800;color:var(--yellow);line-height:1.15}
+.reach a.big{font-family:Montserrat,sans-serif;font-size:clamp(34px,4.2vw,50px);font-weight:900;color:var(--yellow);line-height:1.1}
 .reach a.big:hover{color:#fff}
 .reach a.v:not(.big):hover{color:var(--yellow)}
 .reach address{font-style:normal}
-.reach .map{margin-top:4px;font-size:15px;color:#BDE6F2}
-.form{background:#fff;color:var(--text);border-radius:12px;padding:34px;display:grid;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.reach .map-link{margin-top:4px;font-size:15px;color:#BDE6F2}
+.form{background:#fff;color:var(--text);border-radius:14px;padding:34px;display:grid;gap:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .form h3{font-size:22px;font-weight:800}
 .field{display:grid;gap:6px}
 .field label{font-weight:600;font-size:15px;color:var(--ink)}
 .field input,.field textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #C9C0CE;border-radius:6px;min-height:48px;width:100%;color:var(--ink)}
 .field textarea{resize:vertical;min-height:110px}
 .form .note{font-size:14px;color:var(--muted)}
-
-/* footer */
-.foot{background:#170C1D;color:#BFB3C6;font-size:15px}
-.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:56px;padding-bottom:40px}
+.foot{background:#12081A;color:#BFB3C6;font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:56px;padding-bottom:36px}
 .foot-brand{display:flex;gap:16px;align-items:center}
-.foot-brand img{width:64px;height:64px;border-radius:4px}
+.foot-brand img{width:72px;height:72px;border-radius:4px}
 .foot-brand b{display:block;font-family:Montserrat,sans-serif;color:#fff;font-size:18px}
 .foot h3{color:#fff;font-size:16px;margin-bottom:12px}
 .foot a{color:#E5DDE9;text-decoration:none}.foot a:hover{color:var(--yellow)}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.foot .legal{grid-column:1/-1;border-top:1px solid #33233B;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
+.foot .legal{grid-column:1/-1;border-top:1px solid #2E2036;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
 
+@media (hover:none),(max-width:1000px){.stage{background-attachment:scroll}}
 @media (max-width:1000px){
- .hero .wrap,.about,.contact .wrap{grid-template-columns:1fr;gap:48px}
- .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menu-btn{display:grid;place-items:center}
+ .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 24px 20px;box-shadow:0 12px 24px rgba(30,10,40,.12);display:none}
+ .nav.open{display:flex}
+ .nav a:not(.btn){color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+ .nav a.btn{margin-top:14px}
+ .rail{display:none}
+ .stage-card{margin-left:0}
+ .stage{min-height:86vh}
+ .counters .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .counter:nth-child(3){border-left:0;padding-left:0}
+ .counter:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
+ .map-wrap{grid-template-columns:1fr}
+ #map{height:440px}
+ .places{max-height:none}
+ .about,.contact .wrap{grid-template-columns:1fr;gap:48px}
  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
  .client-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .steps{grid-template-columns:1fr;gap:18px}
- .steps::before{top:0;bottom:0;left:27px;right:auto;width:2px;height:auto}
- .steps li{display:grid;grid-template-columns:56px 1fr;gap:4px 20px;text-align:left}
- .steps .num{grid-row:span 2;margin:0}
- .steps h3{margin-top:4px}
- .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
- .trust .wrap>div:nth-child(3){border-left:0;padding-left:0}
- .trust .wrap>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
  .foot .wrap{grid-template-columns:1fr 1fr}
  .foot .foot-col1{grid-column:1/-1}
 }
 @media (max-width:640px){
- .band{padding:68px 0}
- .top{position:static}
- .brand img{width:58px;height:58px}
- .brand-name{font-size:18px}
- .hero .wrap{padding-top:56px;padding-bottom:64px}
- .hero-logo{width:96px;height:96px}
- .mosaic{grid-template-rows:150px 150px 130px;gap:10px}
- .services,.team,.client-grid{grid-template-columns:1fr}
+ .band{padding:76px 0}
+ .brand img{width:52px;height:52px}
+ .brand-name{font-size:17px}
+ .brand-sub{display:none}
+ .hero-inner{padding-top:120px;padding-bottom:40px}
+ .hero .lede{font-size:18px}
+ .counter{padding:18px 12px}
+ .stage-num{font-size:84px}
+ .compare{aspect-ratio:4/3}
+ .team,.client-grid{grid-template-columns:1fr}
  .client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .trust .wrap{grid-template-columns:1fr}
- .trust .wrap>div,.trust .wrap>div:nth-child(3){border-left:0;padding:22px 0;border-bottom:1px solid var(--line)}
- .trust .wrap>div:last-child{border-bottom:0}
  .timeline li{grid-template-columns:72px 1fr}
+ .list-panel{padding:20px}
+ .sched td.t{display:none}.sched th.t{display:none}
  .form{padding:24px}
  .foot .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ .stage-card{opacity:1;transform:none;transition:none}
+ .work,.work:hover{transition:none;transform:none}
+ html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top-bar">
  <div class="wrap">
-  <a class="brand" href="#top"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="72" height="72"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
-  <nav class="nav" aria-label="Main">
-   <a href="#services">Services</a>
+  <a class="brand" href="#top"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="64" height="64"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#story">How we work</a>
+   <a href="#map-section">Where we’ve worked</a>
    <a href="#projects">Projects</a>
-   <a href="#experience">Experience</a>
    <a href="#team">Team</a>
-   <a href="#about">About</a>
    <a href="#contact">Contact</a>
-   <a class="btn btn--purple" href="tel:+27823213329">Call 082 321 3329</a>
+   <a class="btn btn--yellow" href="tel:+27823213329">Call 082 321 3329</a>
   </nav>
  </div>
 </header>
 
 <main id="top">
+
 <section class="hero" aria-labelledby="hero-h">
+ <video id="hero-video" muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/4010/4010-thumb-720-0.jpg" aria-hidden="true">
+  <source src="https://assets.mixkit.co/videos/4010/4010-720.mp4" type="video/mp4">
+ </video>
+ <div class="wrap hero-inner">
+  <h1 id="hero-h">Turnkey construction and maintenance</h1>
+  <p class="tagline">From plans to handover.</p>
+  <p class="lede">Quantity surveyors, project managers and builders in Boksburg. We design, cost, manage, build and maintain, so you deal with one team for the whole job.</p>
+  <div class="ctas">
+   <a class="btn btn--yellow" href="https://wa.me/27823213329"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp Nawaaz</a>
+   <a class="btn btn--ghost" href="#story">See how we work</a>
+  </div>
+ </div>
+ <div class="counters" aria-label="At a glance">
+  <div class="wrap">
+   <div class="counter"><b><span data-count="years">60</span><small>+</small></b><span>Years since our practice began</span></div>
+   <div class="counter"><b><span data-count="projects">50</span><small>+</small></b><span>Projects on record</span></div>
+   <div class="counter"><b><span data-count="1995">1995</span></b><span>Our principal QS since</span></div>
+   <div class="counter"><b>Level 1</b><span>B-BBEE contributor</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="story-intro" aria-labelledby="story-h">
+ <div class="wrap head head--center">
+  <span class="kicker">Turnkey since 2017</span>
+  <h2 id="story-h">From plans to handover, step by step</h2>
+  <p>One team takes your project through every stage. Scroll to follow a project from the first drawing to the keys.</p>
+ </div>
+</section>
+
+<section class="story" id="story" aria-label="The five stages of a project">
+ <nav class="rail" aria-label="Project stages">
+  <ol>
+   <li><a href="#s1" data-stage="s1"><span>1</span>Design</a></li>
+   <li><a href="#s2" data-stage="s2"><span>2</span>Cost</a></li>
+   <li><a href="#s3" data-stage="s3"><span>3</span>Manage</a></li>
+   <li><a href="#s4" data-stage="s4"><span>4</span>Build</a></li>
+   <li><a href="#s5" data-stage="s5"><span>5</span>Maintain</a></li>
+  </ol>
+ </nav>
+ <article class="stage" id="s1" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?fm=jpg&amp;q=65&amp;w=2000&amp;auto=format&amp;fit=crop')">
+  <div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">01</div><h3>Design</h3><p>We turn your idea into architectural plans and drawings, and take them through council approvals so your project is ready to build.</p><ul><li>Architectural plans</li><li>Drawings</li><li>Approvals</li></ul></div></div>
+ </article>
+ <article class="stage" id="s2" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?fm=jpg&amp;q=65&amp;w=2000&amp;auto=format&amp;fit=crop')">
+  <div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">02</div><h3>Cost</h3><p>Our registered quantity surveyors price every item before you commit, so you know what the job will cost and where the money goes.</p><ul><li>Feasibility studies</li><li>Cost planning</li><li>Bills of quantities</li><li>Tender documents</li><li>Procurement</li></ul></div></div>
+ </article>
+ <article class="stage" id="s3" style="background-image:url('https://images.unsplash.com/photo-1647735282077-c12699af40be?fm=jpg&amp;q=65&amp;w=2000&amp;auto=format&amp;fit=crop')">
+  <div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">03</div><h3>Manage</h3><p>We run the programme, the contractors and the site meetings, and keep you updated with clear progress reports and cash-flow projections.</p><ul><li>Project management</li><li>Contractor selection</li><li>Progress reports</li><li>Cash-flow planning</li></ul></div></div>
+ </article>
+ <article class="stage" id="s4" style="background-image:url('https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?fm=jpg&amp;q=65&amp;w=2000&amp;auto=format&amp;fit=crop')">
+  <div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">04</div><h3>Build</h3><p>Our building team and trusted subcontractors construct it, from earthworks and slabs to the final finishes, with valuations and payment certificates along the way.</p><ul><li>New buildings</li><li>Extensions and renovations</li><li>Civil and structural</li><li>Valuations</li><li>Final account</li></ul></div></div>
+ </article>
+ <article class="stage" id="s5" style="background-image:url('https://images.unsplash.com/photo-1589325999888-06f95cc11f61?fm=jpg&amp;q=65&amp;w=2000&amp;auto=format&amp;fit=crop')">
+  <div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">05</div><h3>Maintain</h3><p>After handover we stay on: planned and call-out maintenance, maintenance cost advice and facilities management keep your building working.</p><ul><li>Repairs and maintenance</li><li>Facilities management</li><li>Life-cycle costing</li></ul></div></div>
+ </article>
+</section>
+
+<section class="band" aria-labelledby="ba-h">
  <div class="wrap">
-  <div>
-   <img class="hero-logo" src="logo.svg" alt="" width="128" height="128">
-   <h1 id="hero-h">Turnkey construction and maintenance</h1>
-   <p class="tagline">From plans to handover.</p>
-   <p class="lede">Quantity surveyors, project managers and builders in Boksburg. We design, cost, manage, build and maintain, so you deal with one team for the whole job.</p>
-   <div class="ctas">
-    <a class="btn btn--yellow" href="https://wa.me/27823213329"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp Nawaaz</a>
-    <a class="btn btn--white" href="#projects">View our projects</a>
+  <div class="head head--center">
+   <span class="kicker">Drag the slider</span>
+   <h2 id="ba-h">See it built</h2>
+   <p>The new masjid in Rustenburg, delivered as a turnkey project in 2025. Drag to go from building site to finished building.</p>
+  </div>
+  <div class="compare" id="compare" style="--pos:50%">
+   <img src="img/rustenburg-before.jpg" alt="The Rustenburg masjid site during construction" width="615" height="284">
+   <img class="after" src="img/rustenburg-after.jpg" alt="The finished Rustenburg masjid" width="528" height="288">
+   <span class="tag tag--b">Building site</span><span class="tag tag--a">Handover</span>
+   <span class="handle"></span>
+   <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+   <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the building site with the finished masjid">
+  </div>
+  <p class="compare-note">Masjid Ashra Mubashara, Rustenburg</p>
+ </div>
+</section>
+
+<section class="band map-band" id="map-section" aria-labelledby="map-h">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="map-h">Where we’ve worked</h2>
+   <p>Fire stations, clinics, schools, police stations, libraries, housing, factories and masjids across Gauteng and beyond. Choose a type, then tap a pin.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects by type"></div>
+  <div class="map-wrap">
+   <div id="map" role="region" aria-label="Map of project locations"></div>
+   <div class="places">
+    <h3 id="places-title">All projects</h3>
+    <p class="sum" id="places-sum"></p>
+    <ul id="places-list"></ul>
    </div>
   </div>
-  <div class="mosaic">
-   <figure class="tall"><img src="img/masjid-mackenzie-park.jpg" alt="Minaret and entrance of the Mifta ul Khair masjid" width="315" height="413"><figcaption>Mifta ul Khair masjid, 2024</figcaption></figure>
-   <figure><img src="img/masjid-rustenburg.jpg" alt="New masjid in Rustenburg at night" width="365" height="273"><figcaption>New masjid, Rustenburg, 2025</figcaption></figure>
-   <figure><img src="img/bliss-mosque-truckport.jpg" alt="New mosque at the Bliss Brands site" width="729" height="377"><figcaption>Bliss Brands, 2022</figcaption></figure>
-   <figure class="wide"><img src="img/willowmoore-secondary.jpg" alt="New school block at Willowmoore Secondary School" width="634" height="308"><figcaption>Willowmoore Secondary School, 2020</figcaption></figure>
+  <p class="map-note">Pins mark the town or suburb, not the exact site.</p>
+  <div class="list-panel">
+   <h3 id="list-title">All projects</h3>
+   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col" class="t">Area</th><th scope="col">Completed</th></tr></thead><tbody id="list-body"></tbody></table>
+   <button class="btn btn--purple more-btn" id="more-btn" type="button" hidden>Show all projects</button>
   </div>
- </div>
-</section>
-
-<section class="trust" aria-label="At a glance">
- <div class="wrap">
-  <div><b>Since 1965</b><span>Established practice</span></div>
-  <div><b>Turnkey since 2017</b><span>Our own professional and building team</span></div>
-  <div><b>B-BBEE Level 1</b><span>Level 1 contributor</span></div>
-  <div><b>PrQS</b><span>Registered professional quantity surveyor</span></div>
- </div>
-</section>
-
-<section class="band band--soft" id="services" aria-labelledby="svc-h">
- <div class="wrap">
-  <div class="head head--center">
-   <h2 id="svc-h">What we do</h2>
-   <p>Every professional and building service your project needs, under one roof.</p>
-  </div>
-  <div class="services">
-   <article class="service"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></div><h3>Quantity surveying</h3><p>Estimates, bills of quantities, tender and contract documents, valuations, payment certificates and final accounts.</p></article>
-   <article class="service"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 12l2 2 4-4"/><path d="M9 18h6"/></svg></div><h3>Project management</h3><p>From inception to close-out: programmes, cash-flow projections, contractors, site meetings and progress reports.</p></article>
-   <article class="service"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Cost and commercial management</h3><p>Feasibility studies, cost planning, procurement strategy, risk and value management, and advice on contractual claims.</p></article>
-   <article class="service"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Architecture and design</h3><p>Plans, drawings and approvals that turn your idea into a project ready to build.</p></article>
-   <article class="service"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21V10h7v11"/><path d="M11 21V4h9v17"/><path d="M14 8h3M14 12h3M14 16h3M7 14h1"/></svg></div><h3>Construction and civil</h3><p>New buildings, extensions, renovations, roads, slabs, infrastructure, and civil and structural work.</p></article>
-   <article class="service"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Maintenance and facilities</h3><p>Repairs and maintenance, maintenance cost advice, facilities management and life-cycle costing.</p></article>
-  </div>
-  <div class="qs-stages">
-   <h3>Our quantity surveying covers every stage</h3>
-   <ol><li>Cost advice and feasibility</li><li>Budget and cost planning</li><li>Procurement</li><li>Bills of quantities</li><li>Tender and contract documents</li><li>Contractor selection</li><li>Valuations</li><li>Variations</li><li>Final account</li></ol>
-  </div>
- </div>
-</section>
-
-<section class="band" aria-labelledby="proc-h">
- <div class="wrap">
-  <div class="head head--center">
-   <h2 id="proc-h">How a turnkey project works</h2>
-   <p>Since 2017 we’ve delivered complete projects with our own consultants and artisans.</p>
-  </div>
-  <ol class="steps">
-   <li><span class="num">1</span><h3>Design</h3><p>Architectural plans and approvals.</p></li>
-   <li><span class="num">2</span><h3>Cost</h3><p>Quantity surveying and a budget you can rely on.</p></li>
-   <li><span class="num">3</span><h3>Manage</h3><p>Programme, contractors and quality on site.</p></li>
-   <li><span class="num">4</span><h3>Build</h3><p>Construction through to handover.</p></li>
-   <li><span class="num">5</span><h3>Maintain</h3><p>Repairs and upkeep once you’ve moved in.</p></li>
-  </ol>
  </div>
 </section>
 
 <section class="band band--soft" id="projects" aria-labelledby="proj-h">
  <div class="wrap">
   <div class="head">
-   <h2 id="proj-h">Turnkey projects</h2>
-   <p>Designed, managed and built by our own team.</p>
+   <h2 id="proj-h">Projects we’ve built</h2>
+   <p>Turnkey projects designed, managed and built by our own team.</p>
   </div>
   <div class="gallery">
    <figure class="work"><img src="img/masjid-rustenburg.jpg" alt="New masjid in Rustenburg at night" loading="lazy" width="365" height="273"><figcaption><b>New masjid, Rustenburg</b><span>Masjid Ashra Mubashara</span><span class="yr">2025</span></figcaption></figure>
@@ -327,94 +404,18 @@ html:not(.js) .tabs{display:none}
  </div>
 </section>
 
-<section class="band" id="experience" aria-labelledby="exp-h">
+<section class="band" aria-labelledby="clients-h">
  <div class="wrap">
-  <div class="head">
-   <h2 id="exp-h">Quantity surveying experience</h2>
-   <p>Public and private projects across Gauteng and beyond. Choose a category to see the projects.</p>
-  </div>
-  <div class="tabs" role="tablist" aria-label="Project categories">
-   <button class="tab" role="tab" id="t-fire" aria-controls="p-fire" aria-selected="true">Fire stations</button>
-   <button class="tab" role="tab" id="t-police" aria-controls="p-police" aria-selected="false" tabindex="-1">Police stations</button>
-   <button class="tab" role="tab" id="t-health" aria-controls="p-health" aria-selected="false" tabindex="-1">Clinics and hospitals</button>
-   <button class="tab" role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Schools and colleges</button>
-   <button class="tab" role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false" tabindex="-1">Libraries</button>
-   <button class="tab" role="tab" id="t-house" aria-controls="p-house" aria-selected="false" tabindex="-1">Social housing</button>
-   <button class="tab" role="tab" id="t-ind" aria-controls="p-ind" aria-selected="false" tabindex="-1">Industrial and commercial</button>
-   <button class="tab" role="tab" id="t-rel" aria-controls="p-rel" aria-selected="false" tabindex="-1">Religious and residential</button>
-   <button class="tab" role="tab" id="t-maint" aria-controls="p-maint" aria-selected="false" tabindex="-1">Maintenance</button>
-  </div>
-
-  <div class="panel" role="tabpanel" id="p-fire" aria-labelledby="t-fire">
-   <h3>Fire stations and bus depot</h3><p class="for">City of Ekurhuleni</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>Vosloorus Bus Depot</td><td>2021</td></tr><tr><td>New Olifantsfontein Fire Station</td><td>2020</td></tr><tr><td>Restoration of the old Germiston Fire Station</td><td>2019</td></tr><tr><td>Zonkizizwe Fire Station</td><td>2014</td></tr><tr><td>Tsakane Fire Station</td><td>2011</td></tr><tr><td>Etwatwa Fire Station</td><td>2009</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-police" aria-labelledby="t-police" hidden>
-   <h3>Police stations</h3><p class="for">Department of Public Works</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>Leslie Police Station</td><td>2016</td></tr><tr><td>Actonville Police Station</td><td>2013</td></tr><tr><td>Duduza Police Station</td><td>2010</td></tr><tr><td>Dunnottar Police Station</td><td>2009</td></tr><tr><td>Tokoza Police Station</td><td>2006</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-health" aria-labelledby="t-health" hidden>
-   <h3>Clinics and hospitals</h3><p class="for">City of Ekurhuleni and private clients</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>Crownmed Day Hospital: radiology, optometry and pharmacy</td><td>In progress</td></tr><tr><td>Khumalo Clinic</td><td>2016</td></tr><tr><td>Villa Lisa Clinic</td><td>2015</td></tr><tr><td>Springs Clinic</td><td>2013</td></tr><tr><td>Joy Clinic</td><td>2013</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden>
-   <h3>Schools, colleges and stadium</h3><p class="for">Gauteng Department of Infrastructure Development and others</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>Summerfield Primary School</td><td>2022</td></tr><tr><td>Benoni Primary School</td><td>2021</td></tr><tr><td>Katlehong Stadium</td><td>2020</td></tr><tr><td>Daspoort School</td><td>2016</td></tr><tr><td>Botse Botse School</td><td>2015</td></tr><tr><td>Ekurhuleni West College (various)</td><td>2015</td></tr><tr><td>Amogalang School</td><td>2014</td></tr><tr><td>Tshegofatsong School</td><td>2014</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-lib" aria-labelledby="t-lib" hidden>
-   <h3>Libraries</h3><p class="for">City of Ekurhuleni</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>HP Mokoka Library</td><td>2025</td></tr><tr><td>Isaac Mokoena Library</td><td>2025</td></tr><tr><td>Springs Public Library</td><td>2020</td></tr><tr><td>Brakpan Library</td><td>2013</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-house" aria-labelledby="t-house" hidden>
-   <h3>Social housing</h3><p class="for">Johannesburg Social Housing Company (JOSHCO)</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>City Deep Estate: 300+ units</td><td>2015</td></tr><tr><td>City Deep Estate: infrastructure</td><td>2012</td></tr><tr><td>Balavista housing</td><td>2012</td></tr><tr><td>Rosabel Flats</td><td>2011</td></tr><tr><td>Citrine Court: 79 units</td><td>2010</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-ind" aria-labelledby="t-ind" hidden>
-   <h3>Industrial and commercial</h3><p class="for">Public and private clients</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>Bliss Brands: tank farm, roads, plinths and earthworks</td><td>2021–2025</td></tr><tr><td>M5 Auto showroom slab</td><td>2023</td></tr><tr><td>Driehoek offices, City of Ekurhuleni</td><td>2014</td></tr><tr><td>Driehoek warehouse, City of Ekurhuleni</td><td>2013</td></tr><tr><td>Bliss Chemicals industrial plant</td><td>2013</td></tr><tr><td>Nigel Shopping Centre</td><td>2010</td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-rel" aria-labelledby="t-rel" hidden>
-   <h3>Religious and residential</h3><p class="for">Private clients</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>New masjid, Rustenburg</td><td>2025</td></tr><tr><td>New masjid, Mackenzie Park</td><td>2024</td></tr><tr><td>Saxonwold apartments</td><td>2016</td></tr><tr><td>Boksburg housing</td><td>2014</td></tr><tr><td>Waterfall Estate</td><td></td></tr>
-   </tbody></table>
-  </div>
-  <div class="panel" role="tabpanel" id="p-maint" aria-labelledby="t-maint" hidden>
-   <h3>Maintenance contracts</h3><p class="for">City of Ekurhuleni, as-and-when contracts</p>
-   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col">Completed</th></tr></thead><tbody>
-    <tr><td>John Barrable Hall</td><td>2016</td></tr><tr><td>Brakpan civic centre waterproofing</td><td>2016</td></tr><tr><td>Brakpan mechanical school</td><td>2016</td></tr><tr><td>Scribante flats</td><td>2016</td></tr><tr><td>Roof upgrade, Daveyton</td><td>2016</td></tr>
-   </tbody></table>
-  </div>
-
-  <div class="clients">
-   <h3>Clients we’ve worked with</h3>
-   <ul class="client-grid">
-    <li>City of Ekurhuleni</li><li>City of Tshwane</li><li>City of Johannesburg</li><li>Department of Public Works</li><li>Department of Transport</li><li>Department of Environmental Affairs</li><li>Gauteng Department of Education</li><li>Gauteng Department of Infrastructure Development</li><li>DBSA</li><li>Johannesburg Development Agency</li><li>JOSHCO</li><li>Ekurhuleni West TVET College</li><li>Bliss Brands</li><li>Crownmed Day Hospital</li><li>Voith</li><li>Norym Properties</li>
-   </ul>
-  </div>
+  <div class="head head--center"><h2 id="clients-h">Clients we’ve worked with</h2><p>Government, municipal and private clients.</p></div>
+  <ul class="client-grid">
+   <li>City of Ekurhuleni</li><li>City of Tshwane</li><li>City of Johannesburg</li><li>Department of Public Works</li><li>Department of Transport</li><li>Department of Environmental Affairs</li><li>Gauteng Department of Education</li><li>Gauteng Department of Infrastructure Development</li><li>DBSA</li><li>Johannesburg Development Agency</li><li>JOSHCO</li><li>Ekurhuleni West TVET College</li><li>Bliss Brands</li><li>Crownmed Day Hospital</li><li>Voith</li><li>Norym Properties</li>
+  </ul>
  </div>
 </section>
 
 <section class="band band--soft" id="team" aria-labelledby="team-h">
  <div class="wrap">
-  <div class="head head--center">
-   <h2 id="team-h">Our team</h2>
-   <p>Qualified, experienced people on every project.</p>
-  </div>
+  <div class="head head--center"><h2 id="team-h">Our team</h2><p>Qualified, experienced people on every project.</p></div>
   <div class="team">
    <div class="person person--lead"><div class="avatar" aria-hidden="true">NB</div><h3>Nawaaz Ahmed Bismilla</h3><p class="role">Managing Director and Principal</p><ul><li>BSc Quantity Surveying (Wits)</li><li>Professional Quantity Surveyor, SACQSP</li><li>Member, ASAQS</li><li>Quantity surveyor since 1995</li></ul></div>
    <div class="person"><div class="avatar" aria-hidden="true">SM</div><h3>Solomon Nhlanhla Magowa</h3><p class="role">Project Manager</p><ul><li>BTech Construction Management (TUT)</li><li>18 years’ experience</li></ul></div>
@@ -429,7 +430,7 @@ html:not(.js) .tabs{display:none}
   <div class="head">
    <h2 id="about-h">Six decades in the built environment</h2>
    <p>Based in Boksburg, we’ve worked on schools and colleges, clinics, police and fire stations, libraries, housing, shopping centres, offices, warehouses, religious buildings and homes, for government and private clients.</p>
-   <span class="pill">Proud Level 1 B-BBEE contributor</span>
+   <span class="kicker" style="margin-top:22px">Proud Level 1 B-BBEE contributor</span>
   </div>
   <ol class="timeline">
    <li><span class="yr">1965</span><p>Our practice is founded as a quantity surveying partnership.</p></li>
@@ -444,15 +445,12 @@ html:not(.js) .tabs{display:none}
 <section class="band contact" id="contact" aria-labelledby="contact-h">
  <div class="wrap">
   <div>
-   <div class="head">
-    <h2 id="contact-h">Start your project</h2>
-    <p>Tell us what you need, and we’ll come back to you with a plan and a price.</p>
-   </div>
+   <div class="head"><h2 id="contact-h">Start your project</h2><p>Tell us what you need, and we’ll come back to you with a plan and a price.</p></div>
    <div class="reach">
     <div><span class="k">Call or WhatsApp Nawaaz Bismilla</span><a class="v big" href="tel:+27823213329">082 321 3329</a></div>
     <div><span class="k">Also call</span><a class="v" href="tel:+27680939416">068 093 9416</a></div>
     <div><span class="k">Email</span><a class="v" href="mailto:info@kbqs.co.za">info@kbqs.co.za</a></div>
-    <div><span class="k">Office</span><address class="v">14 Manie Maritz Street, Beyers Park, Boksburg</address><a class="v map" href="https://www.google.com/maps/search/?api=1&amp;query=14+Manie+Maritz+Street+Beyers+Park+Boksburg">Open in Google Maps</a></div>
+    <div><span class="k">Office</span><address class="v">14 Manie Maritz Street, Beyers Park, Boksburg</address><a class="v map-link" href="https://www.google.com/maps/search/?api=1&amp;query=14+Manie+Maritz+Street+Beyers+Park+Boksburg">Open in Google Maps</a></div>
    </div>
   </div>
   <form class="form" id="enquiry">
@@ -470,52 +468,239 @@ html:not(.js) .tabs{display:none}
 
 <footer class="foot">
  <div class="wrap">
-  <div class="foot-col1">
-   <div class="foot-brand"><img src="logo.svg" alt="" width="64" height="64"><div><b>BISMILLA &amp; ASSOCIATES</b>Turnkey construction &amp; maintenance. From plans to handover.</div></div>
-  </div>
-  <div>
-   <h3>Contact</h3>
-   <ul><li><a href="tel:+27823213329">082 321 3329</a></li><li><a href="tel:+27680939416">068 093 9416</a></li><li><a href="mailto:info@kbqs.co.za">info@kbqs.co.za</a></li><li>14 Manie Maritz Street, Beyers Park, Boksburg</li></ul>
-  </div>
-  <div>
-   <h3>Company</h3>
-   <ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#team">Team</a></li></ul>
-  </div>
-  <div class="legal"><span>© <span id="year">2026</span> Bismilla &amp; Associates</span><span>Reg. no. 1997/009628/23, VAT no. 433 0165 319</span></div>
+  <div class="foot-col1"><div class="foot-brand"><img src="logo.svg" alt="" width="72" height="72"><div><b>BISMILLA &amp; ASSOCIATES</b>Turnkey construction &amp; maintenance. From plans to handover.</div></div></div>
+  <div><h3>Contact</h3><ul><li><a href="tel:+27823213329">082 321 3329</a></li><li><a href="tel:+27680939416">068 093 9416</a></li><li><a href="mailto:info@kbqs.co.za">info@kbqs.co.za</a></li><li>14 Manie Maritz Street, Beyers Park, Boksburg</li></ul></div>
+  <div><h3>Explore</h3><ul><li><a href="#story">How we work</a></li><li><a href="#map-section">Where we’ve worked</a></li><li><a href="#projects">Projects</a></li><li><a href="#team">Team</a></li></ul></div>
+  <div class="legal"><span>© <span id="year">2026</span> Bismilla &amp; Associates. Reg. no. 1997/009628/23, VAT no. 433 0165 319</span><span>Stock video: Mixkit. Stock photos: Unsplash. Map: © OpenStreetMap contributors, © CARTO</span></div>
  </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/27823213329" aria-label="WhatsApp Nawaaz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.4z"/></svg></a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
 (function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header turns solid after the video
+  var bar = document.getElementById('top-bar');
+  function onScroll() { bar.classList.toggle('solid', window.scrollY > window.innerHeight * 0.6); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menu-btn'), nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) bar.classList.add('solid'); else onScroll();
+  });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+  // Hero video: play unless the visitor prefers less motion
+  var vid = document.getElementById('hero-video');
+  if (!reduce) { vid.play().catch(function () {}); } else { vid.removeAttribute('autoplay'); }
+
+  // Project data
+  var TOWNS = {
+    joburg:['Johannesburg',-26.204,28.047], pretoria:['Pretoria',-25.735,28.19], midrand:['Midrand',-26.0,28.11],
+    olifants:['Olifantsfontein',-25.96,28.235], germiston:['Germiston',-26.218,28.168], wadeville:['Wadeville',-26.27,28.18],
+    boksburg:['Boksburg',-26.212,28.259], benoni:['Benoni',-26.188,28.32], brakpan:['Brakpan',-26.237,28.37],
+    springs:['Springs',-26.254,28.44], nigel:['Nigel',-26.43,28.475], dunnottar:['Dunnottar',-26.342,28.43],
+    duduza:['Duduza',-26.372,28.405], tsakane:['Tsakane',-26.352,28.37], daveyton:['Daveyton and Etwatwa',-26.13,28.43],
+    tokoza:['Tokoza',-26.355,28.135], katlehong:['Katlehong and Zonkizizwe',-26.345,28.168], vosloorus:['Vosloorus',-26.35,28.205],
+    leslie:['Leslie, Mpumalanga',-26.38,28.93], rustenburg:['Rustenburg',-25.667,27.242]
+  };
+  var CATS = [
+    ['all','All projects'],['tk','Turnkey'],['fire','Fire stations and transport'],['police','Police stations'],['health','Clinics and hospitals'],
+    ['edu','Schools and colleges'],['lib','Libraries'],['house','Social housing'],['ind','Industrial and commercial'],
+    ['rel','Religious and residential'],['maint','Maintenance contracts']
+  ];
+  // n: name, c: type, y: completed, t: town, tk: delivered as a turnkey project
+  var P = [
+    {n:'Vosloorus Bus Depot',c:'fire',y:'2021',t:'vosloorus'},
+    {n:'New Olifantsfontein Fire Station',c:'fire',y:'2020',t:'olifants'},
+    {n:'Restoration of the old Germiston Fire Station',c:'fire',y:'2019',t:'germiston'},
+    {n:'Zonkizizwe Fire Station',c:'fire',y:'2014',t:'katlehong'},
+    {n:'Tsakane Fire Station',c:'fire',y:'2011',t:'tsakane'},
+    {n:'Etwatwa Fire Station',c:'fire',y:'2009',t:'daveyton'},
+    {n:'Leslie Police Station',c:'police',y:'2016',t:'leslie'},
+    {n:'Actonville Police Station',c:'police',y:'2013',t:'benoni'},
+    {n:'Duduza Police Station',c:'police',y:'2010',t:'duduza'},
+    {n:'Dunnottar Police Station',c:'police',y:'2009',t:'dunnottar'},
+    {n:'Tokoza Police Station',c:'police',y:'2006',t:'tokoza'},
+    {n:'Crownmed Day Hospital: radiology, optometry and pharmacy',c:'health',y:'In progress',t:null},
+    {n:'Khumalo Clinic',c:'health',y:'2016',t:null},
+    {n:'Villa Lisa Clinic',c:'health',y:'2015',t:'boksburg'},
+    {n:'Springs Clinic',c:'health',y:'2013',t:'springs'},
+    {n:'Joy Clinic',c:'health',y:'2013',t:null},
+    {n:'Summerfield Primary School',c:'edu',y:'2022',t:'boksburg'},
+    {n:'Benoni Primary School: new school block',c:'edu',y:'2021',t:'benoni',tk:1},
+    {n:'Katlehong Stadium',c:'edu',y:'2020',t:'katlehong'},
+    {n:'Willowmoore Secondary School: new school block',c:'edu',y:'2020',t:'benoni',tk:1},
+    {n:'Daspoort School',c:'edu',y:'2016',t:'pretoria'},
+    {n:'Botse Botse School',c:'edu',y:'2015',t:null},
+    {n:'Ekurhuleni West College (various)',c:'edu',y:'2015',t:'germiston'},
+    {n:'Amogalang School',c:'edu',y:'2014',t:null},
+    {n:'Tshegofatsong School',c:'edu',y:'2014',t:null},
+    {n:'HP Mokoka Library',c:'lib',y:'2025',t:null},
+    {n:'Isaac Mokoena Library',c:'lib',y:'2025',t:null},
+    {n:'Springs Public Library',c:'lib',y:'2020',t:'springs'},
+    {n:'Brakpan Library',c:'lib',y:'2013',t:'brakpan'},
+    {n:'City Deep Estate: 300+ social housing units',c:'house',y:'2015',t:'joburg'},
+    {n:'City Deep Estate: infrastructure',c:'house',y:'2012',t:'joburg'},
+    {n:'Balavista housing',c:'house',y:'2012',t:'joburg'},
+    {n:'Rosabel Flats',c:'house',y:'2011',t:'joburg'},
+    {n:'Citrine Court: 79 social housing units',c:'house',y:'2010',t:'joburg'},
+    {n:'Bliss Brands: new plastic plant extension',c:'ind',y:'In progress',t:'wadeville',tk:1},
+    {n:'Bliss Brands: tank farm, roads and generator plinths',c:'ind',y:'2024',t:'wadeville',tk:1},
+    {n:'Bliss Brands: mosque, truckport and guardhouse',c:'ind',y:'2022',t:'wadeville',tk:1},
+    {n:'Bliss Brands: Springbok office upgrade',c:'ind',y:'2021',t:null,tk:1},
+    {n:'Bliss Brands: bulk earthworks and boundary wall',c:'ind',y:'2021',t:'wadeville'},
+    {n:'Bliss Brands: new warehouse',c:'ind',y:'2020',t:'wadeville',tk:1},
+    {n:'M5 Auto showroom slab',c:'ind',y:'2023',t:null,tk:1},
+    {n:'Driehoek offices, City of Ekurhuleni',c:'ind',y:'2014',t:'germiston'},
+    {n:'Driehoek warehouse, City of Ekurhuleni',c:'ind',y:'2013',t:'germiston'},
+    {n:'Bliss Chemicals industrial plant',c:'ind',y:'2013',t:null},
+    {n:'Nigel Shopping Centre',c:'ind',y:'2010',t:'nigel'},
+    {n:'New masjid, Rustenburg',c:'rel',y:'2025',t:'rustenburg',tk:1},
+    {n:'Prayer room, Crown Med Clinic, Fordsburg',c:'rel',y:'2025',t:'joburg',tk:1},
+    {n:'Mifta ul Khair masjid, Mackenzie Park',c:'rel',y:'2024',t:'benoni',tk:1},
+    {n:'Saxonwold apartments',c:'rel',y:'2016',t:'joburg'},
+    {n:'Boksburg housing',c:'rel',y:'2014',t:'boksburg'},
+    {n:'New private houses',c:'rel',y:'2018 and 2019',t:null,tk:1},
+    {n:'Waterfall Estate',c:'rel',y:'',t:'midrand'},
+    {n:'John Barrable Hall',c:'maint',y:'2016',t:'benoni'},
+    {n:'Brakpan civic centre waterproofing',c:'maint',y:'2016',t:'brakpan'},
+    {n:'Brakpan mechanical school',c:'maint',y:'2016',t:'brakpan'},
+    {n:'Scribante flats',c:'maint',y:'2016',t:null},
+    {n:'Roof upgrade, Daveyton',c:'maint',y:'2016',t:'daveyton'}
+  ];
+
+  // Counters
+  var nums = { years: new Date().getFullYear() - 1965, projects: P.length, 1995: 1995 };
+  var counted = false;
+  function runCounters() {
+    if (counted) return; counted = true;
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = nums[el.getAttribute('data-count')], start = el.getAttribute('data-count') === '1995' ? 1965 : 0;
+      if (reduce) { el.textContent = target; return; }
+      var t0 = null;
+      function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1600); el.textContent = Math.round(start + (target - start) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
     });
-    if (focus) tab.focus();
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t, false); });
-    t.addEventListener('keydown', function (e) {
-      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
-      if (j === null) return;
-      e.preventDefault();
-      select(tabs[(j + tabs.length) % tabs.length], true);
+  document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = nums[el.getAttribute('data-count')]; });
+  setTimeout(runCounters, 600);
+
+  // Story: reveal each stage and light up the rail
+  var stages = document.querySelectorAll('.stage'), railLinks = document.querySelectorAll('.rail a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          railLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-stage') === en.target.id); });
+        }
+      });
+    }, { threshold: 0.45 });
+    stages.forEach(function (s) { io.observe(s); });
+  } else { stages.forEach(function (s) { s.classList.add('in'); }); }
+
+  // Before / after slider
+  var cmp = document.getElementById('compare'), rng = cmp.querySelector('input');
+  function setPos(v) { cmp.style.setProperty('--pos', v + '%'); }
+  rng.addEventListener('input', function () { setPos(rng.value); });
+
+  // Map and filters
+  var current = 'all', map = null, layer = null, expanded = false;
+  document.getElementById('more-btn').addEventListener('click', function () { expanded = true; render(); });
+  var chips = document.getElementById('chips');
+  CATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = c[1];
+    b.setAttribute('aria-pressed', c[0] === 'all' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      current = c[0]; expanded = false;
+      chips.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render();
     });
+    chips.appendChild(b);
+  });
+  function inCat(p) { return current === 'all' || (current === 'tk' ? p.tk : p.c === current); }
+  function catName(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === k) return CATS[i][1]; return ''; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+
+  if (window.L) {
+    map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView([-26.2, 28.25], 9);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  } else {
+    document.getElementById('map').innerHTML = '<p style="padding:24px;color:#fff">The map could not load. The full project list is below.</p>';
+  }
+
+  function render() {
+    var list = P.filter(inCat), byTown = {};
+    list.forEach(function (p) { if (p.t) (byTown[p.t] = byTown[p.t] || []).push(p); });
+    var towns = Object.keys(byTown).sort(function (a, b) { return byTown[b].length - byTown[a].length; });
+    var title = current === 'all' ? 'All projects' : catName(current);
+    document.getElementById('places-title').textContent = title;
+    document.getElementById('list-title').textContent = title + ' (' + list.length + ')';
+    document.getElementById('places-sum').textContent = list.length + ' projects, ' + towns.length + ' areas on the map';
+
+    // side list of areas
+    var ul = document.getElementById('places-list'); ul.innerHTML = '';
+    towns.forEach(function (k) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = '<span>' + esc(TOWNS[k][0]) + '</span><b>' + byTown[k].length + '</b>';
+      b.addEventListener('click', function () { if (map) { map.flyTo([TOWNS[k][1], TOWNS[k][2]], 12, { duration: reduce ? 0 : 0.8 }); markers[k] && markers[k].openPopup(); document.getElementById('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } });
+      li.appendChild(b); ul.appendChild(li);
+    });
+
+    // pins
+    var markers = {};
+    if (map) {
+      layer.clearLayers();
+      var bounds = [];
+      towns.forEach(function (k) {
+        var n = byTown[k].length, size = Math.min(52, 30 + n * 3);
+        var icon = L.divIcon({ className: '', html: '<div class="pin">' + n + '</div>', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+        var html = '<h4>' + esc(TOWNS[k][0]) + '</h4><ul>' + byTown[k].map(function (p) { return '<li>' + esc(p.n) + (p.y ? ' <span class="y">' + esc(p.y) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+        markers[k] = L.marker([TOWNS[k][1], TOWNS[k][2]], { icon: icon, title: TOWNS[k][0] }).bindPopup(html, { maxWidth: 300 }).addTo(layer);
+        if (!(towns.length > 3 && (k === 'rustenburg' || k === 'leslie'))) bounds.push([TOWNS[k][1], TOWNS[k][2]]);
+      });
+      if (bounds.length > 1) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 11 });
+      else if (bounds.length === 1) map.setView(bounds[0], 11);
+    }
+
+    // full table
+    var body = document.getElementById('list-body'); body.innerHTML = '';
+    var LIMIT = 12, more = document.getElementById('more-btn');
+    var shown = expanded || list.length <= LIMIT + 3 ? list : list.slice(0, LIMIT);
+    more.hidden = shown.length === list.length;
+    more.textContent = 'Show all ' + list.length + ' projects';
+    shown.forEach(function (p) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(p.n) + (p.tk ? '<span class="tk-badge">Turnkey</span>' : '') + '</td><td class="t">' + (p.t ? esc(TOWNS[p.t][0]) : '') + '</td><td class="y">' + esc(p.y) + '</td>';
+      body.appendChild(tr);
+    });
+  }
+  render();
+
+  // Enquiry form opens WhatsApp with the message filled in
+  document.getElementById('enquiry').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var lines = ['Hi Nawaaz, I have an enquiry from the website.', 'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim()];
+    if (f.email.value.trim()) lines.push('Email: ' + f.email.value.trim());
+    lines.push('', f.message.value.trim());
+    window.open('https://wa.me/27823213329?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 })();
-document.getElementById('enquiry').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var lines = ['Hi Nawaaz, I have an enquiry from the website.', 'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim()];
-  if (f.email.value.trim()) lines.push('Email: ' + f.email.value.trim());
-  lines.push('', f.message.value.trim());
-  window.open('https://wa.me/27823213329?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-});
 </script>
 </body>
 </html>
