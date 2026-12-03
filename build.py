@@ -120,6 +120,32 @@ GALLERY = [  # own project photos, used only in project sections
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
 ]
 
+CERTS = [  # Nawaaz Bismilla's qualifications (cleaned-up photos of the framed originals)
+    dict(f="cert-sacqsp-professional-qs", w=1500, h=962, sw=760, sh=487, title="Registered Quantity Surveyor",
+         org="South African Council for the Quantity Surveying Profession (SACQSP)", meta="Registration no. 2827, 12 November 1998",
+         alt="SACQSP certificate registering Nawaaz Ahmed Bismilla as a quantity surveyor, number 2827, dated 12 November 1998"),
+    dict(f="cert-wits-bsc-qs", w=1000, h=1385, sw=520, sh=720, title="BSc Quantity Surveying",
+         org="University of the Witwatersrand, Johannesburg", meta="Degree conferred 23 May 1995",
+         alt="Wits University degree certificate: Nawaaz Ahmed Bismilla, Bachelor of Science in Quantity Surveying, 23 May 1995"),
+    dict(f="cert-asaqs-member", w=1450, h=998, sw=760, sh=523, title="Member of the ASAQS",
+         org="Association of South African Quantity Surveyors", meta="Member no. 3406, since 1 December 1994",
+         alt="ASAQS certificate: Nawaaz Ahmed Bismilla enrolled as an ordinary member, number 3406, 1 December 1994"),
+    dict(f="cert-sacqsp-qs-in-training", w=1360, h=930, sw=760, sh=519, title="Quantity Surveyor in Training",
+         org="South African Council for the Quantity Surveying Profession (SACQSP)", meta="Registration no. 1551, 1 December 1994",
+         alt="SACQSP certificate registering Nawaaz Ahmed Bismilla as a quantity surveyor in training, number 1551, 1 December 1994"),
+]
+CERT = {c["f"]: c for c in CERTS}
+
+
+def cert_caption(c):
+    return f'{c["title"]}, {c["org"]}. {c["meta"]}.'
+
+
+def cert_grid():
+    cards = "".join(f'''<figure class="cert"><a href="img/{c["f"]}.jpg" data-lightbox data-caption="{e(cert_caption(c))}"><img src="img/{c["f"]}-sm.jpg" alt="{e(c["alt"])}" width="{c["sw"]}" height="{c["sh"]}" loading="lazy"></a><figcaption><b>{e(c["title"])}</b><span>{e(c["org"])}</span><span>{e(c["meta"])}</span></figcaption></figure>''' for c in CERTS)
+    return f'<div class="certs">{cards}</div>'
+
+
 CLIENTS = ["City of Ekurhuleni", "City of Tshwane", "City of Johannesburg", "Department of Public Works", "Department of Transport",
            "Department of Environmental Affairs", "Gauteng Department of Education", "Gauteng Department of Infrastructure Development",
            "DBSA", "Johannesburg Development Agency", "JOSHCO", "Ekurhuleni West TVET College", "Bliss Brands", "Crownmed Day Hospital",
@@ -228,18 +254,18 @@ SERVICES = [
          title="Quantity Surveyor East Rand | BOQs & Project Management | Bismilla & Associates",
          desc="Quantity surveying and project management on the East Rand: bills of quantities, cost estimates, payment certificates and contract administration, by a registered professional QS. Call 082 321 3329.",
          h1="Quantity surveying and project management", photo="photo-1503387837-b154d5074bd2",
-         lede="Bills of quantities, cost estimates, payment certificates and contract administration, from a quantity surveyor in practice since 1995.",
+         lede="Bills of quantities, cost estimates, payment certificates and contract administration, from a practice that started in quantity surveying in 1965.",
          wa="Hi Nawaaz, I need a quantity surveyor.", urgent=None,
          jobs=["Feasibility and cost advice", "Budget estimates and cost planning", "Bills of quantities", "Tender and contract documents",
                "Contractor selection and tender reports", "Valuations and payment certificates", "Variations and final accounts", "Project management and cash-flow planning"],
-         body=["Our principal, Nawaaz Bismilla, is a registered professional quantity surveyor (SACQSP) and a member of the ASAQS, and has worked as a quantity surveyor since 1995.",
+         body=["Our principal, Nawaaz Bismilla, holds a BSc in Quantity Surveying from Wits, is registered with the SACQSP (no. 2827) and is a member of the ASAQS. He has worked as a quantity surveyor since 1995.",
                "We have provided quantity surveying on fire stations, police stations, clinics, schools, libraries, social housing and industrial projects for government and private clients."],
          related=["all"]),
 ]
 SVC = {s["slug"]: s for s in SERVICES}
 
 # ---------------------------------------------------------------- shared parts
-NAV_PAGES = [("projects.html", "Projects"), ("areas.html", "Areas"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV_PAGES = [("qs-project-management.html", "Quantity surveying"), ("projects.html", "Projects"), ("areas.html", "Areas"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
 def org_jsonld():
@@ -304,7 +330,7 @@ def trust():
  <div class="wrap">
   <div><b>QS since 1995</b><span>Every job priced by a quantity surveyor</span></div>
   <div><b>Since 1965</b><span>Our practice’s roots in the built environment</span></div>
-  <div><b>PrQS, SACQSP</b><span>Registered professional quantity surveyor</span></div>
+  <div><b>Registered QS</b><span>SACQSP no. 2827, BSc QS (Wits)</span></div>
   <div><b>B-BBEE Level 1</b><span>Level 1 contributor</span></div>
  </div>
 </section>
@@ -359,6 +385,7 @@ def footer(wa_text="Hi Nawaaz, I found you on your website."):
  </div>
 </footer>
 <a class="wa-float" href="{wa(wa_text)}" aria-label="WhatsApp Nawaaz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.4z"/></svg></a>
+<dialog class="lightbox" id="lightbox" aria-label="Certificate"><button class="lb-close" type="button" aria-label="Close">×</button><img src="data:," alt=""><p></p></dialog>
 <nav class="phone-bar" aria-label="Contact"><a class="pb-call" href="tel:{PHONE_INTL}">{icon("phone")}Call</a><a class="pb-wa" href="{wa(wa_text)}">{icon("wa")}WhatsApp</a></nav>
 """
 
@@ -439,6 +466,35 @@ STAGES = [
 ]
 
 
+def qs_band():
+    a, b, c = CERT["cert-sacqsp-professional-qs"], CERT["cert-asaqs-member"], CERT["cert-wits-bsc-qs"]
+    def card(cls, x):
+        return f'<a class="{cls}" href="img/{x["f"]}.jpg" data-lightbox data-caption="{e(cert_caption(x))}"><img src="img/{x["f"]}-sm.jpg" alt="{e(x["alt"])}" width="{x["sw"]}" height="{x["sh"]}" loading="lazy"></a>'
+    jobs = ["Cost estimates and budgets", "Bills of quantities", "Tender documents and reports", "Valuations and payment certificates",
+            "Variations and final accounts", "Project management"]
+    return f"""<section class="band qs-band" aria-labelledby="qs-h">
+ <div class="wrap">
+  <div>
+   <span class="kicker">Where we started</span>
+   <h2 id="qs-h">Quantity surveyors since 1965</h2>
+   <p class="lead">Before we built anything, we priced it. Our practice began in quantity surveying, and our principal, Nawaaz Bismilla, has worked as a quantity surveyor since 1995. We provide QS services on their own, for clients, developers and contractors, as well as on our own projects.</p>
+   <ul class="jobs">{"".join(f"<li>{e(j)}</li>" for j in jobs)}</ul>
+   <div class="qs-facts">
+    <div><b>Registered QS</b><span>SACQSP no. 2827, since 1998</span></div>
+    <div><b>BSc QS</b><span>University of the Witwatersrand, 1995</span></div>
+    <div><b>ASAQS</b><span>Member no. 3406, since 1994</span></div>
+   </div>
+   <div class="ctas"><a class="btn btn--yellow" href="qs-project-management.html">Quantity surveying services</a><a class="btn btn--ghost" href="{wa("Hi Nawaaz, I need a quantity surveyor.")}">{icon("wa")}WhatsApp for a QS quote</a></div>
+  </div>
+  <div>
+   <div class="cert-stack">{card("cs-1", a)}{card("cs-2", b)}{card("cs-3", c)}</div>
+   <p class="cert-note">Nawaaz Bismilla’s qualifications. Tap a certificate to view it.</p>
+  </div>
+ </div>
+</section>
+"""
+
+
 def home():
     rail = "".join(f'<li><a href="#{sid}" data-stage="{sid}"><span>{int(num)}</span>{t}</a></li>' for sid, num, t, *_ in STAGES)
     stages = "".join(f"""<article class="stage" id="{sid}" style="background-image:url('{img(ph)}')"><div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">{num}</div><h3>{t}</h3><p>{e(txt)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in chips)}</ul></div></div></article>""" for sid, num, t, ph, txt, chips in STAGES)
@@ -449,9 +505,9 @@ def home():
     body = f"""<section class="hero" aria-labelledby="hero-h">
  <video id="hero-video" muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/4010/4010-thumb-720-0.jpg" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4010/4010-720.mp4" type="video/mp4"></video>
  <div class="wrap hero-inner">
-  <p class="eyebrow">Turnkey construction and maintenance in Boksburg and the East Rand</p>
+  <p class="eyebrow">Quantity surveyors and turnkey builders in Boksburg and the East Rand</p>
   <h1 id="hero-h">One call, from a dripping tap to a full build.</h1>
-  <p class="lede">Plumbing, electrical, waterproofing, maintenance, renovations and new builds, all priced by a quantity surveyor and handled by one team.</p>
+  <p class="lede">Quantity surveying and project management, plumbing, electrical, waterproofing, maintenance, renovations and new builds. Every job priced by a registered quantity surveyor and handled by one team.</p>
   <div class="ctas">{cta_pair("Hi Nawaaz, I found you on your website.")}</div>
  </div>
  <div class="counters" aria-label="At a glance">
@@ -471,11 +527,13 @@ def home():
    <a class="entry" href="plumbing.html" style="background-image:url('{img("photo-1676210134190-3f2c0d5cf58d", 1000)}')"><div><b>Fix it</b><p>Leaks, burst pipes, geysers, electrical faults, roof leaks and repairs.</p><span>Plumbing, electrical, roofing, repairs</span></div></a>
    <a class="entry" href="renovations-extensions.html" style="background-image:url('{img("photo-1618832515490-e181c4794a45", 1000)}')"><div><b>Renovate</b><p>Kitchens, bathrooms, extra rooms, garages and boundary walls.</p><span>Renovations and extensions</span></div></a>
    <a class="entry" href="new-builds-turnkey.html" style="background-image:url('{img("photo-1767926190150-219df0f0640f", 1000)}')"><div><b>Build turnkey</b><p>Plans, approval, costing, building and handover, by one team.</p><span>New builds and turnkey</span></div></a>
+   <a class="entry" href="qs-project-management.html" style="background-image:url('{img("photo-1503387837-b154d5074bd2", 1000)}')"><div><b>Cost and manage it</b><p>Bills of quantities, estimates, payment certificates and project management.</p><span>Quantity surveying</span></div></a>
   </div>
  </div>
 </section>
 
 {trust()}
+{qs_band()}
 <section class="band band--soft" aria-labelledby="svc-h">
  <div class="wrap">
   <div class="head head--center"><h2 id="svc-h">Our services</h2><p>Every trade and every professional service your property needs.</p></div>
@@ -519,8 +577,8 @@ def home():
 </section>
 
 {quote_band()}"""
-    page("index.html", "Bismilla & Associates | Builder, Plumber & Maintenance in Boksburg & East Rand",
-         "One call, from a dripping tap to a full build. Plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Boksburg and the East Rand. Call or WhatsApp 082 321 3329.",
+    page("index.html", "Bismilla & Associates | Quantity Surveyors, Builders & Maintenance in Boksburg",
+         "One call, from a dripping tap to a full build. Quantity surveying, project management, plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Boksburg and the East Rand. Call or WhatsApp 082 321 3329.",
          body, body_class="home")
 
 
@@ -532,7 +590,8 @@ def service_page(s):
     others = "".join(f'<a class="svc-card" href="{o["slug"]}.html"><span class="ic">{icon(o["icon"], width="1.8")}</span><h3>{e(o["short"])}</h3><p>{e(o["blurb"])}</p></a>' for o in SERVICES if o["slug"] != s["slug"])
     extra = ""
     if s["slug"] == "qs-project-management":
-        extra = f"""<section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
+        extra = f"""<section class="band" aria-labelledby="qual-h"><div class="wrap"><div class="head"><h2 id="qual-h">Qualifications</h2><p>Nawaaz Bismilla’s degree, professional registration and membership. Tap a certificate to view it.</p></div>{cert_grid()}</div></section>
+<section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
         extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we’ve delivered</h2></div>{gallery(GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
@@ -638,8 +697,9 @@ def about_page():
    <p>Since 2017 we have delivered full turnkey projects with our own professional and building team, and today we handle everything from a dripping tap to a full build: plumbing, electrical, waterproofing, maintenance, renovations, new builds, and quantity surveying and project management.</p>
    <h2>Registrations</h2>
    <div class="creds">
-    <div><b>Professional Quantity Surveyor</b><span>SACQSP, PrQS 2827 (Nawaaz Bismilla)</span></div>
-    <div><b>Member</b><span>Association of South African Quantity Surveyors</span></div>
+    <div><b>Registered Quantity Surveyor</b><span>SACQSP no. 2827 (Nawaaz Bismilla)</span></div>
+    <div><b>BSc Quantity Surveying</b><span>University of the Witwatersrand</span></div>
+    <div><b>ASAQS member</b><span>Member no. 3406</span></div>
     <div><b>B-BBEE</b><span>Level 1 contributor</span></div>
     <div><b>Company registration</b><span>1997/009628/23</span></div>
     <div><b>VAT number</b><span>433 0165 319</span></div>
@@ -647,25 +707,33 @@ def about_page():
   </div>
   <ol class="timeline">
    <li><span class="yr">1965</span><p>Our practice is founded as a quantity surveying partnership.</p></li>
-   <li><span class="yr">1995</span><p>Nawaaz Bismilla starts his career as a quantity surveyor.</p></li>
+   <li><span class="yr">1994</span><p>Nawaaz Bismilla registers with the SACQSP as a quantity surveyor in training and joins the ASAQS.</p></li>
+   <li><span class="yr">1995</span><p>He graduates from Wits with a BSc in Quantity Surveying and starts his career as a quantity surveyor.</p></li>
    <li><span class="yr">1997</span><p>Nawaaz becomes a partner in the practice.</p></li>
+   <li><span class="yr">1998</span><p>He is registered with the SACQSP as a quantity surveyor, no. 2827.</p></li>
    <li><span class="yr">2017</span><p>We start delivering full turnkey projects with our own building team.</p></li>
    <li><span class="yr">2021</span><p>The practice becomes Bismilla &amp; Associates, led by Nawaaz Bismilla.</p></li>
   </ol>
  </div>
 </section>
-<section class="band band--soft" aria-labelledby="team-h">
+<section class="band band--soft" aria-labelledby="qual-h">
+ <div class="wrap">
+  <div class="head"><h2 id="qual-h">Qualifications</h2><p>Our principal’s degree, professional registration and membership. Tap a certificate to view it.</p></div>
+  {cert_grid()}
+ </div>
+</section>
+<section class="band" aria-labelledby="team-h">
  <div class="wrap">
   <div class="head head--center"><h2 id="team-h">Our team</h2><p>Qualified, experienced people on every project.</p></div>
   <div class="team">
-   <div class="person person--lead"><div class="avatar" aria-hidden="true">NB</div><h3>Nawaaz Ahmed Bismilla</h3><p class="role">Managing Director and Principal</p><ul><li>BSc Quantity Surveying (Wits)</li><li>Professional Quantity Surveyor, SACQSP (PrQS 2827)</li><li>Member, ASAQS</li><li>Quantity surveyor since 1995</li></ul></div>
+   <div class="person person--lead"><div class="avatar" aria-hidden="true">NB</div><h3>Nawaaz Ahmed Bismilla</h3><p class="role">Managing Director and Principal</p><ul><li>BSc Quantity Surveying (Wits, 1995)</li><li>Registered Quantity Surveyor, SACQSP no. 2827</li><li>Member, ASAQS no. 3406</li><li>Quantity surveyor since 1995</li></ul></div>
    <div class="person"><div class="avatar" aria-hidden="true">SM</div><h3>Solomon Nhlanhla Magowa</h3><p class="role">Project Manager</p><ul><li>BTech Construction Management (TUT)</li><li>18 years’ experience</li></ul></div>
    <div class="person"><div class="avatar" aria-hidden="true">MP</div><h3>Mohammed Ismail Pandor</h3><p class="role">Document Control, Finance and Administration</p><ul><li>9 years’ experience</li></ul></div>
    <div class="person"><div class="avatar" aria-hidden="true">AB</div><h3>Aadil Bodiat</h3><p class="role">Technical Site Co-ordinator</p><ul><li>3 years’ experience</li></ul></div>
   </div>
  </div>
 </section>
-<section class="band" aria-labelledby="clients-h">
+<section class="band band--soft" aria-labelledby="clients-h">
  <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we’ve worked with</h2></div>
  <ul class="client-grid">{"".join(f"<li>{e(c)}</li>" for c in CLIENTS)}</ul></div>
 </section>

@@ -85,6 +85,24 @@
   });
 
   // Project filters, schedule table and map
+  // certificate viewer
+  var lb = $('#lightbox');
+  if (lb && typeof lb.showModal === 'function') {
+    var lbImg = $('img', lb), lbCap = $('p', lb);
+    $$('a[data-lightbox]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var thumb = $('img', a);
+        lbImg.src = a.getAttribute('href');
+        lbImg.alt = thumb ? thumb.alt : '';
+        lbCap.textContent = a.getAttribute('data-caption') || '';
+        lb.showModal();
+      });
+    });
+    lb.addEventListener('click', function (ev) { if (ev.target === lb) lb.close(); });
+    $('.lb-close', lb).addEventListener('click', function () { lb.close(); });
+  }
+
   var chips = $('#chips');
   if (!chips) return;
   var allowed = (chips.getAttribute('data-cats') || '').split(' ').filter(Boolean);
