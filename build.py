@@ -5,7 +5,7 @@ Edit the content here, then run:  python3 build.py
 """
 import json, html, os, urllib.parse
 
-SITE = "https://kbqs.co.za"
+SITE = "https://www.kbqs.co.za"
 PHONE, PHONE_INTL = "082 321 3329", "+27823213329"
 EMAIL = "info@kbqs.co.za"
 ADDRESS = "14 Manie Maritz Street, Beyers Park, Boksburg"
