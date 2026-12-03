@@ -78,6 +78,7 @@ P = [
     {"n": "Balavista housing", "c": "house", "y": "2012", "t": "joburg"},
     {"n": "Rosabel Flats", "c": "house", "y": "2011", "t": "joburg"},
     {"n": "Citrine Court: 79 social housing units", "c": "house", "y": "2010", "t": "joburg"},
+    {"n": "New warehouse: portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
     {"n": "Bliss Brands: new plastic plant extension", "c": "ind", "y": "In progress", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: tank farm, roads and generator plinths", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: mosque, truckport and guardhouse", "c": "ind", "y": "2022", "t": "wadeville", "tk": 1},
@@ -159,11 +160,54 @@ LEVISONS = [  # own photos: Levisons, Tubatse Crossing Mall (November 2026)
     ("levisons-display-table", 820, 615, "Steel and glass display table"),
     ("levisons-display-bay", 820, 615, "Wall display bay with LED edge lighting"),
 ]
+WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
+    ("warehouse-power-floating-dusk", 640, 1138, "Power floating the warehouse floor at dusk"),
+    ("warehouse-power-float", 640, 1138, "Power floating machines on the new floor slab"),
+    ("warehouse-slab-floating", 640, 1138, "Floor slab being finished with power floats"),
+    ("warehouse-finished-slab", 640, 1138, "The finished power-floated warehouse floor"),
+    ("warehouse-plastic", 820, 379, "Plastic laid under the floor slab"),
+    ("warehouse-foundation-pour", 640, 1138, "Concrete truck pouring the foundations"),
+    ("warehouse-boundary-wall", 640, 1138, "New boundary wall along the palisade fence"),
+    ("warehouse-laying-paving", 640, 1138, "Laying interlocking paving outside the warehouse"),
+    ("warehouse-paving", 640, 1138, "Paving outside the warehouse"),
+]
+WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating the new warehouse floor at dusk", "New warehouse, turnkey", "Steel structure, power-floated floor and paving", "In progress")
+WH_WHERE = "New warehouse, in progress since November 2026"
+
+
+def onsite_band():
+    return f"""<section class="band onsite" id="on-site" aria-labelledby="wh-h">
+ <div class="wrap">
+  <div class="onsite-grid">
+   <div class="reel"><video id="wh-video" muted playsinline loop controls preload="none" poster="img/warehouse-video-poster.jpg" aria-label="Progress video of the new warehouse"><source src="video/warehouse-progress.mp4" type="video/mp4"></video></div>
+   <div class="onsite-text">
+    <span class="kicker">On site now: turnkey project</span>
+    <h2 id="wh-h">New warehouse</h2>
+    <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
+    <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving.</p>
+    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Paving outside"])}</ul>
+   </div>
+  </div>
+  {shots(WAREHOUSE, WH_WHERE)}
+ </div>
+</section>
+"""
+
+
 LEV_CARD = ("levisons-storefront-sm.jpg", 820, 615, "Levisons store entrance at Tubatse Crossing Mall", "Turnkey shopfit, 4 weeks", "Levisons, Tubatse Crossing Mall, Burgersfort", "2026")
 
 
-def shots(items):
-    cells = "".join(f'''<a class="shot" href="img/{f}.jpg" data-lightbox data-caption="{e(alt)}. Levisons, Tubatse Crossing Mall: turnkey shopfit, November 2026."><img src="img/{f}-sm.jpg" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></a>''' for f, w, h, alt in items)
+def img_size(name, fallback):
+    """Real pixel size of an image in img/, so width/height attributes always match the file."""
+    try:
+        from PIL import Image
+        return Image.open(os.path.join(ROOT, "img", name)).size
+    except Exception:
+        return fallback
+
+
+def shots(items, where="Levisons, Tubatse Crossing Mall: turnkey shopfit, November 2026"):
+    cells = "".join(f'''<a class="shot" href="img/{f}.jpg" data-lightbox data-caption="{e(alt)}. {e(where)}."><img src="img/{f}-sm.jpg" alt="{e(alt)}" width="{img_size(f + "-sm.jpg", (w, h))[0]}" height="{img_size(f + "-sm.jpg", (w, h))[1]}" loading="lazy"></a>''' for f, w, h, alt in items)
     return f'<div class="shots">{cells}</div>'
 
 
@@ -471,7 +515,7 @@ def cta_pair(wa_text):
 
 
 def gallery(items):
-    cards = "".join(f'<figure class="work"><img src="img/{f}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}"><figcaption><b>{e(t)}</b><span>{e(where)}</span><span class="yr">{e(y)}</span></figcaption></figure>' for f, w, h, alt, t, where, y in items)
+    cards = "".join(f'<figure class="work"><img src="img/{f}" alt="{e(alt)}" loading="lazy" width="{img_size(f, (w, h))[0]}" height="{img_size(f, (w, h))[1]}"><figcaption><b>{e(t)}</b><span>{e(where)}</span><span class="yr">{e(y)}</span></figcaption></figure>' for f, w, h, alt, t, where, y in items)
     return f'<div class="gallery">{cards}</div>'
 
 
@@ -623,7 +667,7 @@ def home():
 <section class="band band--soft" aria-labelledby="recent-h">
  <div class="wrap">
   <div class="head"><h2 id="recent-h">Recent jobs</h2><p>Recent work by our own team.</p></div>
-  {gallery([LEV_CARD] + GALLERY[:7])}
+  {gallery([WH_CARD, LEV_CARD] + GALLERY[:6])}
   <p class="also"><a class="btn btn--line" href="projects.html">See all projects</a></p>
  </div>
 </section>
@@ -655,7 +699,7 @@ def service_page(s):
     if s["slug"] == "shopfitting":
         extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shopfit, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
-        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we’ve delivered</h2></div>{gallery([LEV_CARD] + GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
+        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we’ve delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
  <div class="wrap svc-body">
   <div class="prose">
@@ -684,17 +728,17 @@ def service_page(s):
 
 # ---------------------------------------------------------------- projects, areas, about, contact
 def projects_page():
-    body = banner("Projects", "Our projects", "Turnkey builds by our own team, and quantity surveying on public and private projects since 2006.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""<section class="band" aria-labelledby="ba-h">
- <div class="wrap">
-  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>From building site to handover at the new masjid in Rustenburg.</p></div>
-  {compare_block()}
- </div>
-</section>
-<section class="band" aria-labelledby="lev-h">
+    body = banner("Projects", "Our projects", "Turnkey builds by our own team, and quantity surveying on public and private projects since 2006.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""{onsite_band()}<section class="band band--soft" aria-labelledby="lev-h">
  <div class="wrap">
   <div class="head"><span class="kicker">Shopfitting</span><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shopfit, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>
   {shots(LEVISONS)}
   <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
+ </div>
+</section>
+<section class="band" aria-labelledby="ba-h">
+ <div class="wrap">
+  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>From building site to handover at the new masjid in Rustenburg.</p></div>
+  {compare_block()}
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="tk-h">

@@ -88,6 +88,14 @@
   });
 
   // Project filters, schedule table and map
+  // site progress video: play while on screen (muted), pause when scrolled away
+  var whv = $('#wh-video');
+  if (whv && !reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) whv.play().catch(function () {}); else whv.pause(); });
+    }, { threshold: 0.4 }).observe(whv);
+  }
+
   // certificate viewer
   var lb = $('#lightbox');
   if (lb && typeof lb.showModal === 'function') {
