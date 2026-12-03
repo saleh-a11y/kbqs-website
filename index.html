@@ -73,6 +73,13 @@ img{max-width:100%}
 .about .logo-col{flex:1 1 280px;display:flex;justify-content:center}
 .about .logo-col img{width:100%;max-width:320px;height:auto}
 .about .text-col{flex:2 1 480px}
+/* projects */
+.projects{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.project{background:#fff;border:1px solid var(--line);border-top:4px solid var(--purple);border-radius:10px;padding:22px 24px}
+.project h3{margin:0 0 6px;font-size:18px;font-weight:700}
+.project p{margin:0}
+.project .client{color:var(--muted)}
+.project .type{margin-top:8px;font-size:14px;font-weight:600;color:var(--purple)}
 /* contact */
 .contact{background:var(--night);color:#fff}
 .contact .eyebrow{color:var(--yellow)}
@@ -113,6 +120,7 @@ form.enquiry{background:#fff;color:var(--ink);border-radius:12px;padding:30px;di
    <a class="link" href="#services">Services</a>
    <a class="link" href="#sectors">Sectors</a>
    <a class="link" href="#about">About</a>
+   <a class="link" href="#projects">Projects</a>
    <a class="link" href="#contact">Contact</a>
    <a class="btn btn-primary" href="tel:+27823213329">Call 082 321 3329</a>
   </nav>
@@ -214,6 +222,30 @@ form.enquiry{background:#fff;color:var(--ink);border-radius:12px;padding:30px;di
    <p class="lead">Our firm has worked in South Africa’s built environment since 1965, starting in quantity surveying and project management. Today Bismilla &amp; Associates brings architecture, quantity surveying, project management, construction and maintenance together, so you have one accountable team for the whole job.</p>
    <p class="lead" style="margin-top:16px">We have been committed to broad-based black economic empowerment since 1997.</p>
   </div>
+ </div>
+</section>
+
+<section id="projects" class="section" style="background:var(--soft)">
+ <div class="wrap">
+  <p class="eyebrow">PROJECTS</p>
+  <h2 class="h2">Selected projects</h2>
+  <p class="lead" style="max-width:720px">A selection of public and private projects our firm has worked on.</p>
+  <div class="projects">
+   <article class="project"><h3>Boksburg Prison</h3><p class="client">Department of Public Works</p><p class="type">Repair &amp; maintenance (RAMP)</p></article>
+   <article class="project"><h3>Leslie Cell Blocks</h3><p class="client">Department of Public Works</p><p class="type">Upgrade</p></article>
+   <article class="project"><h3>Thokoza Police Station</h3><p class="client">Department of Public Works</p><p class="type">New buildings</p></article>
+   <article class="project"><h3>Vika Lisa Clinic</h3><p class="client">Ekurhuleni Metropolitan Municipality</p><p class="type">New buildings</p></article>
+   <article class="project"><h3>Springs Clinic</h3><p class="client">Ekurhuleni Metropolitan Municipality</p><p class="type">New buildings</p></article>
+   <article class="project"><h3>Driehoek Warehouse</h3><p class="client">Ekurhuleni Metropolitan Municipality</p><p class="type">New building</p></article>
+   <article class="project"><h3>City Deep Flats</h3><p class="client">JOSHCO</p><p class="type">New buildings</p></article>
+   <article class="project"><h3>Daspoort School</h3><p class="client">Department of Infrastructure Development</p><p class="type">New buildings</p></article>
+   <article class="project"><h3>Boksburg Housing</h3><p class="client">Marble Gold</p><p class="type">New buildings</p></article>
+   <article class="project"><h3>New Factory</h3><p class="client">Buss Chemicals</p><p class="type">New buildings</p></article>
+  </div>
+  <h3 style="margin:56px 0 16px;font-size:20px;font-weight:700">Clients we’ve worked with</h3>
+  <ul class="chips" aria-label="Clients">
+   <li>City of Tshwane</li><li>City of Johannesburg</li><li>Ekurhuleni</li><li>Gauteng Provincial Government</li><li>Department of Public Works</li><li>Department of Education</li><li>DBSA</li><li>JDA</li><li>JOSHCO</li><li>Fraser Alexander</li><li>Communica</li><li>Tirhani</li><li>Miwatech</li><li>EWC</li><li>Buss Chemtech</li><li>Marble Gold</li>
+  </ul>
  </div>
 </section>
 
