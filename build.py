@@ -1,0 +1,718 @@
+#!/usr/bin/env python3
+"""Builds the kbqs.co.za website: every page shares one header, footer, stylesheet and project list.
+
+Edit the content here, then run:  python3 build.py
+"""
+import json, html, os, urllib.parse
+
+SITE = "https://kbqs.co.za"
+PHONE, PHONE_INTL, PHONE2, PHONE2_INTL = "082 321 3329", "+27823213329", "068 093 9416", "+27680939416"
+EMAIL = "info@kbqs.co.za"
+ADDRESS = "14 Manie Maritz Street, Beyers Park, Boksburg"
+WA = "https://wa.me/27823213329"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def img(photo, w=2000):
+    """Free-licence Unsplash photo (Unsplash License)."""
+    return f"https://images.unsplash.com/{photo}?fm=jpg&q=65&w={w}&auto=format&fit=crop"
+
+
+def wa(text=""):
+    return WA + ("?text=" + urllib.parse.quote(text, safe="") if text else "")
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+# ---------------------------------------------------------------- project data (one list, used everywhere)
+TOWNS = {
+    "joburg": ["Johannesburg", -26.204, 28.047], "pretoria": ["Pretoria", -25.735, 28.19], "midrand": ["Midrand", -26.0, 28.11],
+    "olifants": ["Olifantsfontein", -25.96, 28.235], "germiston": ["Germiston", -26.218, 28.168], "wadeville": ["Wadeville", -26.27, 28.18],
+    "boksburg": ["Boksburg", -26.212, 28.259], "benoni": ["Benoni", -26.188, 28.32], "brakpan": ["Brakpan", -26.237, 28.37],
+    "springs": ["Springs", -26.254, 28.44], "nigel": ["Nigel", -26.43, 28.475], "dunnottar": ["Dunnottar", -26.342, 28.43],
+    "duduza": ["Duduza", -26.372, 28.405], "tsakane": ["Tsakane", -26.352, 28.37], "daveyton": ["Daveyton and Etwatwa", -26.13, 28.43],
+    "tokoza": ["Tokoza", -26.355, 28.135], "katlehong": ["Katlehong and Zonkizizwe", -26.345, 28.168], "vosloorus": ["Vosloorus", -26.35, 28.205],
+    "leslie": ["Leslie, Mpumalanga", -26.38, 28.93], "rustenburg": ["Rustenburg", -25.667, 27.242],
+}
+CATS = [
+    ["all", "All projects"], ["tk", "Turnkey"], ["fire", "Fire stations and transport"], ["police", "Police stations"],
+    ["health", "Clinics and hospitals"], ["edu", "Schools and colleges"], ["lib", "Libraries"], ["house", "Social housing"],
+    ["ind", "Industrial and commercial"], ["rel", "Religious and residential"], ["maint", "Maintenance contracts"],
+]
+P = [
+    {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
+    {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
+    {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
+    {"n": "Zonkizizwe Fire Station", "c": "fire", "y": "2014", "t": "katlehong"},
+    {"n": "Tsakane Fire Station", "c": "fire", "y": "2011", "t": "tsakane"},
+    {"n": "Etwatwa Fire Station", "c": "fire", "y": "2009", "t": "daveyton"},
+    {"n": "Leslie Police Station", "c": "police", "y": "2016", "t": "leslie"},
+    {"n": "Actonville Police Station", "c": "police", "y": "2013", "t": "benoni"},
+    {"n": "Duduza Police Station", "c": "police", "y": "2010", "t": "duduza"},
+    {"n": "Dunnottar Police Station", "c": "police", "y": "2009", "t": "dunnottar"},
+    {"n": "Tokoza Police Station", "c": "police", "y": "2006", "t": "tokoza"},
+    {"n": "Crownmed Day Hospital: radiology, optometry and pharmacy", "c": "health", "y": "In progress", "t": None},
+    {"n": "Khumalo Clinic", "c": "health", "y": "2016", "t": None},
+    {"n": "Villa Lisa Clinic", "c": "health", "y": "2015", "t": "boksburg"},
+    {"n": "Springs Clinic", "c": "health", "y": "2013", "t": "springs"},
+    {"n": "Joy Clinic", "c": "health", "y": "2013", "t": None},
+    {"n": "Summerfield Primary School", "c": "edu", "y": "2022", "t": "boksburg"},
+    {"n": "Benoni Primary School: new school block", "c": "edu", "y": "2021", "t": "benoni", "tk": 1},
+    {"n": "Katlehong Stadium", "c": "edu", "y": "2020", "t": "katlehong"},
+    {"n": "Willowmoore Secondary School: new school block", "c": "edu", "y": "2020", "t": "benoni", "tk": 1},
+    {"n": "Daspoort School", "c": "edu", "y": "2016", "t": "pretoria"},
+    {"n": "Botse Botse School", "c": "edu", "y": "2015", "t": None},
+    {"n": "Ekurhuleni West College (various)", "c": "edu", "y": "2015", "t": "germiston"},
+    {"n": "Amogalang School", "c": "edu", "y": "2014", "t": None},
+    {"n": "Tshegofatsong School", "c": "edu", "y": "2014", "t": None},
+    {"n": "HP Mokoka Library", "c": "lib", "y": "2025", "t": None},
+    {"n": "Isaac Mokoena Library", "c": "lib", "y": "2025", "t": None},
+    {"n": "Springs Public Library", "c": "lib", "y": "2020", "t": "springs"},
+    {"n": "Brakpan Library", "c": "lib", "y": "2013", "t": "brakpan"},
+    {"n": "City Deep Estate: 300+ social housing units", "c": "house", "y": "2015", "t": "joburg"},
+    {"n": "City Deep Estate: infrastructure", "c": "house", "y": "2012", "t": "joburg"},
+    {"n": "Balavista housing", "c": "house", "y": "2012", "t": "joburg"},
+    {"n": "Rosabel Flats", "c": "house", "y": "2011", "t": "joburg"},
+    {"n": "Citrine Court: 79 social housing units", "c": "house", "y": "2010", "t": "joburg"},
+    {"n": "Bliss Brands: new plastic plant extension", "c": "ind", "y": "In progress", "t": "wadeville", "tk": 1},
+    {"n": "Bliss Brands: tank farm, roads and generator plinths", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
+    {"n": "Bliss Brands: mosque, truckport and guardhouse", "c": "ind", "y": "2022", "t": "wadeville", "tk": 1},
+    {"n": "Bliss Brands: Springbok office upgrade", "c": "ind", "y": "2021", "t": None, "tk": 1},
+    {"n": "Bliss Brands: bulk earthworks and boundary wall", "c": "ind", "y": "2021", "t": "wadeville"},
+    {"n": "Bliss Brands: new warehouse", "c": "ind", "y": "2020", "t": "wadeville", "tk": 1},
+    {"n": "M5 Auto showroom slab", "c": "ind", "y": "2023", "t": None, "tk": 1},
+    {"n": "Driehoek offices, City of Ekurhuleni", "c": "ind", "y": "2014", "t": "germiston"},
+    {"n": "Driehoek warehouse, City of Ekurhuleni", "c": "ind", "y": "2013", "t": "germiston"},
+    {"n": "Bliss Chemicals industrial plant", "c": "ind", "y": "2013", "t": None},
+    {"n": "Nigel Shopping Centre", "c": "ind", "y": "2010", "t": "nigel"},
+    {"n": "New masjid, Rustenburg", "c": "rel", "y": "2025", "t": "rustenburg", "tk": 1},
+    {"n": "Prayer room, Crown Med Clinic, Fordsburg", "c": "rel", "y": "2025", "t": "joburg", "tk": 1},
+    {"n": "Mifta ul Khair masjid, Mackenzie Park", "c": "rel", "y": "2024", "t": "benoni", "tk": 1},
+    {"n": "Saxonwold apartments", "c": "rel", "y": "2016", "t": "joburg"},
+    {"n": "Boksburg housing", "c": "rel", "y": "2014", "t": "boksburg"},
+    {"n": "New private houses", "c": "rel", "y": "2018 and 2019", "t": None, "tk": 1},
+    {"n": "Waterfall Estate", "c": "rel", "y": "", "t": "midrand"},
+    {"n": "John Barrable Hall", "c": "maint", "y": "2016", "t": "benoni"},
+    {"n": "Brakpan civic centre waterproofing", "c": "maint", "y": "2016", "t": "brakpan"},
+    {"n": "Brakpan mechanical school", "c": "maint", "y": "2016", "t": "brakpan"},
+    {"n": "Scribante flats", "c": "maint", "y": "2016", "t": None},
+    {"n": "Roof upgrade, Daveyton", "c": "maint", "y": "2016", "t": "daveyton"},
+]
+
+# Areas, nearest first (from the marketing plan)
+AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germiston"), ("Kempton Park", None), ("Brakpan", "brakpan"),
+         ("Springs", "springs"), ("Alberton", None), ("Edenvale", None), ("Bedfordview", None), ("Johannesburg", "joburg"),
+         ("Midrand", "midrand"), ("Centurion", None), ("Pretoria", "pretoria")]
+AREA_NAMES = [a for a, _ in AREAS]
+
+GALLERY = [  # own project photos, used only in project sections
+    ("masjid-rustenburg.jpg", 365, 273, "New masjid in Rustenburg at night", "New masjid", "Masjid Ashra Mubashara, Rustenburg", "2025"),
+    ("masjid-mackenzie-park.jpg", 315, 413, "Minaret and entrance of the Mifta ul Khair masjid", "Mifta ul Khair masjid", "Masjid Muslimeen, Mackenzie Park, Benoni", "2024"),
+    ("bliss-roads-tank-farm.jpg", 603, 271, "New roads and tank farm at the Bliss Brands site", "Roads, tank farm and plinths", "Bliss Brands, Wadeville", "2024"),
+    ("bliss-mosque-truckport.jpg", 729, 377, "New mosque at the Bliss Brands site", "Mosque, truckport and guardhouse", "Bliss Brands, Wadeville", "2022"),
+    ("bliss-warehouse.jpg", 450, 338, "Brick and steel warehouse", "New warehouse", "Bliss Brands, Wadeville", "2020"),
+    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
+    ("m5-auto-slab.jpg", 542, 305, "Showroom floor slab under construction", "Showroom slab", "M5 Auto", "2023"),
+    ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
+    ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
+    ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
+]
+
+CLIENTS = ["City of Ekurhuleni", "City of Tshwane", "City of Johannesburg", "Department of Public Works", "Department of Transport",
+           "Department of Environmental Affairs", "Gauteng Department of Education", "Gauteng Department of Infrastructure Development",
+           "DBSA", "Johannesburg Development Agency", "JOSHCO", "Ekurhuleni West TVET College", "Bliss Brands", "Crownmed Day Hospital",
+           "Voith", "Norym Properties"]
+
+# ---------------------------------------------------------------- icons
+ICONS = {
+    "pipe": '<path d="M4 4v6h6"/><path d="M10 10h4a4 4 0 0 1 4 4v6"/><path d="M15 20h6"/><path d="M4 7h3"/>',
+    "bolt": '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+    "roof": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 14c-1.5 2-1.5 3 0 4 1.5-1 1.5-2 0-4z"/>',
+    "tool": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    "reno": '<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
+    "crane": '<path d="M2 21h20"/><path d="M6 21V3l12 4"/><path d="M6 7h12"/><path d="M16 7v5"/><rect x="14" y="12" width="4" height="3"/>',
+    "build": '<path d="M2 21h20"/><path d="M4 21V10h7v11"/><path d="M11 21V4h9v17"/><path d="M14 8h3M14 12h3M14 16h3M7 14h1"/>',
+    "calc": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>',
+    "wa": '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
+    "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    "chev": '<path d="M6 9l6 6 6-6"/>',
+}
+
+
+def icon(name, stroke="currentColor", width="2"):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="{stroke}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+# ---------------------------------------------------------------- services
+SERVICES = [
+    dict(slug="plumbing", short="Plumbing", icon="pipe", blurb="Leaks, burst pipes, geysers, drains, bathrooms",
+         title="Plumber in Boksburg & East Rand | Bismilla & Associates",
+         desc="Plumbing in Boksburg and the East Rand: leaks, burst pipes, geyser repairs and replacements, blocked drains and bathroom plumbing. Call or WhatsApp 082 321 3329.",
+         h1="Plumbing in Boksburg and the East Rand", photo="photo-1676210134190-3f2c0d5cf58d",
+         lede="Leaks, burst pipes, geysers, drains and bathrooms, fixed by the same team that builds and maintains buildings across Gauteng.",
+         wa="Hi Nawaaz, I need a plumber.", urgent="Burst pipe or leaking geyser? WhatsApp us now.",
+         jobs=["Leak detection and repairs", "Burst pipes", "Geyser repairs and replacements", "Blocked drains", "Taps, toilets and showers",
+               "Bathroom plumbing for renovations", "New plumbing for extensions and new builds", "Plumbing for complexes and commercial buildings"],
+         body=["A burst geyser or a leaking pipe damages ceilings, walls and floors quickly. Send us a photo on WhatsApp and we’ll tell you what it needs and when we can be there.",
+               "Geyser installations need a plumbing certificate of compliance. Ask us about the certificate for your job when we quote."],
+         related=["rel", "house"]),
+    dict(slug="electrical", short="Electrical", icon="bolt", blurb="Faults, DB boards, plugs, lights, COCs",
+         title="Electrician in Boksburg & East Rand | Bismilla & Associates",
+         desc="Electrical work in Boksburg and the East Rand: fault finding, DB board upgrades, plugs and lights, and electrical certificates of compliance. Call or WhatsApp 082 321 3329.",
+         h1="Electrical work in Boksburg and the East Rand", photo="photo-1621905251189-08b45d6a269e",
+         lede="Fault finding, DB boards, plugs and lights, and certificates of compliance, for homes, complexes and businesses.",
+         wa="Hi Nawaaz, I need an electrician.", urgent=None,
+         jobs=["Fault finding and repairs", "DB board upgrades", "Plugs, switches and lights", "Electrical certificates of compliance (COC)",
+               "Wiring for renovations and extensions", "New installations for new builds", "Outdoor and security lighting", "Maintenance for complexes and businesses"],
+         body=["Selling a house or finishing a renovation? An electrical certificate of compliance has to be signed by a registered electrician. Tell us what you need and we’ll arrange it with your quote.",
+               "For renovations and new builds, the electrical work is planned and priced with the rest of the job, so there are no surprises at the end."],
+         related=["ind"]),
+    dict(slug="waterproofing-roofing", short="Waterproofing and roofing", icon="roof", blurb="Roof leaks, flat roofs, damp walls, gutters",
+         title="Waterproofing & Roof Repairs East Rand | Bismilla & Associates",
+         desc="Waterproofing and roof repairs across the East Rand: roof leaks, flat roofs, damp walls and gutters, for homes, complexes and commercial buildings. Call or WhatsApp 082 321 3329.",
+         h1="Waterproofing and roof repairs across the East Rand", photo="photo-1763665814538-8ba04597286c",
+         lede="Roof leaks, flat roofs, damp walls and gutters, sorted before the next storm.",
+         wa="Hi Nawaaz, I have a roof leak.", urgent="Roof leak? WhatsApp us now.",
+         jobs=["Roof leak repairs", "Flat roof waterproofing", "Damp and rising damp in walls", "Gutters and downpipes",
+               "Roof sheeting and tile repairs", "Waterproofing for balconies and parapets", "Roof checks before the rainy season", "Waterproofing for complexes and municipal buildings"],
+         body=["Gauteng’s summer rains run to about March, so this is when roofs give trouble. Send us photos of the leak or the damp patch on WhatsApp and we’ll advise on the fix.",
+               "We have done waterproofing for the City of Ekurhuleni, including the Brakpan civic centre, as well as for homes and complexes."],
+         related=["maint"]),
+    dict(slug="maintenance-repairs", short="Maintenance and repairs", icon="tool", blurb="Painting, tiling, ceilings, doors, paving",
+         title="Home Maintenance & Repairs Boksburg | Bismilla & Associates",
+         desc="Maintenance and repairs in Boksburg and the East Rand: painting, tiling, ceilings, doors, carpentry, paving and small jobs. Call or WhatsApp 082 321 3329.",
+         h1="Maintenance and repairs in Boksburg and the East Rand", photo="photo-1482731215275-a1f151646268",
+         lede="Painting, tiling, ceilings, doors, carpentry, paving and all the small jobs, done properly by one team.",
+         wa="Hi Nawaaz, I need maintenance work done.", urgent=None,
+         jobs=["Interior and exterior painting", "Tiling", "Ceilings and cornices", "Doors, locks and windows", "Carpentry",
+               "Paving", "Repairs before selling or letting", "Planned maintenance visits"],
+         body=["No job is too small. Make one list of everything that needs fixing, send it on WhatsApp, and we’ll price it in one go.",
+               "Landlords and sellers: we can do the repairs between tenants or before transfer, so the property is ready on time."],
+         related=["maint"]),
+    dict(slug="renovations-extensions", short="Renovations and extensions", icon="reno", blurb="Kitchens, bathrooms, rooms, garages, walls",
+         title="Home Renovations & Extensions Gauteng | Bismilla & Associates",
+         desc="Renovations and extensions in Gauteng: kitchens, bathrooms, extra rooms, garages and boundary walls, costed by a quantity surveyor. Call or WhatsApp 082 321 3329.",
+         h1="Renovations and extensions in Gauteng", photo="photo-1618832515490-e181c4794a45",
+         lede="Kitchens, bathrooms, extra rooms, garages and boundary walls, planned, costed and built by one team.",
+         wa="Hi Nawaaz, I'm planning a renovation.", urgent=None,
+         jobs=["Kitchen renovations", "Bathroom renovations", "Extra rooms and second storeys", "Garages and carports",
+               "Boundary walls", "Plans and council approval", "Costing by a quantity surveyor", "Project management to handover"],
+         body=["Most renovations go over budget because nobody priced the whole job properly at the start. Ours are costed by a registered quantity surveyor, so you know the price before we start.",
+               "We handle the plans and approvals, the building, the plumbing and electrical work, and the finishes, so you deal with one team."],
+         related=["rel"]),
+    dict(slug="new-builds-turnkey", short="New builds and turnkey", icon="crane", blurb="Plans, approval, costing, building, handover",
+         title="Turnkey Construction & Building Contractor Gauteng | Bismilla & Associates",
+         desc="Turnkey construction in Gauteng: plans by our architects, council approval, QS costing, project management, building and handover. Call or WhatsApp 082 321 3329.",
+         h1="New builds and turnkey projects", photo="photo-1767926190150-219df0f0640f",
+         lede="From plans to handover: architects, council approval, quantity surveying, project management and building, all under one roof.",
+         wa="Hi Nawaaz, I'd like to discuss a new build.", urgent=None,
+         jobs=["Plans by our architects", "Council approval", "Costing and bills of quantities", "Project management",
+               "Building and civil work", "Handover and final account", "Houses and apartments", "Warehouses, factories and masjids"],
+         body=["Since 2017 we have delivered full turnkey projects, with our own professional and building team of consultants and artisans.",
+               "Recent turnkey projects include a new masjid in Rustenburg, the Mifta ul Khair masjid in Mackenzie Park, and warehouses, roads and a plant extension for Bliss Brands."],
+         related=["tk"]),
+    dict(slug="commercial-complexes", short="Commercial and complexes", icon="build", blurb="Planned maintenance for complexes and businesses",
+         title="Body Corporate & Commercial Maintenance Contractor | Bismilla & Associates",
+         desc="Planned maintenance for body corporates, complexes, shops, offices, schools, mosques and churches across Gauteng. Call or WhatsApp 082 321 3329.",
+         h1="Maintenance for complexes and commercial buildings", photo="photo-1781621194426-36841312de4a",
+         lede="Planned maintenance for body corporates, shops, offices, schools, mosques and churches, with one contractor who answers.",
+         wa="Hi Nawaaz, I manage a property and need a maintenance contractor.", urgent=None,
+         jobs=["Planned maintenance contracts", "Roof and waterproofing checks", "Plumbing and electrical call-outs", "Painting and common-area upkeep",
+               "Paving, walls and gates", "Condition reports for trustees", "Quotes for insurance repairs", "Work for schools, mosques and churches"],
+         body=["Managing agents and trustees need a contractor who quotes quickly, turns up and sends a proper invoice. We have done maintenance contracts for the City of Ekurhuleni and work for schools, clinics and commercial clients.",
+               "Ask us for a free roof and waterproofing condition report for your complex before the rainy season."],
+         related=["maint", "ind"]),
+    dict(slug="qs-project-management", short="QS and project management", icon="calc", blurb="BOQs, estimates, payment certificates",
+         title="Quantity Surveyor East Rand | BOQs & Project Management | Bismilla & Associates",
+         desc="Quantity surveying and project management on the East Rand: bills of quantities, cost estimates, payment certificates and contract administration, by a registered professional QS. Call 082 321 3329.",
+         h1="Quantity surveying and project management", photo="photo-1503387837-b154d5074bd2",
+         lede="Bills of quantities, cost estimates, payment certificates and contract administration, from a quantity surveyor in practice since 1995.",
+         wa="Hi Nawaaz, I need a quantity surveyor.", urgent=None,
+         jobs=["Feasibility and cost advice", "Budget estimates and cost planning", "Bills of quantities", "Tender and contract documents",
+               "Contractor selection and tender reports", "Valuations and payment certificates", "Variations and final accounts", "Project management and cash-flow planning"],
+         body=["Our principal, Nawaaz Bismilla, is a registered professional quantity surveyor (SACQSP) and a member of the ASAQS, and has worked as a quantity surveyor since 1995.",
+               "We have provided quantity surveying on fire stations, police stations, clinics, schools, libraries, social housing and industrial projects for government and private clients."],
+         related=["all"]),
+]
+SVC = {s["slug"]: s for s in SERVICES}
+
+# ---------------------------------------------------------------- shared parts
+NAV_PAGES = [("projects.html", "Projects"), ("areas.html", "Areas"), ("about.html", "About"), ("contact.html", "Contact")]
+
+
+def org_jsonld():
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "GeneralContractor", "name": "Bismilla & Associates",
+        "url": SITE + "/", "logo": SITE + "/logo.svg", "image": SITE + "/og-image.png",
+        "telephone": PHONE_INTL, "email": EMAIL,
+        "address": {"@type": "PostalAddress", "streetAddress": "14 Manie Maritz Street", "addressLocality": "Beyers Park, Boksburg",
+                    "addressRegion": "Gauteng", "addressCountry": "ZA"},
+        "areaServed": [{"@type": "City", "name": n} for n in AREA_NAMES],
+        "slogan": "From plans to handover",
+        "knowsAbout": [s["short"] for s in SERVICES],
+    }, ensure_ascii=False)
+
+
+def head(title, desc, path, extra=""):
+    canon = SITE + "/" + ("" if path == "index.html" else path)
+    return f"""<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:url" content="{canon}">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{extra}<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{org_jsonld()}</script>
+</head>
+"""
+
+
+def header(path):
+    items = "".join(f'<a href="{s["slug"]}.html"{" aria-current=\"page\"" if path == s["slug"] + ".html" else ""}><b>{e(s["short"])}</b><span>{e(s["blurb"])}</span></a>' for s in SERVICES)
+    links = "".join(f'<a href="{href}"{" aria-current=\"page\"" if path == href else ""}>{label}</a>' for href, label in NAV_PAGES)
+    return f"""<header class="top" id="top-bar">
+ <div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="60" height="60"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-panel">Services {icon("chev")}</button><div class="dd-panel" id="dd-panel">{items}</div></div>
+   {links}
+   <a class="btn btn--yellow" href="tel:{PHONE_INTL}">Call {PHONE}</a>
+  </nav>
+ </div>
+</header>
+"""
+
+
+def trust():
+    return """<section class="trust" aria-label="Why choose us">
+ <div class="wrap">
+  <div><b>QS since 1995</b><span>Every job priced by a quantity surveyor</span></div>
+  <div><b>Since 1965</b><span>Our practice’s roots in the built environment</span></div>
+  <div><b>PrQS, SACQSP</b><span>Registered professional quantity surveyor</span></div>
+  <div><b>B-BBEE Level 1</b><span>Level 1 contributor</span></div>
+ </div>
+</section>
+"""
+
+
+def job_options(selected=""):
+    opts = ["Not sure yet"] + [s["short"] for s in SERVICES]
+    return "".join(f'<option{" selected" if o == selected else ""}>{e(o)}</option>' for o in opts)
+
+
+def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quote", intro="Tell us what you need. Send photos on WhatsApp and we’ll come back to you with a plan and a price."):
+    return f"""<section class="band quote" id="quote" style="background-image:url('{img(bg)}')" aria-labelledby="quote-h">
+ <div class="wrap">
+  <div>
+   <div class="head"><h2 id="quote-h">{e(heading)}</h2><p>{e(intro)}</p></div>
+   <div class="reach">
+    <div><span class="k">Call or WhatsApp Nawaaz Bismilla</span><a class="v big" href="tel:{PHONE_INTL}">{PHONE}</a></div>
+    <div><span class="k">Also call</span><a class="v" href="tel:{PHONE2_INTL}">{PHONE2}</a></div>
+    <div><span class="k">Email</span><a class="v" href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><span class="k">Office</span><address class="v">{ADDRESS}</address><a class="v map-link" href="https://www.google.com/maps/search/?api=1&amp;query=14+Manie+Maritz+Street+Beyers+Park+Boksburg">Open in Google Maps</a></div>
+   </div>
+  </div>
+  {quote_form(job)}
+ </div>
+</section>
+"""
+
+
+def quote_form(job=""):
+    return f"""<form class="form quote-form">
+   <h3>Request a quote</h3>
+   <div class="row"><div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+   <div class="field"><label for="q-phone">Phone number</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+   <div class="row"><div class="field"><label for="q-suburb">Suburb</label><input id="q-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="Beyers Park" required></div>
+   <div class="field"><label for="q-job">Type of job</label><select id="q-job" name="job">{job_options(job)}</select></div></div>
+   <div class="field"><label for="q-msg">What do you need?</label><textarea id="q-msg" name="message" rows="4" placeholder="A short description of the job" required></textarea></div>
+   <button class="btn btn--purple" type="submit">{icon("wa")}Send on WhatsApp</button>
+   <p class="note">This opens WhatsApp with your details ready to send to Nawaaz. You can add photos in the chat.</p>
+  </form>"""
+
+
+def footer(wa_text="Hi Nawaaz, I found you on your website."):
+    svc_links = "".join(f'<li><a href="{s["slug"]}.html">{e(s["short"])}</a></li>' for s in SERVICES)
+    return f"""<footer class="foot">
+ <div class="wrap">
+  <div class="foot-col1"><div class="foot-brand"><img src="logo.svg" alt="" width="72" height="72"><div><b>BISMILLA &amp; ASSOCIATES</b>Turnkey construction and maintenance. From plans to handover.</div></div></div>
+  <div><h3>Services</h3><ul>{svc_links}</ul></div>
+  <div><h3>Company</h3><ul><li><a href="projects.html">Projects</a></li><li><a href="areas.html">Areas we cover</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact and quote</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="tel:{PHONE2_INTL}">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
+  <div class="legal"><span>© <span data-year>2026</span> Bismilla &amp; Associates. Reg. no. 1997/009628/23, VAT no. 433 0165 319</span><span>Stock video: Mixkit. Stock photos: Unsplash. Map: © OpenStreetMap contributors, © CARTO</span></div>
+ </div>
+</footer>
+<a class="wa-float" href="{wa(wa_text)}" aria-label="WhatsApp Nawaaz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.4z"/></svg></a>
+<nav class="phone-bar" aria-label="Contact"><a class="pb-call" href="tel:{PHONE_INTL}">{icon("phone")}Call</a><a class="pb-wa" href="{wa(wa_text)}">{icon("wa")}WhatsApp</a></nav>
+"""
+
+
+def scripts(leaflet=False):
+    lf = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n' if leaflet else ""
+    return f'{lf}<script src="assets/data.js"></script>\n<script src="assets/site.js"></script>\n</body>\n</html>\n'
+
+
+def page(path, title, desc, body, body_class="", wa_text="Hi Nawaaz, I found you on your website.", leaflet=False):
+    extra = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n' if leaflet else ""
+    out = head(title, desc, path, extra) + f'<body class="{body_class}">\n' + header(path) + '<main id="main">\n' + body + '</main>\n' + footer(wa_text) + scripts(leaflet)
+    with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
+        f.write(out)
+
+
+def banner(crumb, h1, lede, photo, ctas):
+    return f"""<section class="banner" style="background-image:url('{img(photo)}')">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> / {e(crumb)}</p>
+  <h1>{e(h1)}</h1>
+  <p class="lede">{e(lede)}</p>
+  <div class="ctas">{ctas}</div>
+ </div>
+</section>
+"""
+
+
+def cta_pair(wa_text):
+    return f'<a class="btn btn--yellow" href="{wa(wa_text)}">{icon("wa")}WhatsApp Nawaaz</a><a class="btn btn--ghost" href="tel:{PHONE_INTL}">{icon("phone")}Call {PHONE}</a>'
+
+
+def gallery(items):
+    cards = "".join(f'<figure class="work"><img src="img/{f}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}"><figcaption><b>{e(t)}</b><span>{e(where)}</span><span class="yr">{e(y)}</span></figcaption></figure>' for f, w, h, alt, t, where, y in items)
+    return f'<div class="gallery">{cards}</div>'
+
+
+def compare_block():
+    return f"""<div class="compare" style="--pos:50%">
+   <img src="img/rustenburg-before.jpg" alt="The Rustenburg masjid site during construction" width="615" height="284">
+   <img class="after" src="img/rustenburg-after.jpg" alt="The finished Rustenburg masjid" width="528" height="288">
+   <span class="tag tag--b">Building site</span><span class="tag tag--a">Handover</span>
+   <span class="handle"></span>
+   <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+   <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the building site with the finished masjid">
+  </div>
+  <p class="compare-note">Masjid Ashra Mubashara, Rustenburg, 2025</p>"""
+
+
+def schedule(cats_attr="", title="All projects"):
+    return f"""<div class="chips" id="chips" role="group" aria-label="Filter projects by type" data-cats="{cats_attr}"></div>
+  <div class="list-panel">
+   <h3 id="list-title">{e(title)}</h3>
+   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col" class="t">Area</th><th scope="col">Completed</th></tr></thead><tbody id="list-body"></tbody></table>
+   <button class="btn btn--line more-btn" id="more-btn" type="button" hidden>Show all projects</button>
+  </div>"""
+
+
+def area_line():
+    return f'<p class="area-line">We work across {", ".join(AREA_NAMES[:-1])} and {AREA_NAMES[-1]}. <a href="areas.html">See all the areas we cover</a>.</p>'
+
+
+def related_list(keys):
+    rows = [p for p in P if ("all" in keys) or (p["c"] in keys) or ("tk" in keys and p.get("tk"))]
+    rows = sorted(rows, key=lambda p: (p["y"] or "0") if p["y"] != "In progress" else "9999", reverse=True)[:8]
+    return '<ul class="related">' + "".join(f'<li>{e(p["n"])}<span>{e(p["y"])}</span></li>' for p in rows) + "</ul>"
+
+
+SVC_CARDS = "".join(f'<a class="svc-card" href="{s["slug"]}.html"><span class="ic">{icon(s["icon"], width="1.8")}</span><h3>{e(s["short"])}</h3><p>{e(s["blurb"])}</p></a>' for s in SERVICES)
+
+# ---------------------------------------------------------------- home
+STAGES = [
+    ("s1", "01", "Design", "photo-1503387762-592deb58ef4e", "We turn your idea into architectural plans and drawings, and take them through council approval so your project is ready to build.", ["Architectural plans", "Drawings", "Approvals"]),
+    ("s2", "02", "Cost", "photo-1554224155-8d04cb21cd6c", "Our registered quantity surveyor prices every item before you commit, so you know what the job will cost and where the money goes.", ["Feasibility", "Cost planning", "Bills of quantities", "Tender documents"]),
+    ("s3", "03", "Manage", "photo-1647735282077-c12699af40be", "We run the programme, the contractors and the site meetings, and keep you updated with progress reports and cash-flow projections.", ["Project management", "Contractor selection", "Progress reports"]),
+    ("s4", "04", "Build", "photo-1535732759880-bbd5c7265e3f", "Our building team and trusted subcontractors build it, from earthworks and slabs to the final finishes, with valuations along the way.", ["New buildings", "Extensions", "Civil and structural", "Final account"]),
+    ("s5", "05", "Maintain", "photo-1589325999888-06f95cc11f61", "After handover we stay on: planned and call-out maintenance keeps your building working.", ["Repairs", "Planned maintenance", "Facilities management"]),
+]
+
+
+def home():
+    rail = "".join(f'<li><a href="#{sid}" data-stage="{sid}"><span>{int(num)}</span>{t}</a></li>' for sid, num, t, *_ in STAGES)
+    stages = "".join(f"""<article class="stage" id="{sid}" style="background-image:url('{img(ph)}')"><div class="wrap"><div class="stage-card"><div class="stage-num" aria-hidden="true">{num}</div><h3>{t}</h3><p>{e(txt)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in chips)}</ul></div></div></article>""" for sid, num, t, ph, txt, chips in STAGES)
+    area_counts = {}
+    for p in P:
+        if p["t"]:
+            area_counts[p["t"]] = area_counts.get(p["t"], 0) + 1
+    body = f"""<section class="hero" aria-labelledby="hero-h">
+ <video id="hero-video" muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/4010/4010-thumb-720-0.jpg" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4010/4010-720.mp4" type="video/mp4"></video>
+ <div class="wrap hero-inner">
+  <p class="eyebrow">Turnkey construction and maintenance in Boksburg and the East Rand</p>
+  <h1 id="hero-h">One call, from a dripping tap to a full build.</h1>
+  <p class="lede">Plumbing, electrical, waterproofing, maintenance, renovations and new builds, all priced by a quantity surveyor and handled by one team.</p>
+  <div class="ctas">{cta_pair("Hi Nawaaz, I found you on your website.")}</div>
+ </div>
+ <div class="counters" aria-label="At a glance">
+  <div class="wrap">
+   <div class="counter"><b><span data-count="years">61</span><small>+</small></b><span>Years since our practice began</span></div>
+   <div class="counter"><b><span data-count="projects">{len(P)}</span><small>+</small></b><span>Projects on record</span></div>
+   <div class="counter"><b><span data-count="qs">1995</span></b><span>Our principal QS since</span></div>
+   <div class="counter"><b>Level 1</b><span>B-BBEE contributor</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="need-h">
+ <div class="wrap">
+  <div class="head head--center"><h2 id="need-h">What do you need?</h2><p>Pick where you are, and we’ll take it from there.</p></div>
+  <div class="entries">
+   <a class="entry" href="plumbing.html" style="background-image:url('{img("photo-1676210134190-3f2c0d5cf58d", 1000)}')"><div><b>Fix it</b><p>Leaks, burst pipes, geysers, electrical faults, roof leaks and repairs.</p><span>Plumbing, electrical, roofing, repairs</span></div></a>
+   <a class="entry" href="renovations-extensions.html" style="background-image:url('{img("photo-1618832515490-e181c4794a45", 1000)}')"><div><b>Renovate</b><p>Kitchens, bathrooms, extra rooms, garages and boundary walls.</p><span>Renovations and extensions</span></div></a>
+   <a class="entry" href="new-builds-turnkey.html" style="background-image:url('{img("photo-1767926190150-219df0f0640f", 1000)}')"><div><b>Build turnkey</b><p>Plans, approval, costing, building and handover, by one team.</p><span>New builds and turnkey</span></div></a>
+  </div>
+ </div>
+</section>
+
+{trust()}
+<section class="band band--soft" aria-labelledby="svc-h">
+ <div class="wrap">
+  <div class="head head--center"><h2 id="svc-h">Our services</h2><p>Every trade and every professional service your property needs.</p></div>
+  <div class="svc-grid">{SVC_CARDS}</div>
+ </div>
+</section>
+
+<section class="band" style="padding-bottom:70px" aria-labelledby="story-h">
+ <div class="wrap head head--center">
+  <span class="kicker">Turnkey since 2017</span>
+  <h2 id="story-h">From plans to handover, step by step</h2>
+  <p>For bigger jobs, one team takes your project through every stage. Scroll to follow a project from the first drawing to the keys.</p>
+ </div>
+</section>
+<section class="story" aria-label="The five stages of a turnkey project">
+ <nav class="rail" aria-label="Project stages"><ol>{rail}</ol></nav>
+ {stages}
+</section>
+
+<section class="band" aria-labelledby="ba-h">
+ <div class="wrap">
+  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>The new masjid in Rustenburg, delivered as a turnkey project. Drag to go from building site to finished building.</p></div>
+  {compare_block()}
+ </div>
+</section>
+
+<section class="band band--soft" aria-labelledby="recent-h">
+ <div class="wrap">
+  <div class="head"><h2 id="recent-h">Recent jobs</h2><p>Projects designed, managed and built by our own team.</p></div>
+  {gallery(GALLERY[:8])}
+  <p class="also"><a class="btn btn--line" href="projects.html">See all projects</a></p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="areas-h">
+ <div class="wrap">
+  <div class="head"><h2 id="areas-h">Areas we cover</h2><p>Based in Beyers Park, Boksburg. We work across the East Rand, Johannesburg and Pretoria.</p></div>
+  <ul class="area-list">{"".join(f'<li>{e(n)}{f"<span>{area_counts[k]} projects</span>" if k and area_counts.get(k) else ""}</li>' for n, k in AREAS)}</ul>
+  <p class="also"><a class="btn btn--line" href="areas.html">See the project map</a></p>
+ </div>
+</section>
+
+{quote_band()}"""
+    page("index.html", "Bismilla & Associates | Builder, Plumber & Maintenance in Boksburg & East Rand",
+         "One call, from a dripping tap to a full build. Plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Boksburg and the East Rand. Call or WhatsApp 082 321 3329.",
+         body, body_class="home")
+
+
+# ---------------------------------------------------------------- service pages
+def service_page(s):
+    urgent = f'<section class="urgent" aria-label="Urgent help"><div class="wrap"><p>{e(s["urgent"])}</p><a href="{wa(s["wa"])}">WhatsApp {PHONE}</a></div></section>\n' if s["urgent"] else ""
+    jobs = "".join(f"<li>{e(j)}</li>" for j in s["jobs"])
+    paras = "".join(f"<p>{e(p)}</p>" for p in s["body"])
+    others = "".join(f'<a class="svc-card" href="{o["slug"]}.html"><span class="ic">{icon(o["icon"], width="1.8")}</span><h3>{e(o["short"])}</h3><p>{e(o["blurb"])}</p></a>' for o in SERVICES if o["slug"] != s["slug"])
+    extra = ""
+    if s["slug"] == "qs-project-management":
+        extra = f"""<section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
+    if s["slug"] == "new-builds-turnkey":
+        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we’ve delivered</h2></div>{gallery(GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
+    body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
+ <div class="wrap svc-body">
+  <div class="prose">
+   <h2 id="what-h">What we do</h2>
+   <ul class="jobs">{jobs}</ul>
+   <div style="margin-top:28px">{paras}</div>
+   {area_line()}
+  </div>
+  <aside class="side">
+   <h2 style="font-size:24px">How it works</h2>
+   <ol class="steps3">
+    <li><div><b>Send us the job</b>WhatsApp a few photos and a short description, or call.</div></li>
+    <li><div><b>Get a clear quote</b>Priced properly by a quantity surveyor, so there are no surprises.</div></li>
+    <li><div><b>We do the work</b>One team on site, from start to finish.</div></li>
+   </ol>
+   <h2 style="font-size:24px;margin-top:40px">Related projects</h2>
+   {related_list(s["related"])}
+  </aside>
+ </div>
+</section>
+{extra}{quote_band(s["short"])}
+<section class="band band--soft" aria-labelledby="more-h"><div class="wrap"><div class="head"><h2 id="more-h">Other services</h2></div><div class="svc-grid">{others}</div></div></section>
+"""
+    page(s["slug"] + ".html", s["title"], s["desc"], body, wa_text=s["wa"])
+
+
+# ---------------------------------------------------------------- projects, areas, about, contact
+def projects_page():
+    body = banner("Projects", "Our projects", "Turnkey builds by our own team, and quantity surveying on public and private projects since 2006.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""<section class="band" aria-labelledby="ba-h">
+ <div class="wrap">
+  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>From building site to handover at the new masjid in Rustenburg.</p></div>
+  {compare_block()}
+ </div>
+</section>
+<section class="band band--soft" aria-labelledby="tk-h">
+ <div class="wrap">
+  <div class="head"><h2 id="tk-h">Turnkey projects</h2><p>Designed, managed and built by our own team since 2017.</p></div>
+  {gallery(GALLERY)}
+  <p class="also"><b>Also:</b> a plastic plant extension for Bliss Brands, now under construction, and an office upgrade for Bliss Brands in Springbok (2021).</p>
+ </div>
+</section>
+<section class="band" aria-labelledby="all-h">
+ <div class="wrap">
+  <div class="head"><h2 id="all-h">Every project on record</h2><p>Choose a type to filter. Turnkey projects are marked.</p></div>
+  {schedule()}
+ </div>
+</section>
+<section class="band band--soft" aria-labelledby="clients-h">
+ <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we’ve worked with</h2><p>Government, municipal and private clients.</p></div>
+ <ul class="client-grid">{"".join(f"<li>{e(c)}</li>" for c in CLIENTS)}</ul></div>
+</section>
+{quote_band()}"""
+    page("projects.html", "Projects | Bismilla & Associates, Boksburg", "Turnkey construction projects and quantity surveying for fire stations, police stations, clinics, schools, libraries, housing, industrial sites and masjids across Gauteng.", body)
+
+
+def areas_page():
+    counts = {}
+    for p in P:
+        if p["t"]:
+            counts[p["t"]] = counts.get(p["t"], 0) + 1
+    main = "".join(f'<li>{e(n)}{f"<span>{counts[k]} projects</span>" if k and counts.get(k) else ""}</li>' for n, k in AREAS)
+    listed = {k for _, k in AREAS if k}
+    others = sorted((TOWNS[k][0], c) for k, c in counts.items() if k not in listed)
+    other = "".join(f'<li>{e(n)}<span>{c} project{"s" if c > 1 else ""}</span></li>' for n, c in others)
+    body = banner("Areas we cover", "Areas we cover", "Based in Beyers Park, Boksburg. We work across the East Rand, Johannesburg and Pretoria, and further afield for bigger projects.", "photo-1636706519609-988babca3dd5", cta_pair("Hi Nawaaz, do you work in my area?")) + f"""<section class="band" aria-labelledby="cover-h">
+ <div class="wrap">
+  <div class="head"><h2 id="cover-h">Where we work</h2><p>Nearest first. If your suburb isn’t listed, ask us: we often travel for the right job.</p></div>
+  <ul class="area-list">{main}</ul>
+  <h3 style="margin-top:48px;font-size:20px">We’ve also worked in</h3>
+  <ul class="area-list" style="margin-top:20px">{other}</ul>
+ </div>
+</section>
+<section class="band map-band dark" aria-labelledby="map-h">
+ <div class="wrap">
+  <div class="head"><h2 id="map-h">Project map</h2><p>Every project on record with a known area. Choose a type, then tap a pin.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects by type"></div>
+  <div class="map-wrap">
+   <div id="map" role="region" aria-label="Map of project locations"></div>
+   <div class="places"><h3 id="places-title">All projects</h3><p class="sum" id="places-sum"></p><ul id="places-list"></ul></div>
+  </div>
+  <p class="map-note">Pins mark the town or suburb, not the exact site.</p>
+  <div class="list-panel">
+   <h3 id="list-title">All projects</h3>
+   <table class="sched"><thead><tr><th scope="col">Project</th><th scope="col" class="t">Area</th><th scope="col">Completed</th></tr></thead><tbody id="list-body"></tbody></table>
+   <button class="btn btn--line more-btn" id="more-btn" type="button" hidden>Show all projects</button>
+  </div>
+ </div>
+</section>
+{quote_band()}"""
+    page("areas.html", "Areas We Cover | Builder & Maintenance East Rand | Bismilla & Associates",
+         "Bismilla & Associates works across Boksburg, Benoni, Germiston, Kempton Park, Brakpan, Springs, Alberton, Edenvale, Bedfordview, Johannesburg, Midrand, Centurion and Pretoria.",
+         body, leaflet=True)
+
+
+def about_page():
+    body = banner("About", "About Bismilla & Associates", "A Boksburg practice with roots going back to 1965, led by a quantity surveyor who has priced and managed building work since 1995.", "photo-1503387762-592deb58ef4e", cta_pair("Hi Nawaaz, I'd like to talk about a project.")) + f"""<section class="band" aria-labelledby="who-h">
+ <div class="wrap two-col">
+  <div class="prose">
+   <h2 id="who-h">Who we are</h2>
+   <p>Bismilla &amp; Associates is based in Beyers Park, Boksburg. Our practice grew from a quantity surveying partnership founded in 1965, and has traded as Bismilla &amp; Associates since 2021 under Managing Director Nawaaz Bismilla.</p>
+   <p>Since 2017 we have delivered full turnkey projects with our own professional and building team, and today we handle everything from a dripping tap to a full build: plumbing, electrical, waterproofing, maintenance, renovations, new builds, and quantity surveying and project management.</p>
+   <h2>Registrations</h2>
+   <div class="creds">
+    <div><b>Professional Quantity Surveyor</b><span>SACQSP, PrQS 2827 (Nawaaz Bismilla)</span></div>
+    <div><b>Member</b><span>Association of South African Quantity Surveyors</span></div>
+    <div><b>B-BBEE</b><span>Level 1 contributor</span></div>
+    <div><b>Company registration</b><span>1997/009628/23</span></div>
+    <div><b>VAT number</b><span>433 0165 319</span></div>
+   </div>
+  </div>
+  <ol class="timeline">
+   <li><span class="yr">1965</span><p>Our practice is founded as a quantity surveying partnership.</p></li>
+   <li><span class="yr">1995</span><p>Nawaaz Bismilla starts his career as a quantity surveyor.</p></li>
+   <li><span class="yr">1997</span><p>Nawaaz becomes a partner in the practice.</p></li>
+   <li><span class="yr">2017</span><p>We start delivering full turnkey projects with our own building team.</p></li>
+   <li><span class="yr">2021</span><p>The practice becomes Bismilla &amp; Associates, led by Nawaaz Bismilla.</p></li>
+  </ol>
+ </div>
+</section>
+<section class="band band--soft" aria-labelledby="team-h">
+ <div class="wrap">
+  <div class="head head--center"><h2 id="team-h">Our team</h2><p>Qualified, experienced people on every project.</p></div>
+  <div class="team">
+   <div class="person person--lead"><div class="avatar" aria-hidden="true">NB</div><h3>Nawaaz Ahmed Bismilla</h3><p class="role">Managing Director and Principal</p><ul><li>BSc Quantity Surveying (Wits)</li><li>Professional Quantity Surveyor, SACQSP (PrQS 2827)</li><li>Member, ASAQS</li><li>Quantity surveyor since 1995</li></ul></div>
+   <div class="person"><div class="avatar" aria-hidden="true">SM</div><h3>Solomon Nhlanhla Magowa</h3><p class="role">Project Manager</p><ul><li>BTech Construction Management (TUT)</li><li>18 years’ experience</li></ul></div>
+   <div class="person"><div class="avatar" aria-hidden="true">MP</div><h3>Mohammed Ismail Pandor</h3><p class="role">Document Control, Finance and Administration</p><ul><li>9 years’ experience</li></ul></div>
+   <div class="person"><div class="avatar" aria-hidden="true">AB</div><h3>Aadil Bodiat</h3><p class="role">Technical Site Co-ordinator</p><ul><li>3 years’ experience</li></ul></div>
+  </div>
+ </div>
+</section>
+<section class="band" aria-labelledby="clients-h">
+ <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we’ve worked with</h2></div>
+ <ul class="client-grid">{"".join(f"<li>{e(c)}</li>" for c in CLIENTS)}</ul></div>
+</section>
+{quote_band()}"""
+    page("about.html", "About Us | Bismilla & Associates, Boksburg", "Bismilla & Associates, Boksburg: led by Nawaaz Bismilla, a registered professional quantity surveyor since 1995. Level 1 B-BBEE contributor.", body)
+
+
+def contact_page():
+    body = banner("Contact and quote", "Contact us and get a quote", "Send us the job on WhatsApp with a few photos, call, or fill in the form. We’ll come back to you with a plan and a price.", "photo-1581006867287-9f90a3f3a8b0", cta_pair("Hi Nawaaz, I'd like a quote.")) + f"""<section class="band" aria-labelledby="c-h">
+ <div class="wrap two-col">
+  <div>
+   <h2 id="c-h" style="font-size:32px">Get in touch</h2>
+   <div class="creds" style="margin-top:24px">
+    <div><b>Call or WhatsApp Nawaaz</b><span><a href="tel:{PHONE_INTL}">{PHONE}</a></span></div>
+    <div><b>Also call</b><span><a href="tel:{PHONE2_INTL}">{PHONE2}</a></span></div>
+    <div><b>Email</b><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
+    <div><b>Office</b><span>{ADDRESS}</span></div>
+   </div>
+   <iframe class="map-embed" title="Map showing our office in Beyers Park, Boksburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=14+Manie+Maritz+Street,+Beyers+Park,+Boksburg&amp;output=embed"></iframe>
+  </div>
+  {quote_form()}
+ </div>
+</section>
+"""
+    page("contact.html", "Contact & Quote | Bismilla & Associates, Boksburg", "Get a quote from Bismilla & Associates: WhatsApp or call 082 321 3329, email info@kbqs.co.za, or visit 14 Manie Maritz Street, Beyers Park, Boksburg.", body, wa_text="Hi Nawaaz, I'd like a quote.")
+
+
+def extras():
+    with open(os.path.join(ROOT, "assets", "data.js"), "w", encoding="utf-8") as f:
+        f.write("window.BA_DATA=" + json.dumps({"towns": TOWNS, "cats": CATS, "projects": P}, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    pages = ["index.html"] + [s["slug"] + ".html" for s in SERVICES] + ["projects.html", "areas.html", "about.html", "contact.html"]
+    with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+                "".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p}</loc></url>\n" for p in pages) + "</urlset>\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    # Old kbqs.co.za addresses send visitors to the matching new page
+    for old, new in {"about-us": "about.html", "services": "index.html", "clients": "projects.html", "projects": "projects.html",
+                     "obligation": "about.html", "contact-us": "contact.html"}.items():
+        os.makedirs(os.path.join(ROOT, old), exist_ok=True)
+        with open(os.path.join(ROOT, old, "index.html"), "w") as f:
+            f.write(f'<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}/{new}"><meta http-equiv="refresh" content="0; url=../{new}"></head><body><p>This page has moved: <a href="../{new}">continue</a>.</p></body></html>\n')
+
+
+if __name__ == "__main__":
+    home()
+    for s in SERVICES:
+        service_page(s)
+    projects_page(); areas_page(); about_page(); contact_page(); extras()
+    print("built", 4 + len(SERVICES) + 1, "pages")
