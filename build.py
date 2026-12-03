@@ -515,21 +515,21 @@ def qs_band():
 
 
 ENTRIES = [
-    ("Fix it", "Leaks, burst pipes, faults and repairs.", "photo-1676210134190-3f2c0d5cf58d",
-     [("plumbing", "Plumbing"), ("electrical", "Electrical"), ("waterproofing-roofing", "Roofing"), ("maintenance-repairs", "Repairs"), ("commercial-complexes", "Complexes")]),
-    ("Renovate", "Kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
-     [("renovations-extensions", "Renovations and extensions")]),
-    ("Build turnkey", "Plans, approval, costing, building and handover, by one team.", "photo-1767926190150-219df0f0640f",
-     [("new-builds-turnkey", "New builds")]),
-    ("Cost and manage it", "Bills of quantities, estimates, payment certificates and project management.", "photo-1503387837-b154d5074bd2",
-     [("qs-project-management", "QS and project management")]),
+    ("Fix it", "Something leaking, broken or worn out, at home or at work.", "photo-1676210134190-3f2c0d5cf58d",
+     ["plumbing", "electrical", "waterproofing-roofing", "maintenance-repairs", "commercial-complexes"]),
+    ("Renovate", "Change or add to what you have: kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
+     ["renovations-extensions"]),
+    ("Build turnkey", "A new house, warehouse, school or masjid, from plans to handover.", "photo-1767926190150-219df0f0640f",
+     ["new-builds-turnkey"]),
+    ("Cost and manage it", "Quantity surveying and project management for your own project.", "photo-1503387837-b154d5074bd2",
+     ["qs-project-management"]),
 ]
 
 
 def entry_cards():
     out = []
     for title, text, photo, slugs in ENTRIES:
-        links = "".join(f'<li><a href="{k}.html" title="{e(SVC[k]["short"])}">{e(label)}{icon("chevr")}</a></li>' for k, label in slugs)
+        links = "".join(f'<li><a href="{k}.html">{e(SVC[k]["short"])}{icon("chevr")}</a></li>' for k in slugs)
         out.append(f'''<div class="entry" style="background-image:url('{img(photo, 1000)}')"><div><h3>{e(title)}</h3><p>{e(text)}</p><ul class="entry-links">{links}</ul></div></div>''')
     return "".join(out)
 

@@ -117,15 +117,15 @@ body:not(.home) main{padding-top:132px}
 
 /* entry points + services */
 .entries{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.entry{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;border-radius:14px;overflow:hidden;color:#fff;background:var(--night) center/cover}
-.entry::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,28,.94) 22%,rgba(20,8,28,.2) 74%)}
-.entry>div{position:relative;padding:26px}
-.entry h3{color:#fff;font-weight:900;font-size:30px;line-height:1.1}
+.entry{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;border-radius:14px;overflow:hidden;color:#fff;background:var(--night) center top/cover no-repeat;box-shadow:0 18px 40px rgba(30,10,40,.14)}
+.entry>div{position:relative;padding:110px 24px 18px;background:linear-gradient(180deg,rgba(20,8,28,0) 0,rgba(20,8,28,.82) 90px,rgba(20,8,28,.95) 100%)}
+.entry h3{color:#fff;font-weight:900;font-size:28px;line-height:1.1}
 .entry p{margin-top:8px;color:#E8E0EC;font-size:15px}
-.entry-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
-.entry-links a{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 10px 6px 13px;border-radius:999px;background:rgba(243,216,65,.12);border:1px solid rgba(243,216,65,.6);color:var(--yellow);font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;line-height:1.2;text-decoration:none;transition:background .2s,color .2s}
-.entry-links a:hover{background:var(--yellow);color:var(--night)}
-.entry-links svg{width:15px;height:15px;flex:none}
+.entry-links{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.entry-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.22);color:var(--yellow);font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;text-decoration:none}
+.entry-links a:hover{color:#fff}
+.entry-links svg{width:18px;height:18px;flex:none;transition:transform .2s}
+.entry-links a:hover svg{transform:translateX(3px)}
 .svc-grid{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .svc-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;color:var(--text);transition:border-color .2s,box-shadow .2s,transform .2s}
 .svc-card:hover{border-color:#D6C4D6;box-shadow:0 12px 30px rgba(60,20,60,.08);transform:translateY(-3px);color:var(--text)}
@@ -324,7 +324,7 @@ body:not(.home) main{padding-top:132px}
  .counter:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
  .trust .wrap>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
  .entries{grid-template-columns:repeat(2,minmax(0,1fr))}
- .entry{min-height:320px}
+ .entry{min-height:430px}
  .map-wrap{grid-template-columns:1fr}
  #map{height:440px}
  .places{max-height:none}
