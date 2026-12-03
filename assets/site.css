@@ -306,7 +306,7 @@ body:not(.home) main{padding-top:132px}
  .brand-name{font-size:26px}
  .brand-sub{font-size:15px}
  body:not(.home) main{padding-top:108px}
- .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 24px 20px;box-shadow:0 12px 24px rgba(30,10,40,.12);display:none;max-height:calc(100vh - 108px);overflow:auto}
+ .nav{position:absolute;top:100%;left:0;right:0;justify-self:stretch;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 24px 20px;box-shadow:0 12px 24px rgba(30,10,40,.12);display:none;max-height:calc(100vh - 108px);overflow:auto}
  .nav.open{display:flex}
  .nav>a:not(.btn),.dd-btn,body.home .top .nav>a:not(.btn),body.home .top .dd-btn{color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line);width:100%;justify-content:space-between}
  .dd-panel{position:static;width:auto;box-shadow:none;border:0;padding:4px 0 8px;grid-template-columns:1fr}
