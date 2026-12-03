@@ -174,9 +174,9 @@ def icon(name, stroke="currentColor", width="2"):
 # ---------------------------------------------------------------- services
 SERVICES = [
     dict(slug="plumbing", short="Plumbing", icon="pipe", blurb="Leaks, burst pipes, geysers, drains, bathrooms",
-         title="Plumber in Boksburg & East Rand | Bismilla & Associates",
-         desc="Plumbing in Boksburg and the East Rand: leaks, burst pipes, geyser repairs and replacements, blocked drains and bathroom plumbing. Call or WhatsApp 082 321 3329.",
-         h1="Plumbing in Boksburg and the East Rand", photo="photo-1676210134190-3f2c0d5cf58d",
+         title="Plumber in Gauteng | Bismilla & Associates",
+         desc="Plumbing in Gauteng: leaks, burst pipes, geyser repairs and replacements, blocked drains and bathroom plumbing. Call or WhatsApp 082 321 3329.",
+         h1="Plumbing in Gauteng", photo="photo-1676210134190-3f2c0d5cf58d",
          lede="Leaks, burst pipes, geysers, drains and bathrooms, fixed by the same team that builds and maintains buildings across Gauteng.",
          wa="Hi Nawaaz, I need a plumber.", urgent="Burst pipe or leaking geyser? WhatsApp us now.",
          jobs=["Leak detection and repairs", "Burst pipes", "Geyser repairs and replacements", "Blocked drains", "Taps, toilets and showers",
@@ -185,9 +185,9 @@ SERVICES = [
                "Geyser installations need a plumbing certificate of compliance. Ask us about the certificate for your job when we quote."],
          related=["rel", "house"]),
     dict(slug="electrical", short="Electrical", icon="bolt", blurb="Faults, DB boards, plugs, lights, COCs",
-         title="Electrician in Boksburg & East Rand | Bismilla & Associates",
-         desc="Electrical work in Boksburg and the East Rand: fault finding, DB board upgrades, plugs and lights, and electrical certificates of compliance. Call or WhatsApp 082 321 3329.",
-         h1="Electrical work in Boksburg and the East Rand", photo="photo-1621905251189-08b45d6a269e",
+         title="Electrician in Gauteng | Bismilla & Associates",
+         desc="Electrical work in Gauteng: fault finding, DB board upgrades, plugs and lights, and electrical certificates of compliance. Call or WhatsApp 082 321 3329.",
+         h1="Electrical work in Gauteng", photo="photo-1621905251189-08b45d6a269e",
          lede="Fault finding, DB boards, plugs and lights, and certificates of compliance, for homes, complexes and businesses.",
          wa="Hi Nawaaz, I need an electrician.", urgent=None,
          jobs=["Fault finding and repairs", "DB board upgrades", "Plugs, switches and lights", "Electrical certificates of compliance (COC)",
@@ -196,9 +196,9 @@ SERVICES = [
                "For renovations and new builds, the electrical work is planned and priced with the rest of the job, so there are no surprises at the end."],
          related=["ind"]),
     dict(slug="waterproofing-roofing", short="Waterproofing and roofing", icon="roof", blurb="Roof leaks, flat roofs, damp walls, gutters",
-         title="Waterproofing & Roof Repairs East Rand | Bismilla & Associates",
-         desc="Waterproofing and roof repairs across the East Rand: roof leaks, flat roofs, damp walls and gutters, for homes, complexes and commercial buildings. Call or WhatsApp 082 321 3329.",
-         h1="Waterproofing and roof repairs across the East Rand", photo="photo-1763665814538-8ba04597286c",
+         title="Waterproofing & Roof Repairs Gauteng | Bismilla & Associates",
+         desc="Waterproofing and roof repairs across Gauteng: roof leaks, flat roofs, damp walls and gutters, for homes, complexes and commercial buildings. Call or WhatsApp 082 321 3329.",
+         h1="Waterproofing and roof repairs across Gauteng", photo="photo-1763665814538-8ba04597286c",
          lede="Roof leaks, flat roofs, damp walls and gutters, sorted before the next storm.",
          wa="Hi Nawaaz, I have a roof leak.", urgent="Roof leak? WhatsApp us now.",
          jobs=["Roof leak repairs", "Flat roof waterproofing", "Damp and rising damp in walls", "Gutters and downpipes",
@@ -207,9 +207,9 @@ SERVICES = [
                "We have done waterproofing for the City of Ekurhuleni, including the Brakpan civic centre, as well as for homes and complexes."],
          related=["maint"]),
     dict(slug="maintenance-repairs", short="Maintenance and repairs", icon="tool", blurb="Painting, tiling, ceilings, doors, paving",
-         title="Home Maintenance & Repairs Boksburg | Bismilla & Associates",
-         desc="Maintenance and repairs in Boksburg and the East Rand: painting, tiling, ceilings, doors, carpentry, paving and small jobs. Call or WhatsApp 082 321 3329.",
-         h1="Maintenance and repairs in Boksburg and the East Rand", photo="photo-1482731215275-a1f151646268",
+         title="Home Maintenance & Repairs Gauteng | Bismilla & Associates",
+         desc="Maintenance and repairs in Gauteng: painting, tiling, ceilings, doors, carpentry, paving and small jobs. Call or WhatsApp 082 321 3329.",
+         h1="Maintenance and repairs in Gauteng", photo="photo-1482731215275-a1f151646268",
          lede="Painting, tiling, ceilings, doors, carpentry, paving and all the small jobs, done properly by one team.",
          wa="Hi Nawaaz, I need maintenance work done.", urgent=None,
          jobs=["Interior and exterior painting", "Tiling", "Ceilings and cornices", "Doors, locks and windows", "Carpentry",
@@ -251,8 +251,8 @@ SERVICES = [
                "Ask us for a free roof and waterproofing condition report for your complex before the rainy season."],
          related=["maint", "ind"]),
     dict(slug="qs-project-management", short="QS and project management", icon="calc", blurb="BOQs, estimates, payment certificates",
-         title="Quantity Surveyor East Rand | BOQs & Project Management | Bismilla & Associates",
-         desc="Quantity surveying and project management on the East Rand: bills of quantities, cost estimates, payment certificates and contract administration, by a registered professional QS. Call 082 321 3329.",
+         title="Quantity Surveyor Gauteng | BOQs & Project Management | Bismilla & Associates",
+         desc="Quantity surveying and project management in Gauteng: bills of quantities, cost estimates, payment certificates and contract administration, by a registered professional QS. Call 082 321 3329.",
          h1="Quantity surveying and project management", photo="photo-1503387837-b154d5074bd2",
          lede="Bills of quantities, cost estimates, payment certificates and contract administration, from a practice that started in quantity surveying in 1965.",
          wa="Hi Nawaaz, I need a quantity surveyor.", urgent=None,
@@ -313,12 +313,12 @@ def header(path):
     links = "".join(f'<a href="{href}"{" aria-current=\"page\"" if path == href else ""}>{label}</a>' for href, label in NAV_PAGES)
     return f"""<header class="top" id="top-bar">
  <div class="wrap">
-  <a class="brand" href="index.html"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="60" height="60"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
+  <a class="brand" href="index.html"><img src="logo.svg" alt="Bismilla &amp; Associates logo" width="76" height="76"><span><span class="brand-name">BISMILLA &amp; ASSOCIATES</span><span class="brand-sub">Turnkey construction &amp; maintenance</span></span></a>
   <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main">
    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-panel">Services {icon("chev")}</button><div class="dd-panel" id="dd-panel">{items}</div></div>
    {links}
-   <a class="btn btn--yellow" href="tel:{PHONE_INTL}">Call {PHONE}</a>
+   <a class="btn btn--yellow" href="tel:{PHONE_INTL}">Call<span class="num">{PHONE}</span></a>
   </nav>
  </div>
 </header>
@@ -505,7 +505,7 @@ def home():
     body = f"""<section class="hero" aria-labelledby="hero-h">
  <video id="hero-video" muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/4010/4010-thumb-720-0.jpg" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4010/4010-720.mp4" type="video/mp4"></video>
  <div class="wrap hero-inner">
-  <p class="eyebrow">Quantity surveyors and turnkey builders in Boksburg and the East Rand</p>
+  <p class="eyebrow">Quantity surveyors and turnkey builders in Gauteng</p>
   <h1 id="hero-h">One call, from a dripping tap to a full build.</h1>
   <p class="lede">Quantity surveying and project management, plumbing, electrical, waterproofing, maintenance, renovations and new builds. Every job priced by a registered quantity surveyor and handled by one team.</p>
   <div class="ctas">{cta_pair("Hi Nawaaz, I found you on your website.")}</div>
@@ -570,15 +570,15 @@ def home():
 
 <section class="band" aria-labelledby="areas-h">
  <div class="wrap">
-  <div class="head"><h2 id="areas-h">Areas we cover</h2><p>Based in Beyers Park, Boksburg. We work across the East Rand, Johannesburg and Pretoria.</p></div>
+  <div class="head"><h2 id="areas-h">Areas we cover</h2><p>Based in Beyers Park, Boksburg. We work across Gauteng.</p></div>
   <ul class="area-list">{"".join(f'<li>{e(n)}{f"<span>{area_counts[k]} projects</span>" if k and area_counts.get(k) else ""}</li>' for n, k in AREAS)}</ul>
   <p class="also"><a class="btn btn--line" href="areas.html">See the project map</a></p>
  </div>
 </section>
 
 {quote_band()}"""
-    page("index.html", "Bismilla & Associates | Quantity Surveyors, Builders & Maintenance in Boksburg",
-         "One call, from a dripping tap to a full build. Quantity surveying, project management, plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Boksburg and the East Rand. Call or WhatsApp 082 321 3329.",
+    page("index.html", "Bismilla & Associates | Quantity Surveyors, Builders & Maintenance in Gauteng",
+         "One call, from a dripping tap to a full build. Quantity surveying, project management, plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Gauteng. Call or WhatsApp 082 321 3329.",
          body, body_class="home")
 
 
@@ -658,7 +658,7 @@ def areas_page():
     listed = {k for _, k in AREAS if k}
     others = sorted((TOWNS[k][0], c) for k, c in counts.items() if k not in listed)
     other = "".join(f'<li>{e(n)}<span>{c} project{"s" if c > 1 else ""}</span></li>' for n, c in others)
-    body = banner("Areas we cover", "Areas we cover", "Based in Beyers Park, Boksburg. We work across the East Rand, Johannesburg and Pretoria, and further afield for bigger projects.", "photo-1636706519609-988babca3dd5", cta_pair("Hi Nawaaz, do you work in my area?")) + f"""<section class="band" aria-labelledby="cover-h">
+    body = banner("Areas we cover", "Areas we cover", "Based in Beyers Park, Boksburg. We work across Gauteng, and further afield for bigger projects.", "photo-1636706519609-988babca3dd5", cta_pair("Hi Nawaaz, do you work in my area?")) + f"""<section class="band" aria-labelledby="cover-h">
  <div class="wrap">
   <div class="head"><h2 id="cover-h">Where we work</h2><p>Nearest first. If your suburb isn’t listed, ask us: we often travel for the right job.</p></div>
   <ul class="area-list">{main}</ul>
@@ -683,7 +683,7 @@ def areas_page():
  </div>
 </section>
 {quote_band()}"""
-    page("areas.html", "Areas We Cover | Builder & Maintenance East Rand | Bismilla & Associates",
+    page("areas.html", "Areas We Cover | Builder & Maintenance Gauteng | Bismilla & Associates",
          "Bismilla & Associates works across Boksburg, Benoni, Germiston, Kempton Park, Brakpan, Springs, Alberton, Edenvale, Bedfordview, Johannesburg, Midrand, Centurion and Pretoria.",
          body, leaflet=True)
 
