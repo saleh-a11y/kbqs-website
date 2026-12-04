@@ -81,7 +81,7 @@ P = [
     {"n": "New warehouse: portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
     {"n": "Bliss Brands: new plastic plant extension", "c": "ind", "y": "In progress", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: tank farm, roads and generator plinths", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
-    {"n": "Bliss Brands: mosque, truckport and guardhouse", "c": "ind", "y": "2022", "t": "wadeville", "tk": 1},
+    {"n": "Bliss Brands: masjid, truckport and guardhouse", "c": "ind", "y": "2022", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: Springbok office upgrade", "c": "ind", "y": "2021", "t": None, "tk": 1},
     {"n": "Bliss Brands: bulk earthworks and boundary wall", "c": "ind", "y": "2021", "t": "wadeville"},
     {"n": "Bliss Brands: new warehouse", "c": "ind", "y": "2020", "t": "wadeville", "tk": 1},
@@ -114,7 +114,7 @@ GALLERY = [  # own project photos, used only in project sections
     ("masjid-rustenburg.jpg", 365, 273, "New masjid in Rustenburg at night", "New masjid", "Masjid Ashra Mubashara, Rustenburg", "2025"),
     ("masjid-mackenzie-park.jpg", 315, 413, "Minaret and entrance of the Mifta ul Khair masjid", "Mifta ul Khair masjid", "Masjid Muslimeen, Mackenzie Park, Benoni", "2024"),
     ("bliss-roads-tank-farm.jpg", 603, 271, "New roads and tank farm at the Bliss Brands site", "Roads, tank farm and plinths", "Bliss Brands, Wadeville", "2024"),
-    ("bliss-mosque-truckport.jpg", 729, 377, "New mosque at the Bliss Brands site", "Mosque, truckport and guardhouse", "Bliss Brands, Wadeville", "2022"),
+    ("bliss-mosque-truckport.jpg", 729, 377, "New masjid at the Bliss Brands site", "Masjid, truckport and guardhouse", "Bliss Brands, Wadeville", "2022"),
     ("bliss-warehouse.jpg", 450, 338, "Brick and steel warehouse", "New warehouse", "Bliss Brands, Wadeville", "2020"),
     ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
     ("m5-auto-slab.jpg", 542, 305, "Showroom floor slab under construction", "Showroom slab", "M5 Auto", "2023"),
@@ -122,6 +122,7 @@ GALLERY = [  # own project photos, used only in project sections
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
 ]
+GALLERY.sort(key=lambda g: int(g[6][-4:]), reverse=True)  # newest first
 
 CERTS = [  # Nawaaz Bismilla's qualifications (cleaned-up photos of the framed originals)
     dict(f="cert-sacqsp-professional-qs", w=1500, h=962, sw=760, sh=487, title="Registered Quantity Surveyor",
@@ -319,12 +320,12 @@ SERVICES = [
          related=["shop"]),
     dict(slug="commercial-complexes", short="Commercial and complexes", icon="build", blurb="Planned maintenance for complexes and businesses",
          title="Body Corporate & Commercial Maintenance Contractor | Bismilla & Associates",
-         desc="Planned maintenance for body corporates, complexes, shops, offices, schools, mosques and churches across Gauteng. Call or WhatsApp 082 321 3329.",
+         desc="Planned maintenance for body corporates, complexes, shops, offices, schools, masjids and churches across Gauteng. Call or WhatsApp 082 321 3329.",
          h1="Maintenance for complexes and commercial buildings", photo="photo-1781621194426-36841312de4a",
-         lede="Planned maintenance for body corporates, shops, offices, schools, mosques and churches, with one contractor who answers.",
+         lede="Planned maintenance for body corporates, shops, offices, schools, masjids and churches, with one contractor who answers.",
          wa="Hi Nawaaz, I manage a property and need a maintenance contractor.", urgent=None,
          jobs=["Planned maintenance contracts", "Roof and waterproofing checks", "Plumbing and electrical call-outs", "Painting and common-area upkeep",
-               "Paving, walls and gates", "Condition reports for trustees", "Quotes for insurance repairs", "Work for schools, mosques and churches"],
+               "Paving, walls and gates", "Condition reports for trustees", "Quotes for insurance repairs", "Work for schools, masjids and churches"],
          body=["Managing agents and trustees need a contractor who quotes quickly, turns up and sends a proper invoice. We have done maintenance contracts for the City of Ekurhuleni and work for schools, clinics and commercial clients.",
                "Ask us for a free roof and waterproofing condition report for your complex before the rainy season."],
          related=["maint", "ind"]),
@@ -428,7 +429,7 @@ def trust():
   <div><b>QS since 1995</b><span>Every job priced by a quantity surveyor</span></div>
   <div><b>Since 1965</b><span>Our practice’s roots in the built environment</span></div>
   <div><b>Registered QS</b><span>SACQSP no. 2827, BSc QS (Wits)</span></div>
-  <div><b>B-BBEE Level 1</b><span>Level 1 contributor</span></div>
+  <div><b>B-BBEE</b><span>Level 1 contributor</span></div>
  </div>
 </section>
 """
@@ -675,7 +676,7 @@ def home():
 <section class="band" aria-labelledby="areas-h">
  <div class="wrap">
   <div class="head"><h2 id="areas-h">Areas we cover</h2><p>Based in Beyers Park, Boksburg. We work across Gauteng.</p></div>
-  <ul class="area-list">{"".join(f'<li>{e(n)}{f"<span>{area_counts[k]} projects</span>" if k and area_counts.get(k) else ""}</li>' for n, k in AREAS)}</ul>
+  <ul class="area-list">{"".join(f'<li>{e(n)}{f"<span>{area_counts[k]} project{'s' if area_counts[k] != 1 else ''}</span>" if k and area_counts.get(k) else ""}</li>' for n, k in AREAS)}</ul>
   <p class="also"><a class="btn btn--line" href="areas.html">See the project map</a></p>
  </div>
 </section>
@@ -728,7 +729,7 @@ def service_page(s):
 
 # ---------------------------------------------------------------- projects, areas, about, contact
 def projects_page():
-    body = banner("Projects", "Our projects", "Turnkey builds by our own team, and quantity surveying on public and private projects since 2006.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""{onsite_band()}<section class="band band--soft" aria-labelledby="lev-h">
+    body = banner("Projects", "Our projects", "Turnkey builds by our own team, and quantity surveying on public and private projects across Gauteng and beyond.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""{onsite_band()}<section class="band band--soft" aria-labelledby="lev-h">
  <div class="wrap">
   <div class="head"><span class="kicker">Shopfitting</span><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shopfit, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>
   {shots(LEVISONS)}
@@ -767,7 +768,7 @@ def areas_page():
     for p in P:
         if p["t"]:
             counts[p["t"]] = counts.get(p["t"], 0) + 1
-    main = "".join(f'<li>{e(n)}{f"<span>{counts[k]} projects</span>" if k and counts.get(k) else ""}</li>' for n, k in AREAS)
+    main = "".join(f'<li>{e(n)}{f"<span>{counts[k]} project{'s' if counts[k] != 1 else ''}</span>" if k and counts.get(k) else ""}</li>' for n, k in AREAS)
     listed = {k for _, k in AREAS if k}
     others = sorted((TOWNS[k][0], c) for k, c in counts.items() if k not in listed)
     other = "".join(f'<li>{e(n)}<span>{c} project{"s" if c > 1 else ""}</span></li>' for n, c in others)
@@ -851,7 +852,7 @@ def about_page():
  <ul class="client-grid">{"".join(f"<li>{e(c)}</li>" for c in CLIENTS)}</ul></div>
 </section>
 {quote_band()}"""
-    page("about.html", "About Us | Bismilla & Associates, Boksburg", "Bismilla & Associates, Boksburg: led by Nawaaz Bismilla, a registered professional quantity surveyor since 1995. Level 1 B-BBEE contributor.", body)
+    page("about.html", "About Us | Bismilla & Associates, Boksburg", "Bismilla & Associates, Boksburg: led by Nawaaz Bismilla, a quantity surveyor since 1995 and registered with the SACQSP. Level 1 B-BBEE contributor.", body)
 
 
 def contact_page():

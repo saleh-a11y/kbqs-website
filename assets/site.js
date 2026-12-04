@@ -159,7 +159,7 @@
     var title = catName(current) || 'All projects';
     var lt = $('#list-title'); if (lt) lt.textContent = title + ' (' + list.length + ')';
     var pt = $('#places-title'); if (pt) pt.textContent = title;
-    var ps = $('#places-sum'); if (ps) ps.textContent = list.length + ' projects, ' + towns.length + ' areas on the map';
+    var ps = $('#places-sum'); if (ps) ps.textContent = list.length + (list.length === 1 ? ' project, ' : ' projects, ') + towns.length + (towns.length === 1 ? ' area on the map' : ' areas on the map');
 
     var ul = $('#places-list');
     if (ul) {
