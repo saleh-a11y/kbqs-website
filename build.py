@@ -245,11 +245,11 @@ SERVICES = [
          title="Plumber in Gauteng | Bismilla & Associates",
          desc="Plumbing in Gauteng: leaks, burst pipes, geyser repairs and replacements, blocked drains and bathroom plumbing. Call or WhatsApp 082 321 3329.",
          h1="Plumbing in Gauteng", photo="photo-1676210134190-3f2c0d5cf58d",
-         lede="Leaks, burst pipes, geysers, drains and bathrooms, fixed by the same team that builds and maintains buildings across Gauteng.",
+         lede="Leaks, burst pipes, geysers, drains and bathrooms, handled by the same team that constructs and maintains buildings across Gauteng.",
          wa="Hi Nawaaz, I need a plumber.", urgent="Burst pipe or leaking geyser? WhatsApp us now.",
          jobs=["Leak detection and repairs", "Burst pipes", "Geyser repairs and replacements", "Blocked drains", "Taps, toilets and showers",
                "Bathroom plumbing for renovations", "New plumbing for extensions and new builds", "Plumbing for complexes and commercial buildings"],
-         body=["A burst geyser or a leaking pipe damages ceilings, walls and floors quickly. Send us a photo on WhatsApp and we’ll tell you what it needs and when we can be there.",
+         body=["A burst geyser or a leaking pipe damages ceilings, walls and floors quickly. Send us a photo on WhatsApp and we will advise on the repair and confirm when we can attend.",
                "Geyser installations need a plumbing certificate of compliance. Ask us about the certificate for your job when we quote."],
          related=["rel", "house"]),
     dict(slug="electrical", short="Electrical", icon="bolt", blurb="Faults, DB boards, plugs, lights, COCs",
@@ -260,29 +260,29 @@ SERVICES = [
          wa="Hi Nawaaz, I need an electrician.", urgent=None,
          jobs=["Fault finding and repairs", "DB board upgrades", "Plugs, switches and lights", "Electrical certificates of compliance (COC)",
                "Wiring for renovations and extensions", "New installations for new builds", "Outdoor and security lighting", "Maintenance for complexes and businesses"],
-         body=["Selling a house or finishing a renovation? An electrical certificate of compliance has to be signed by a registered electrician. Tell us what you need and we’ll arrange it with your quote.",
-               "For renovations and new builds, the electrical work is planned and priced with the rest of the job, so there are no surprises at the end."],
+         body=["Selling a house or finishing a renovation? An electrical certificate of compliance has to be signed by a registered electrician. Tell us what you need and we will arrange it with your quote.",
+               "For renovations and new builds, the electrical work is planned and priced with the rest of the job, so the full cost is known upfront."],
          related=["ind"]),
     dict(slug="waterproofing-roofing", short="Waterproofing and roofing", icon="roof", blurb="Roof leaks, flat roofs, damp walls, gutters",
          title="Waterproofing & Roof Repairs Gauteng | Bismilla & Associates",
          desc="Waterproofing and roof repairs across Gauteng: roof leaks, flat roofs, damp walls and gutters, for homes, complexes and commercial buildings. Call or WhatsApp 082 321 3329.",
          h1="Waterproofing and roof repairs across Gauteng", photo="photo-1763665814538-8ba04597286c",
-         lede="Roof leaks, flat roofs, damp walls and gutters, sorted before the next storm.",
+         lede="Roof leaks, flat roofs, damp walls and gutters, repaired before the next storm.",
          wa="Hi Nawaaz, I have a roof leak.", urgent="Roof leak? WhatsApp us now.",
          jobs=["Roof leak repairs", "Flat roof waterproofing", "Damp and rising damp in walls", "Gutters and downpipes",
                "Roof sheeting and tile repairs", "Waterproofing for balconies and parapets", "Roof checks before the rainy season", "Waterproofing for complexes and municipal buildings"],
-         body=["Gauteng’s summer rains run to about March, so this is when roofs give trouble. Send us photos of the leak or the damp patch on WhatsApp and we’ll advise on the fix.",
+         body=["Gauteng’s summer rains run to about March, so this is when roof leaks are most common. Send us photos of the leak or the damp patch on WhatsApp and we will recommend the right repair.",
                "We have done waterproofing for the City of Ekurhuleni, including the Brakpan civic centre, as well as for homes and complexes."],
          related=["maint"]),
     dict(slug="maintenance-repairs", short="Maintenance and repairs", icon="tool", blurb="Painting, tiling, ceilings, doors, paving",
          title="Home Maintenance & Repairs Gauteng | Bismilla & Associates",
-         desc="Maintenance and repairs in Gauteng: painting, tiling, ceilings, doors, carpentry, paving and small jobs. Call or WhatsApp 082 321 3329.",
+         desc="Maintenance and repairs in Gauteng: painting, tiling, ceilings, doors, carpentry, paving and general repairs. Call or WhatsApp 082 321 3329.",
          h1="Maintenance and repairs in Gauteng", photo="photo-1482731215275-a1f151646268",
-         lede="Painting, tiling, ceilings, doors, carpentry, paving and all the small jobs, done properly by one team.",
+         lede="Painting, tiling, ceilings, doors, carpentry, paving and general repairs, carried out to a professional standard by one team.",
          wa="Hi Nawaaz, I need maintenance work done.", urgent=None,
          jobs=["Interior and exterior painting", "Tiling", "Ceilings and cornices", "Doors, locks and windows", "Carpentry",
                "Paving", "Repairs before selling or letting", "Planned maintenance visits"],
-         body=["No job is too small. Make one list of everything that needs fixing, send it on WhatsApp, and we’ll price it in one go.",
+         body=["We take on repairs of every size. Send us a list of everything that needs attention on WhatsApp, and we will provide one consolidated quote.",
                "Landlords and sellers: we can do the repairs between tenants or before transfer, so the property is ready on time."],
          related=["maint"]),
     dict(slug="renovations-extensions", short="Renovations and extensions", icon="reno", blurb="Kitchens, bathrooms, rooms, garages, walls",
@@ -293,7 +293,7 @@ SERVICES = [
          wa="Hi Nawaaz, I'm planning a renovation.", urgent=None,
          jobs=["Kitchen renovations", "Bathroom renovations", "Extra rooms and second storeys", "Garages and carports",
                "Boundary walls", "Plans and council approval", "Costing by a quantity surveyor", "Project management to handover"],
-         body=["Most renovations go over budget because nobody priced the whole job properly at the start. Ours are costed by a registered quantity surveyor, so you know the price before we start.",
+         body=["Renovations often exceed their budget when the full scope is not costed at the outset. Ours are costed by a registered quantity surveyor, so you know the price before we start.",
                "We handle the plans and approvals, the building, the plumbing and electrical work, and the finishes, so you deal with one team."],
          related=["rel"]),
     dict(slug="new-builds-turnkey", short="New builds and turnkey", icon="crane", blurb="Plans, approval, costing, building, handover",
@@ -326,7 +326,7 @@ SERVICES = [
          wa="Hi Nawaaz, I manage a property and need a maintenance contractor.", urgent=None,
          jobs=["Planned maintenance contracts", "Roof and waterproofing checks", "Plumbing and electrical call-outs", "Painting and common-area upkeep",
                "Paving, walls and gates", "Condition reports for trustees", "Quotes for insurance repairs", "Work for schools, masjids and churches"],
-         body=["Managing agents and trustees need a contractor who quotes quickly, turns up and sends a proper invoice. We have done maintenance contracts for the City of Ekurhuleni and work for schools, clinics and commercial clients.",
+         body=["Managing agents and trustees need a contractor who quotes promptly, arrives as scheduled and invoices correctly. We have done maintenance contracts for the City of Ekurhuleni and work for schools, clinics and commercial clients.",
                "Ask us for a free roof and waterproofing condition report for your complex before the rainy season."],
          related=["maint", "ind"]),
     dict(slug="qs-project-management", short="QS and project management", icon="calc", blurb="BOQs, estimates, payment certificates",
@@ -440,7 +440,7 @@ def job_options(selected=""):
     return "".join(f'<option{" selected" if o == selected else ""}>{e(o)}</option>' for o in opts)
 
 
-def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quote", intro="Tell us what you need. Send photos on WhatsApp and we’ll come back to you with a plan and a price."):
+def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quote", intro="Tell us what you need. Send photos on WhatsApp and we will come back to you with a plan and a price."):
     return f"""<section class="band quote" id="quote" style="background-image:url('{img(bg)}')" aria-labelledby="quote-h">
  <div class="wrap">
   <div>
@@ -558,8 +558,8 @@ STAGES = [
     ("s1", "01", "Design", "photo-1503387762-592deb58ef4e", "We turn your idea into architectural plans and drawings, and take them through council approval so your project is ready to build.", ["Architectural plans", "Drawings", "Approvals"]),
     ("s2", "02", "Cost", "photo-1554224155-8d04cb21cd6c", "Our registered quantity surveyor prices every item before you commit, so you know what the job will cost and where the money goes.", ["Feasibility", "Cost planning", "Bills of quantities", "Tender documents"]),
     ("s3", "03", "Manage", "photo-1647735282077-c12699af40be", "We run the programme, the contractors and the site meetings, and keep you updated with progress reports and cash-flow projections.", ["Project management", "Contractor selection", "Progress reports"]),
-    ("s4", "04", "Build", "photo-1535732759880-bbd5c7265e3f", "Our building team and trusted subcontractors build it, from earthworks and slabs to the final finishes, with valuations along the way.", ["New buildings", "Extensions", "Civil and structural", "Final account"]),
-    ("s5", "05", "Maintain", "photo-1589325999888-06f95cc11f61", "After handover we stay on: planned and call-out maintenance keeps your building working.", ["Repairs", "Planned maintenance", "Facilities management"]),
+    ("s4", "04", "Build", "photo-1535732759880-bbd5c7265e3f", "Our construction team and trusted subcontractors carry out the work, from earthworks and slabs to the final finishes, with valuations along the way.", ["New buildings", "Extensions", "Civil and structural", "Final account"]),
+    ("s5", "05", "Maintain", "photo-1589325999888-06f95cc11f61", "After handover, we continue to support you: planned and call-out maintenance keeps your building in good working order.", ["Repairs", "Planned maintenance", "Facilities management"]),
 ]
 
 
@@ -593,7 +593,7 @@ def qs_band():
 
 
 ENTRIES = [
-    ("Fix it", "Something leaking, broken or worn out, at home or at work.", "photo-1676210134190-3f2c0d5cf58d",
+    ("Repairs", "Leaks, faults and repairs for homes and businesses.", "photo-1676210134190-3f2c0d5cf58d",
      ["plumbing", "electrical", "waterproofing-roofing", "maintenance-repairs", "commercial-complexes"]),
     ("Renovate", "Change or add to what you have: kitchens, bathrooms, extra rooms, garages and boundary walls.", "photo-1618832515490-e181c4794a45",
      ["renovations-extensions"]),
@@ -622,8 +622,8 @@ def home():
     body = f"""<section class="hero" aria-labelledby="hero-h">
  <video id="hero-video" muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/4010/4010-thumb-720-0.jpg" aria-hidden="true"><source src="https://assets.mixkit.co/videos/4010/4010-720.mp4" type="video/mp4"></video>
  <div class="wrap hero-inner">
-  <p class="eyebrow">Quantity surveyors and turnkey builders in Gauteng</p>
-  <h1 id="hero-h">One call, from a dripping tap to a full build.</h1>
+  <p class="eyebrow">Quantity surveying and turnkey construction in Gauteng</p>
+  <h1 id="hero-h">One call, from minor repairs to complete turnkey projects.</h1>
   <p class="lede">Quantity surveying and project management, plumbing, electrical, waterproofing, maintenance, renovations and new builds. Every job priced by a registered quantity surveyor and handled by one team.</p>
   <div class="ctas">{cta_pair("Hi Nawaaz, I found you on your website.")}</div>
  </div>
@@ -682,8 +682,8 @@ def home():
 </section>
 
 {quote_band()}"""
-    page("index.html", "Bismilla & Associates | Quantity Surveyors, Builders & Maintenance in Gauteng",
-         "One call, from a dripping tap to a full build. Quantity surveying, project management, plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Gauteng. Call or WhatsApp 082 321 3329.",
+    page("index.html", "Bismilla & Associates | Quantity Surveying, Construction & Maintenance in Gauteng",
+         "One call, from minor repairs to complete turnkey projects. Quantity surveying, project management, plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Gauteng. Call or WhatsApp 082 321 3329.",
          body, body_class="home")
 
 
@@ -700,7 +700,7 @@ def service_page(s):
     if s["slug"] == "shopfitting":
         extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
-        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we’ve delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
+        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we have delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
  <div class="wrap svc-body">
   <div class="prose">
@@ -712,9 +712,9 @@ def service_page(s):
   <aside class="side">
    <h2 style="font-size:24px">How it works</h2>
    <ol class="steps3">
-    <li><div><b>Send us the job</b>WhatsApp a few photos and a short description, or call.</div></li>
-    <li><div><b>Get a clear quote</b>Priced properly by a quantity surveyor, so there are no surprises.</div></li>
-    <li><div><b>We do the work</b>One team on site, from start to finish.</div></li>
+    <li><div><b>Send us your requirements</b>WhatsApp a few photos and a short description, or call.</div></li>
+    <li><div><b>Get a clear quote</b>Priced in detail by a quantity surveyor, so the cost is clear from the start.</div></li>
+    <li><div><b>We carry out the work</b>One team on site, from start to finish.</div></li>
    </ol>
    <h2 style="font-size:24px;margin-top:40px">Related projects</h2>
    {related_list(s["related"])}
@@ -756,7 +756,7 @@ def projects_page():
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="clients-h">
- <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we’ve worked with</h2><p>Government, municipal and private clients.</p></div>
+ <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we have worked with</h2><p>Government, municipal and private clients.</p></div>
  <ul class="client-grid">{"".join(f"<li>{e(c)}</li>" for c in CLIENTS)}</ul></div>
 </section>
 {quote_band()}"""
@@ -774,9 +774,9 @@ def areas_page():
     other = "".join(f'<li>{e(n)}<span>{c} project{"s" if c > 1 else ""}</span></li>' for n, c in others)
     body = banner("Areas we cover", "Areas we cover", "Based in Beyers Park, Boksburg. We work across Gauteng, and further afield for bigger projects.", "photo-1636706519609-988babca3dd5", cta_pair("Hi Nawaaz, do you work in my area?")) + f"""<section class="band" aria-labelledby="cover-h">
  <div class="wrap">
-  <div class="head"><h2 id="cover-h">Where we work</h2><p>Nearest first. If your suburb isn’t listed, ask us: we often travel for the right job.</p></div>
+  <div class="head"><h2 id="cover-h">Where we work</h2><p>Nearest first. If your suburb is not listed, ask us: we regularly work further afield.</p></div>
   <ul class="area-list">{main}</ul>
-  <h3 style="margin-top:48px;font-size:20px">We’ve also worked in</h3>
+  <h3 style="margin-top:48px;font-size:20px">We have also worked in</h3>
   <ul class="area-list" style="margin-top:20px">{other}</ul>
  </div>
 </section>
@@ -797,7 +797,7 @@ def areas_page():
  </div>
 </section>
 {quote_band()}"""
-    page("areas.html", "Areas We Cover | Builder & Maintenance Gauteng | Bismilla & Associates",
+    page("areas.html", "Areas We Cover | Construction & Maintenance Gauteng | Bismilla & Associates",
          "Bismilla & Associates works across Boksburg, Benoni, Germiston, Kempton Park, Brakpan, Springs, Alberton, Edenvale, Bedfordview, Johannesburg, Midrand, Centurion and Pretoria.",
          body, leaflet=True)
 
@@ -808,7 +808,7 @@ def about_page():
   <div class="prose">
    <h2 id="who-h">Who we are</h2>
    <p>Bismilla &amp; Associates is based in Beyers Park, Boksburg. Our practice grew from a quantity surveying partnership founded in 1965, and has traded as Bismilla &amp; Associates since 2021 under Managing Director Nawaaz Bismilla.</p>
-   <p>Since 2017 we have delivered full turnkey projects with our own professional and building team, and today we handle everything from a dripping tap to a full build: plumbing, electrical, waterproofing, maintenance, renovations, new builds, and quantity surveying and project management.</p>
+   <p>Since 2017 we have delivered full turnkey projects with our own professional and building team, and today we handle everything from minor repairs to complete turnkey projects: plumbing, electrical, waterproofing, maintenance, renovations, new builds, and quantity surveying and project management.</p>
    <h2>Registrations</h2>
    <div class="creds">
     <div><b>Registered Quantity Surveyor</b><span>SACQSP no. 2827 (Nawaaz Bismilla)</span></div>
@@ -848,7 +848,7 @@ def about_page():
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="clients-h">
- <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we’ve worked with</h2></div>
+ <div class="wrap"><div class="head head--center"><h2 id="clients-h">Clients we have worked with</h2></div>
  <ul class="client-grid">{"".join(f"<li>{e(c)}</li>" for c in CLIENTS)}</ul></div>
 </section>
 {quote_band()}"""
@@ -856,7 +856,7 @@ def about_page():
 
 
 def contact_page():
-    body = banner("Contact and quote", "Contact us and get a quote", "Send us the job on WhatsApp with a few photos, call, or fill in the form. We’ll come back to you with a plan and a price.", "photo-1581006867287-9f90a3f3a8b0", cta_pair("Hi Nawaaz, I'd like a quote.")) + f"""<section class="band" aria-labelledby="c-h">
+    body = banner("Contact and quote", "Contact us and get a quote", "Send us your requirements on WhatsApp with a few photos, call us, or complete the form. We will come back to you with a plan and a price.", "photo-1581006867287-9f90a3f3a8b0", cta_pair("Hi Nawaaz, I'd like a quote.")) + f"""<section class="band" aria-labelledby="c-h">
  <div class="wrap two-col">
   <div>
    <h2 id="c-h" style="font-size:32px">Get in touch</h2>
