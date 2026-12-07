@@ -81,7 +81,7 @@ P = [
     {"n": "Rosabel Flats", "c": "house", "y": "2011", "t": "joburg"},
     {"n": "Citrine Court: 79 social housing units", "c": "house", "y": "2010", "t": "joburg"},
     {"n": "New warehouse: portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
-    {"n": "Bliss Brands: new plastic plant extension", "c": "ind", "y": "In progress", "t": "wadeville", "tk": 1},
+    {"n": "Bliss Brands: new plastic plant extension", "c": "ind", "y": "Started December 2025", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: tank farm, roads and generator plinths", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: masjid, truckport and guardhouse", "c": "ind", "y": "2022", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: Springbok office upgrade", "c": "ind", "y": "2021", "t": None, "tk": 1},
@@ -113,25 +113,11 @@ AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germisto
 AREA_NAMES = [a for a, _ in AREAS]
 
 GALLERY = [  # own project photos, used only in project sections
-    ("masjid-asharah-6.jpg", 679, 450, "Masjid Asharah Mubasharah, Rustenburg: front view with the dome and minaret", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-7.jpg", 480, 349, "Masjid Asharah Mubasharah, Rustenburg: entrance sign", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-8.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: sunset view of the entrance", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-9.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: inside the prayer hall", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-10.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: main entrance and foyer", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
     ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
     ("masjidul-muslimeen-3.png", 515, 388, "Masjidul Muslimeen, Mackenzie Park: front view with minarets", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
-    ("masjidul-muslimeen-4.png", 387, 516, "Masjidul Muslimeen, Mackenzie Park: minaret and arched entrance", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
-    ("masjid-asharah-11.jpg", 1360, 628, "Masjid Asharah Mubasharah, Rustenburg: entrance and parking at dusk", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-12.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: glass entrance and the prayer hall beyond", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-13.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: foyer with prayer times display", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-14.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: ablution area", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-15.jpg", 1280, 960, "Masjid Asharah Mubasharah, Rustenburg: the companions' names board in the foyer", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-16.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: landscaped garden on the roof terrace", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-17.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: foyer wall of companions' names", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
-    ("masjid-asharah-19.jpg", 574, 1020, "Masjid Asharah Mubasharah, Rustenburg: prayer hall viewed from the gallery", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
 ]
 GALLERY.sort(key=lambda g: int(g[6][-4:]), reverse=True)  # newest first
 
@@ -539,6 +525,22 @@ def banner(crumb, h1, lede, photo, ctas):
 def cta_pair(wa_text):
     return f'<a class="btn btn--yellow" href="{wa(wa_text)}">{icon("wa")}WhatsApp Nawaaz</a><a class="btn btn--ghost" href="tel:{PHONE_INTL}">{icon("phone")}Call {PHONE}</a>'
 
+RUSTENBURG_SHOTS = [  # New masjid, Rustenburg: project management (2025), all photos
+    ("masjid-asharah-6", 679, 450, "Masjid Asharah Mubasharah, Rustenburg: project photo 6"),
+    ("masjid-asharah-7", 480, 349, "Masjid Asharah Mubasharah, Rustenburg: project photo 7"),
+    ("masjid-asharah-8", 615, 820, "Masjid Asharah Mubasharah, Rustenburg: project photo 8"),
+    ("masjid-asharah-9", 820, 615, "Masjid Asharah Mubasharah, Rustenburg: project photo 9"),
+    ("masjid-asharah-10", 615, 820, "Masjid Asharah Mubasharah, Rustenburg: project photo 10"),
+    ("masjid-asharah-11", 820, 379, "Masjid Asharah Mubasharah, Rustenburg: project photo 11"),
+    ("masjid-asharah-12", 820, 615, "Masjid Asharah Mubasharah, Rustenburg: project photo 12"),
+    ("masjid-asharah-13", 820, 615, "Masjid Asharah Mubasharah, Rustenburg: project photo 13"),
+    ("masjid-asharah-14", 615, 820, "Masjid Asharah Mubasharah, Rustenburg: project photo 14"),
+    ("masjid-asharah-15", 820, 615, "Masjid Asharah Mubasharah, Rustenburg: project photo 15"),
+    ("masjid-asharah-16", 615, 820, "Masjid Asharah Mubasharah, Rustenburg: project photo 16"),
+    ("masjid-asharah-17", 820, 615, "Masjid Asharah Mubasharah, Rustenburg: project photo 17"),
+    ("masjid-asharah-19", 461, 820, "Masjid Asharah Mubasharah, Rustenburg: project photo 19"),
+]
+
 
 def gallery(items):
     cards = "".join(f'<figure class="work"><img src="img/{f}" alt="{e(alt)}" loading="lazy" width="{img_size(f, (w, h))[0]}" height="{img_size(f, (w, h))[1]}"><figcaption><b>{e(t)}</b><span>{e(where)}</span><span class="yr">{e(y)}</span></figcaption></figure>' for f, w, h, alt, t, where, y in items)
@@ -762,7 +764,13 @@ def projects_page():
  <div class="wrap">
   <div class="head"><h2 id="tk-h">Turnkey projects</h2><p>Designed, managed and built by our own team since 2017.</p></div>
   {gallery(GALLERY)}
-  <p class="also"><b>Also:</b> a plastic plant extension for Bliss Brands, now under construction, and an office upgrade for Bliss Brands in Springbok (2021).</p>
+  <p class="also"><b>Also:</b> a plastic plant extension for Bliss Brands, started in December 2025 and now under construction, and an office upgrade for Bliss Brands in Springbok, now complete.</p>
+ </div>
+</section>
+<section class="band band--soft" aria-labelledby="pm-h">
+ <div class="wrap">
+  <div class="head"><h2 id="pm-h">Project management</h2><p>New masjid in Rustenburg, managed by our team from start to finish. Tap a photo to view it.</p></div>
+  {shots(RUSTENBURG_SHOTS, "New masjid, Rustenburg: project management, 2025")}
  </div>
 </section>
 <section class="band" aria-labelledby="all-h">
