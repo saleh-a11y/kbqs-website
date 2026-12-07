@@ -172,6 +172,7 @@ LEVISONS_TH = [  # own photos: Levisons, Thavhani Mall, Thohoyandou (completed 4
 ]
 THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, December 2026"
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
+    ("warehouse-progress-2", 640, 946, "New warehouse progress: steel frame of the new warehouse going up"),
     ("warehouse-power-floating-dusk", 640, 1138, "Power floating the warehouse floor at dusk"),
     ("warehouse-power-float", 640, 1138, "Power floating machines on the new floor slab"),
     ("warehouse-slab-floating", 640, 1138, "Floor slab being finished with power floats"),
