@@ -113,7 +113,11 @@ AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germisto
 AREA_NAMES = [a for a, _ in AREAS]
 
 GALLERY = [  # own project photos, used only in project sections
-    ("masjid-rustenburg.jpg", 365, 273, "New masjid in Rustenburg at night", "New masjid", "Masjid Ashra Mubashara, Rustenburg", "2025"),
+    ("masjid-asharah-6.jpg", 679, 450, "Masjid Asharah Mubasharah, Rustenburg: front view with the dome and minaret", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-7.jpg", 480, 349, "Masjid Asharah Mubasharah, Rustenburg: entrance sign", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-8.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: sunset view of the entrance", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-9.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: inside the prayer hall", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-10.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: main entrance and foyer", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
     ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
@@ -542,7 +546,7 @@ def compare_block():
    <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the building site with the finished masjid">
   </div>
-  <p class="compare-note">Masjid Ashra Mubashara, Rustenburg, 2025</p>"""
+  <p class="compare-note">Masjid Asharah Mubasharah, Rustenburg, 2025</p>"""
 
 
 def schedule(cats_attr="", title="All projects"):
