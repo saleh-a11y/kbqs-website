@@ -669,12 +669,6 @@ def home():
  {stages}
 </section>
 
-<section class="band" aria-labelledby="ba-h">
- <div class="wrap">
-  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>The new masjid in Rustenburg, project-managed by our team. Drag to go from building site to finished building.</p></div>
-  {compare_block()}
- </div>
-</section>
 
 <section class="band band--soft" aria-labelledby="recent-h">
  <div class="wrap">
@@ -712,7 +706,7 @@ def service_page(s):
         extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>
 <section class="band" aria-labelledby="levth-h"><div class="wrap"><div class="head"><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>{shots(LEVISONS_TH, THAVHANI_WHERE)}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
-        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we have delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
+        extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we have delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}</div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
  <div class="wrap svc-body">
   <div class="prose">
@@ -748,12 +742,6 @@ def projects_page():
   <div class="head" style="margin-top:56px"><span class="kicker">Shopfitting</span><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>
   {shots(LEVISONS_TH, THAVHANI_WHERE)}
   <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
- </div>
-</section>
-<section class="band" aria-labelledby="ba-h">
- <div class="wrap">
-  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>From building site to handover at the new masjid in Rustenburg.</p></div>
-  {compare_block()}
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="tk-h">
