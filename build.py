@@ -764,7 +764,6 @@ def projects_page():
  <div class="wrap">
   <div class="head"><h2 id="tk-h">Turnkey projects</h2><p>Designed, managed and built by our own team since 2017.</p></div>
   {gallery(GALLERY)}
-  <p class="also"><b>Also:</b> a plastic plant extension for Bliss Brands, started in December 2025 and now under construction, and an office upgrade for Bliss Brands in Springbok, now complete.</p>
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="pm-h">
