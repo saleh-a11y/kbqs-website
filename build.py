@@ -118,6 +118,8 @@ GALLERY = [  # own project photos, used only in project sections
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
+    ("masjidul-muslimeen-3.png", 515, 388, "Masjidul Muslimeen, Mackenzie Park: front view with minarets", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
+    ("masjidul-muslimeen-4.png", 387, 516, "Masjidul Muslimeen, Mackenzie Park: minaret and arched entrance", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
 ]
 GALLERY.sort(key=lambda g: int(g[6][-4:]), reverse=True)  # newest first
 
