@@ -124,6 +124,11 @@ GALLERY = [  # own project photos, used only in project sections
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
     ("masjidul-muslimeen-3.png", 515, 388, "Masjidul Muslimeen, Mackenzie Park: front view with minarets", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
     ("masjidul-muslimeen-4.png", 387, 516, "Masjidul Muslimeen, Mackenzie Park: minaret and arched entrance", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
+    ("masjid-asharah-11.jpg", 1360, 628, "Masjid Asharah Mubasharah, Rustenburg: entrance and parking at dusk", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-12.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: glass entrance and the prayer hall beyond", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-13.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: foyer with prayer times display", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-14.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: ablution area", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-15.jpg", 1280, 960, "Masjid Asharah Mubasharah, Rustenburg: the companions' names board in the foyer", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
 ]
 GALLERY.sort(key=lambda g: int(g[6][-4:]), reverse=True)  # newest first
 
