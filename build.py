@@ -115,11 +115,7 @@ AREA_NAMES = [a for a, _ in AREAS]
 GALLERY = [  # own project photos, used only in project sections
     ("masjid-rustenburg.jpg", 365, 273, "New masjid in Rustenburg at night", "New masjid", "Masjid Ashra Mubashara, Rustenburg", "2025"),
     ("masjid-mackenzie-park.jpg", 315, 413, "Minaret and entrance of the Mifta ul Khair masjid", "Mifta ul Khair masjid", "Masjid Muslimeen, Mackenzie Park, Benoni", "2024"),
-    ("bliss-roads-tank-farm.jpg", 603, 271, "New roads and tank farm at the Bliss Brands site", "Roads, tank farm and plinths", "Bliss Brands, Wadeville", "2024"),
-    ("bliss-mosque-truckport.jpg", 729, 377, "New masjid at the Bliss Brands site", "Masjid, truckport and guardhouse", "Bliss Brands, Wadeville", "2022"),
-    ("bliss-warehouse.jpg", 450, 338, "Brick and steel warehouse", "New warehouse", "Bliss Brands, Wadeville", "2020"),
     ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
-    ("m5-auto-slab.jpg", 542, 305, "Showroom floor slab under construction", "Showroom slab", "M5 Auto", "2023"),
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
