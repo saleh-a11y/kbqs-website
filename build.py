@@ -8,6 +8,7 @@ import json, html, os, urllib.parse, hashlib
 SITE = "https://www.kbqs.co.za"
 PHONE, PHONE_INTL = "082 321 3329", "+27823213329"
 EMAIL = "info@kbqs.co.za"
+PLANS_EMAIL = "saleh@bismilla-associates.co.za"  # uploaded plans are emailed here
 ADDRESS = "14 Manie Maritz Street, Beyers Park, Boksburg"
 WA = "https://wa.me/27823213329"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -358,7 +359,7 @@ SERVICES = [
 SVC = {s["slug"]: s for s in SERVICES}
 
 # ---------------------------------------------------------------- shared parts
-NAV_PAGES = [("qs-project-management.html", "Quantity surveying"), ("projects.html", "Projects"), ("areas.html", "Areas"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV_PAGES = [("qs-project-management.html", "Quantity surveying"), ("upload-plans.html", "Submit plans"), ("projects.html", "Projects"), ("areas.html", "Areas"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
 def org_jsonld():
@@ -490,7 +491,7 @@ def footer(wa_text="Hi Nawaaz, I found you on your website."):
  <div class="wrap">
   <div class="foot-col1"><div class="foot-brand"><img src="logo.svg" alt="" width="72" height="72"><div><b>BISMILLA &amp; ASSOCIATES</b>Turnkey construction and maintenance. From plans to handover.</div></div></div>
   <div><h3>Services</h3><ul>{svc_links}</ul></div>
-  <div><h3>Company</h3><ul><li><a href="projects.html">Projects</a></li><li><a href="areas.html">Areas we cover</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact and quote</a></li></ul></div>
+  <div><h3>Company</h3><ul><li><a href="projects.html">Projects</a></li><li><a href="areas.html">Areas we cover</a></li><li><a href="about.html">About us</a></li><li><a href="upload-plans.html">Submit your plans</a></li><li><a href="contact.html">Contact and quote</a></li></ul></div>
   <div><h3>Contact</h3><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
   <div class="legal"><span>© <span data-year>2026</span> Bismilla &amp; Associates. Reg. no. 1997/009628/23, VAT no. 433 0165 319</span><span>Stock video: Mixkit. Stock photos: Unsplash. Map: © OpenStreetMap contributors, © CARTO</span></div>
  </div>
@@ -886,6 +887,7 @@ def contact_page():
  <div class="wrap two-col">
   <div>
    <h2 id="c-h" style="font-size:32px">Get in touch</h2>
+   <p style="margin-top:12px">Have drawings ready? <a href="upload-plans.html"><b>Submit your plans for pricing</b></a>.</p>
    <div class="creds" style="margin-top:24px">
     <div><b>Call or WhatsApp Nawaaz</b><span><a href="tel:{PHONE_INTL}">{PHONE}</a></span></div>
     <div><b>Email</b><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
@@ -900,10 +902,47 @@ def contact_page():
     page("contact.html", "Contact & Quote | Bismilla & Associates, Boksburg", "Get a quote from Bismilla & Associates: WhatsApp or call 082 321 3329, email info@kbqs.co.za, or visit 14 Manie Maritz Street, Beyers Park, Boksburg.", body, wa_text="Hi Nawaaz, I'd like a quote.")
 
 
+def upload_page():
+    body = banner("Submit your plans", "Submit your plans for pricing and construction", "Upload your architectural drawings and project brief. We review them, prepare a priced proposal, and can build the project for you from start to handover.", "photo-1581006867287-9f90a3f3a8b0", cta_pair("Hi Nawaaz, I'd like to submit my plans.")) + f"""<section class="band" aria-labelledby="up-h">
+ <div class="wrap two-col">
+  <div>
+   <h2 id="up-h" style="font-size:32px">From drawings to a priced proposal</h2>
+   <ol class="steps" style="margin-top:20px;padding-left:20px;display:grid;gap:14px;line-height:1.55">
+    <li><b>Submit your documents.</b> Upload your plans and a short description of the project.</li>
+    <li><b>Technical review.</b> Our quantity surveyor measures the drawings and reviews the scope of work.</li>
+    <li><b>Priced proposal.</b> You receive a detailed, itemised price and a programme for the works.</li>
+    <li><b>Construction.</b> If you appoint us, we deliver the project as a turnkey contract, from site establishment through to handover.</li>
+   </ol>
+   <p style="margin-top:20px">Accepted: PDF, DWG, DXF, images, Word, Excel and ZIP files, up to 5 MB in total. For larger drawing sets, email them to <a href="mailto:{PLANS_EMAIL}">{PLANS_EMAIL}</a> or send them on WhatsApp.</p>
+   <p style="margin-top:12px">Your documents are treated as confidential and used only to prepare your proposal.</p>
+  </div>
+  <form class="form upload-form" action="https://formsubmit.co/{PLANS_EMAIL}" method="POST" enctype="multipart/form-data" data-endpoint="https://formsubmit.co/ajax/{PLANS_EMAIL}">
+   <h3>Submit your plans</h3>
+   <div class="row"><div class="field"><label for="u-name">Full name</label><input id="u-name" name="name" type="text" autocomplete="name" required></div>
+   <div class="field"><label for="u-phone">Phone number</label><input id="u-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+   <div class="row"><div class="field"><label for="u-email">Email address</label><input id="u-email" name="email" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="u-site">Site address or suburb</label><input id="u-site" name="site_address" type="text" autocomplete="address-level2" required></div></div>
+   <div class="field"><label for="u-type">Type of project</label><select id="u-type" name="project_type"><option>New building</option><option>Alterations and extensions</option><option>Shop fit-out</option><option>Commercial or industrial</option><option>Religious or educational</option><option>Quantity surveying only</option><option>Other</option></select></div>
+   <div class="field"><label for="u-msg">Project description</label><textarea id="u-msg" name="message" rows="4" placeholder="Scope of work, target budget, preferred start date" required></textarea></div>
+   <div class="field"><label for="u-files">Plans and documents</label><input id="u-files" name="attachment" type="file" multiple required accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.zip"></div>
+   <input type="hidden" name="_subject" value="New plans submitted via kbqs.co.za">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
+   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+   <label class="consent" style="display:flex;gap:10px;font-size:14px;align-items:flex-start"><input type="checkbox" required style="margin-top:4px"><span>I consent to Bismilla &amp; Associates using these details and documents to prepare a proposal and to contact me about it.</span></label>
+   <button class="btn btn--purple" type="submit">Submit plans</button>
+   <p class="note" role="status" aria-live="polite" id="u-status">Your documents are emailed securely to our office. We usually reply within one working day.</p>
+  </form>
+ </div>
+</section>
+"""
+    page("upload-plans.html", "Submit Your Plans for Pricing | Bismilla & Associates", "Upload your building plans to Bismilla & Associates for a detailed priced proposal and turnkey construction. Quantity surveying and building in Boksburg and across Gauteng.", body, wa_text="Hi Nawaaz, I'd like to submit my plans.")
+
+
 def extras():
     with open(os.path.join(ROOT, "assets", "data.js"), "w", encoding="utf-8") as f:
         f.write("window.BA_DATA=" + json.dumps({"towns": TOWNS, "cats": CATS, "projects": P}, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    pages = ["index.html"] + [s["slug"] + ".html" for s in SERVICES] + ["projects.html", "areas.html", "about.html", "contact.html"]
+    pages = ["index.html"] + [s["slug"] + ".html" for s in SERVICES] + ["projects.html", "areas.html", "about.html", "upload-plans.html", "contact.html"]
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                 "".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p}</loc></url>\n" for p in pages) + "</urlset>\n")
@@ -921,5 +960,5 @@ if __name__ == "__main__":
     home()
     for s in SERVICES:
         service_page(s)
-    projects_page(); areas_page(); about_page(); contact_page(); extras()
-    print("built", 4 + len(SERVICES) + 1, "pages")
+    projects_page(); areas_page(); about_page(); upload_page(); contact_page(); extras()
+    print("built", 5 + len(SERVICES) + 1, "pages")
