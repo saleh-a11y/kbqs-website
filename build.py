@@ -39,7 +39,7 @@ TOWNS = {
     "thohoyandou": ["Thohoyandou, Limpopo", -22.9461, 30.4796],
 }
 CATS = [
-    ["all", "All projects"], ["tk", "Turnkey"], ["shop", "Shopfitting"], ["fire", "Fire stations and transport"], ["police", "Police stations"],
+    ["all", "All projects"], ["tk", "Turnkey"], ["pm", "Project management"], ["shop", "Shopfitting"], ["fire", "Fire stations and transport"], ["police", "Police stations"],
     ["health", "Clinics and hospitals"], ["edu", "Schools and colleges"], ["lib", "Libraries"], ["house", "Social housing"],
     ["ind", "Industrial and commercial"], ["rel", "Religious and residential"], ["maint", "Maintenance contracts"],
 ]
@@ -92,7 +92,7 @@ P = [
     {"n": "Driehoek warehouse, City of Ekurhuleni", "c": "ind", "y": "2013", "t": "germiston"},
     {"n": "Bliss Chemicals industrial plant", "c": "ind", "y": "2013", "t": None},
     {"n": "Nigel Shopping Centre", "c": "ind", "y": "2010", "t": "nigel"},
-    {"n": "New masjid, Rustenburg", "c": "rel", "y": "2025", "t": "rustenburg", "tk": 1},
+    {"n": "New masjid, Rustenburg", "c": "rel", "y": "2025", "t": "rustenburg", "pm": 1},
     {"n": "Prayer room, Crown Med Clinic, Fordsburg", "c": "rel", "y": "2025", "t": "joburg", "tk": 1},
     {"n": "Mifta ul Khair masjid, Mackenzie Park", "c": "rel", "y": "2024", "t": "benoni", "tk": 1},
     {"n": "Saxonwold apartments", "c": "rel", "y": "2016", "t": "joburg"},
@@ -114,7 +114,6 @@ AREA_NAMES = [a for a, _ in AREAS]
 
 GALLERY = [  # own project photos, used only in project sections
     ("masjid-rustenburg.jpg", 365, 273, "New masjid in Rustenburg at night", "New masjid", "Masjid Ashra Mubashara, Rustenburg", "2025"),
-    ("masjid-mackenzie-park.jpg", 315, 413, "Minaret and entrance of the Mifta ul Khair masjid", "Mifta ul Khair masjid", "Masjid Muslimeen, Mackenzie Park, Benoni", "2024"),
     ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
@@ -316,7 +315,7 @@ SERVICES = [
          jobs=["Plans by our architects", "Council approval", "Costing and bills of quantities", "Project management",
                "Building and civil work", "Handover and final account", "Houses and apartments", "Warehouses, factories and masjids"],
          body=["Since 2017 we have delivered full turnkey projects, with our own professional and building team of consultants and artisans.",
-               "Recent turnkey projects include a new masjid in Rustenburg, the Mifta ul Khair masjid in Mackenzie Park, and warehouses, roads and a plant extension for Bliss Brands."],
+               "Recent turnkey projects include the Mifta ul Khair masjid in Mackenzie Park, and warehouses, roads and a plant extension for Bliss Brands. We also project-managed the new masjid in Rustenburg."],
          related=["tk"]),
     dict(slug="shopfitting", short="Shopfitting", icon="shop", blurb="Shops and stores, fitted out and ready to trade",
          title="Shopfitting & Retail Fit-outs | Bismilla & Associates",
@@ -558,7 +557,7 @@ def area_line():
 
 
 def related_list(keys):
-    rows = [p for p in P if ("all" in keys) or (p["c"] in keys) or ("tk" in keys and p.get("tk"))]
+    rows = [p for p in P if ("all" in keys) or (p["c"] in keys) or ("tk" in keys and p.get("tk")) or ("pm" in keys and p.get("pm"))]
     rows = sorted(rows, key=lambda p: (p["y"] or "0") if p["y"] != "In progress" else "9999", reverse=True)[:8]
     return '<ul class="related">' + "".join(f'<li>{e(p["n"])}<span>{e(p["y"])}</span></li>' for p in rows) + "</ul>"
 
@@ -672,7 +671,7 @@ def home():
 
 <section class="band" aria-labelledby="ba-h">
  <div class="wrap">
-  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>The new masjid in Rustenburg, delivered as a turnkey project. Drag to go from building site to finished building.</p></div>
+  <div class="head head--center"><span class="kicker">Drag the slider</span><h2 id="ba-h">See it built</h2><p>The new masjid in Rustenburg, project-managed by our team. Drag to go from building site to finished building.</p></div>
   {compare_block()}
  </div>
 </section>
