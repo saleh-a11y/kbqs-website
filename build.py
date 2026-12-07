@@ -36,6 +36,7 @@ TOWNS = {
     "tokoza": ["Tokoza", -26.355, 28.135], "katlehong": ["Katlehong and Zonkizizwe", -26.345, 28.168], "vosloorus": ["Vosloorus", -26.35, 28.205],
     "leslie": ["Leslie, Mpumalanga", -26.38, 28.93], "rustenburg": ["Rustenburg", -25.667, 27.242],
     "tubatse": ["Burgersfort, Limpopo", -24.6604, 30.3116],
+    "thohoyandou": ["Thohoyandou, Limpopo", -22.9461, 30.4796],
 }
 CATS = [
     ["all", "All projects"], ["tk", "Turnkey"], ["shop", "Shopfitting"], ["fire", "Fire stations and transport"], ["police", "Police stations"],
@@ -44,6 +45,7 @@ CATS = [
 ]
 P = [
     {"n": "Levisons turnkey shop fit-out, Tubatse Crossing Mall", "c": "shop", "y": "2026", "t": "tubatse", "tk": 1},
+    {"n": "Levisons turnkey shop fit-out, Thavhani Mall", "c": "shop", "y": "2026", "t": "thohoyandou", "tk": 1},
     {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
     {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
     {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
@@ -161,6 +163,19 @@ LEVISONS = [  # own photos: Levisons, Tubatse Crossing Mall (November 2026)
     ("levisons-display-table", 820, 615, "Steel and glass display table"),
     ("levisons-display-bay", 820, 615, "Wall display bay with LED edge lighting"),
 ]
+LEVISONS_TH = [  # own photos: Levisons, Thavhani Mall, Thohoyandou (completed 4 December 2026)
+    ("levisons-thavhani-01", 820, 615, "Store interior with ring pendant lights, display walls and a curved cash desk"),
+    ("levisons-thavhani-02", 820, 615, "Suits, shirts and shoes on a lit display wall"),
+    ("levisons-thavhani-03", 820, 615, "Suit bay with jackets on a rail and shoes on a display plinth"),
+    ("levisons-thavhani-04", 615, 820, "Illuminated shelves of folded knitwear and polo shirts"),
+    ("levisons-thavhani-05", 820, 615, "Glass-top display table with printed T-shirts"),
+    ("levisons-thavhani-06", 615, 820, "Handbags on white shelves beside the glass shopfront"),
+    ("levisons-thavhani-07", 820, 615, "Illuminated sneaker wall"),
+    ("levisons-thavhani-08", 820, 615, "Sneaker walls and lounge chairs"),
+    ("levisons-thavhani-09", 820, 615, "Polo shirts on a wall rail and a display table of folded shirts"),
+    ("levisons-thavhani-10", 615, 820, "Levisons shopfront with illuminated sign and glass entrance doors"),
+]
+THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, December 2026"
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
     ("warehouse-power-floating-dusk", 640, 1138, "Power floating the warehouse floor at dusk"),
     ("warehouse-power-float", 640, 1138, "Power floating machines on the new floor slab"),
@@ -309,13 +324,14 @@ SERVICES = [
          related=["tk"]),
     dict(slug="shopfitting", short="Shopfitting", icon="shop", blurb="Shops and stores, fitted out and ready to trade",
          title="Shopfitting & Retail Fit-outs | Bismilla & Associates",
-         desc="Turnkey shopfitting and retail fit-outs, from white box to opening day: design, ceilings, lighting, display walls, counters and finishes. Recent work: Levisons, Tubatse Crossing Mall, done in 4 weeks. Call or WhatsApp 082 321 3329.",
+         desc="Turnkey shopfitting and retail fit-outs, from white box to opening day: design, ceilings, lighting, display walls, counters and finishes. Recent work: Levisons at Tubatse Crossing Mall (4 weeks) and Thavhani Mall (3 weeks). Call or WhatsApp 082 321 3329.",
          h1="Shopfitting and retail fit-outs", photo="photo-1441986300917-64674bd600d8",
          lede="Turnkey shop fit-outs, from an empty white box to opening day: design, ceilings, lighting, display walls, counters and finishes, by one team.",
          wa="Hi Nawaaz, I need a quote for shopfitting.", urgent=None,
          jobs=["Store design and layout", "Ceilings and bulkheads", "Track lights, downlights and feature lights", "Illuminated display walls and shelving",
                "Cash desks and counters", "Display tables and plinths", "Floor tiling and finishes", "Shopfronts and window displays"],
          body=["In November 2026 we fitted out the Levisons store at Tubatse Crossing Mall in Burgersfort as a turnkey project. We took it from an empty white box to a finished store, ready to trade, in 4 weeks. You can see the photos below.",
+               "In December 2026 we fitted out a second Levisons store, at Thavhani Mall in Thohoyandou, in 3 weeks, the same way: from an empty white box to a finished store, ready to trade.",
                "Every fit-out is costed by our quantity surveyor before work starts and planned around your opening date, whether you run a national chain or are opening your first shop."],
          related=["shop"]),
     dict(slug="commercial-complexes", short="Commercial and complexes", icon="build", blurb="Planned maintenance for complexes and businesses",
@@ -698,7 +714,8 @@ def service_page(s):
         extra = f"""<section class="band" aria-labelledby="qual-h"><div class="wrap"><div class="head"><h2 id="qual-h">Qualifications</h2><p>Nawaaz Bismilla’s degree, professional registration and membership. Tap a certificate to view it.</p></div>{cert_grid()}</div></section>
 <section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
     if s["slug"] == "shopfitting":
-        extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>\n"""
+        extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>
+<section class="band" aria-labelledby="levth-h"><div class="wrap"><div class="head"><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>{shots(LEVISONS_TH, THAVHANI_WHERE)}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
         extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we have delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}<div style="margin-top:56px">{compare_block()}</div></div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
@@ -733,6 +750,8 @@ def projects_page():
  <div class="wrap">
   <div class="head"><span class="kicker">Shopfitting</span><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>
   {shots(LEVISONS)}
+  <div class="head" style="margin-top:56px"><span class="kicker">Shopfitting</span><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>
+  {shots(LEVISONS_TH, THAVHANI_WHERE)}
   <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
  </div>
 </section>
