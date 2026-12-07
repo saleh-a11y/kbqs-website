@@ -129,6 +129,9 @@ GALLERY = [  # own project photos, used only in project sections
     ("masjid-asharah-13.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: foyer with prayer times display", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
     ("masjid-asharah-14.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: ablution area", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
     ("masjid-asharah-15.jpg", 1280, 960, "Masjid Asharah Mubasharah, Rustenburg: the companions' names board in the foyer", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-16.jpg", 765, 1020, "Masjid Asharah Mubasharah, Rustenburg: landscaped garden on the roof terrace", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-17.jpg", 1360, 1020, "Masjid Asharah Mubasharah, Rustenburg: foyer wall of companions' names", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
+    ("masjid-asharah-19.jpg", 574, 1020, "Masjid Asharah Mubasharah, Rustenburg: prayer hall viewed from the gallery", "New masjid", "Masjid Asharah Mubasharah, Rustenburg", "2025"),
 ]
 GALLERY.sort(key=lambda g: int(g[6][-4:]), reverse=True)  # newest first
 
