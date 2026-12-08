@@ -91,17 +91,18 @@
   $$('.upload-form').forEach(function (f) {
     var status = $('#u-status'), btn = $('button[type=submit]', f), files = f.elements['attachment'];
     var LIMIT = 5 * 1024 * 1024;
+    var mail = f.getAttribute('data-email') || (function () { var a = $('a[href^="mailto:"]', f.parentNode); return a ? a.textContent : 'our office'; })();
     function say(msg, bad) { status.textContent = msg; status.style.color = bad ? '#B3261E' : ''; }
     f.addEventListener('submit', function (e) {
       var total = 0; Array.prototype.forEach.call(files.files, function (x) { total += x.size; });
-      if (total > LIMIT) { e.preventDefault(); say('Your files total ' + (total / 1048576).toFixed(1) + ' MB. The limit is 5 MB. Please email larger sets to ' + f.getAttribute('data-email') + ' or send them on WhatsApp.', true); return; }
+      if (total > LIMIT) { e.preventDefault(); say('Your files total ' + (total / 1048576).toFixed(1) + ' MB. The limit is 5 MB. Please email larger sets to ' + mail + ' or send them on WhatsApp.', true); return; }
       if (!window.fetch || !window.FormData) return; // plain form post
       e.preventDefault();
       btn.disabled = true; say('Uploading your documents...');
       fetch(f.getAttribute('data-endpoint'), { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok || d.success === 'false' || d.success === false) throw new Error(d.message || 'failed'); return d; }); })
         .then(function () { f.reset(); say('Thank you. Your plans have been received. We will review them and contact you within one working day.'); btn.disabled = false; })
-        .catch(function () { btn.disabled = false; say('We could not send your documents. Please email them to ' + f.getAttribute('data-email') + ' or send them on WhatsApp on 082 321 3329.', true); });
+        .catch(function () { btn.disabled = false; say('We could not send your documents. Please email them to ' + mail + ' or send them on WhatsApp on 082 321 3329.', true); });
     });
   });
 
