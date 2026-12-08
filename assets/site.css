@@ -202,6 +202,14 @@ body:not(.home) main{padding-top:132px}
 .onsite-text .lead{margin-top:16px;font-size:19px}
 .onsite-text p{margin-top:12px}
 .onsite .shots{margin-top:56px}
+.elec{margin-top:72px;padding-top:56px;border-top:1px solid #E6DCEB}
+.elec-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.elec-text h3{font-size:clamp(28px,3.2vw,40px);font-weight:900;line-height:1.1}
+.elec-text .lead{margin-top:14px;font-size:18px}
+.elec-text .jobs{grid-template-columns:1fr}
+.elec-video{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 30px 60px rgba(30,10,40,.25)}
+.elec-video video{display:block;width:100%;height:100%;object-fit:cover;background:var(--night)}
+.elec .shots{margin-top:32px}
 .shots{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .shot{display:block;border-radius:12px;overflow:hidden;background:var(--night)}
 .shot img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s}
@@ -345,6 +353,8 @@ body:not(.home) main{padding-top:132px}
  .svc-body,.two-col,.quote .wrap{grid-template-columns:1fr;gap:48px}
  .side{position:static}
  .onsite-grid{grid-template-columns:1fr;gap:40px}
+ .elec-intro{grid-template-columns:1fr;gap:32px}
+ .elec{margin-top:56px;padding-top:40px}
  .reel{max-width:400px;width:100%;margin:0 auto}
  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
  .client-grid{grid-template-columns:repeat(3,minmax(0,1fr))}

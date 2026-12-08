@@ -8,7 +8,7 @@ import json, html, os, urllib.parse, hashlib
 SITE = "https://www.kbqs.co.za"
 PHONE, PHONE_INTL = "082 321 3329", "+27823213329"
 EMAIL = "info@kbqs.co.za"
-PLANS_EMAIL = "saleh@bismilla-associates.co.za"  # uploaded plans are emailed here
+PLANS_EMAIL = os.environ.get("PLANS_EMAIL", "")  # where uploaded plans are emailed; set as an environment variable, never hard-coded here
 ADDRESS = "14 Manie Maritz Street, Beyers Park, Boksburg"
 WA = "https://wa.me/27823213329"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -190,6 +190,30 @@ WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating th
 WH_WHERE = "New warehouse, in progress since November 2026"
 
 
+WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
+    ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
+    ("warehouse-electrical-2", 640, 1138, "New distribution board with isolator and circuit breakers"),
+    ("warehouse-electrical-3", 640, 1138, "Distribution board mounted on the warehouse wall with the supply cable connected"),
+]
+WH_ELECTRICAL_WHERE = "New warehouse: electrical installation, December 2026"
+
+
+def electrical_block():
+    points = ["New power supply to the warehouse", "Distribution board with isolator and circuit breakers", "High-bay lighting fixed to the steel structure", "Electrical plug points"]
+    return f"""<div class="elec" id="electrical" aria-labelledby="el-h">
+   <div class="elec-intro">
+    <div class="elec-text">
+     <span class="kicker">Electrical installation</span>
+     <h3 id="el-h">Power supply, distribution and lighting</h3>
+     <p class="lead">We installed a new electrical supply to the warehouse, together with a distribution board, high-bay lighting and plug points, all carried out as part of the turnkey contract.</p>
+     <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in points)}</ul>
+    </div>
+    <div class="elec-video"><video id="el-video" muted playsinline loop controls preload="none" poster="img/warehouse-electrical-poster.jpg" aria-label="Video of the new warehouse electrical installation, with high-bay lights fixed to the steel structure"><source src="video/warehouse-electrical.mp4" type="video/mp4"></video></div>
+   </div>
+   {shots(WH_ELECTRICAL, WH_ELECTRICAL_WHERE)}
+  </div>"""
+
+
 def onsite_band():
     return f"""<section class="band onsite" id="on-site" aria-labelledby="wh-h">
  <div class="wrap">
@@ -200,10 +224,11 @@ def onsite_band():
     <h2 id="wh-h">New warehouse</h2>
     <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
     <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving.</p>
-    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Paving outside"])}</ul>
+    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Paving outside", "Electrical supply, high-bay lighting and plug points"])}</ul>
    </div>
   </div>
   {shots(WAREHOUSE, WH_WHERE)}
+  {electrical_block()}
  </div>
 </section>
 """
@@ -916,7 +941,7 @@ def upload_page():
    <p style="margin-top:20px">Accepted: PDF, DWG, DXF, images, Word, Excel and ZIP files, up to 5 MB in total. For larger drawing sets, email them to <a href="mailto:{PLANS_EMAIL}">{PLANS_EMAIL}</a> or send them on WhatsApp.</p>
    <p style="margin-top:12px">Your documents are treated as confidential and used only to prepare your proposal.</p>
   </div>
-  <form class="form upload-form" action="https://formsubmit.co/{PLANS_EMAIL}" method="POST" enctype="multipart/form-data" data-endpoint="https://formsubmit.co/ajax/{PLANS_EMAIL}">
+  <form class="form upload-form" action="https://formsubmit.co/{PLANS_EMAIL}" method="POST" enctype="multipart/form-data" data-email="{PLANS_EMAIL}" data-endpoint="https://formsubmit.co/ajax/{PLANS_EMAIL}">
    <h3>Submit your plans</h3>
    <div class="row"><div class="field"><label for="u-name">Full name</label><input id="u-name" name="name" type="text" autocomplete="name" required></div>
    <div class="field"><label for="u-phone">Phone number</label><input id="u-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
@@ -960,5 +985,9 @@ if __name__ == "__main__":
     home()
     for s in SERVICES:
         service_page(s)
-    projects_page(); areas_page(); about_page(); upload_page(); contact_page(); extras()
+    projects_page(); areas_page(); about_page(); contact_page(); extras()
+    if PLANS_EMAIL:
+        upload_page()
+    else:
+        print("PLANS_EMAIL not set: upload-plans.html left as it is")
     print("built", 5 + len(SERVICES) + 1, "pages")
