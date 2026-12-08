@@ -173,6 +173,7 @@ LEVISONS_TH = [  # own photos: Levisons, Thavhani Mall, Thohoyandou (completed 4
 ]
 THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, December 2026"
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
+    ("warehouse-roller-shutter", 640, 853, "Roller shutter door with a pedestrian access door, installed in the new warehouse"),
     ("warehouse-progress-3", 640, 853, "New warehouse progress: green sheeting on the end wall, paving in front"),
     ("warehouse-progress-1", 820, 461, "New warehouse progress: steel portal frames erected on the slab"),
     ("warehouse-progress-2", 640, 1138, "New warehouse progress: close-up of the steel frame"),
@@ -224,7 +225,7 @@ def onsite_band():
     <h2 id="wh-h">New warehouse</h2>
     <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
     <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving.</p>
-    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Paving outside", "Electrical supply, high-bay lighting and plug points"])}</ul>
+    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door"])}</ul>
    </div>
   </div>
   {shots(WAREHOUSE, WH_WHERE)}
