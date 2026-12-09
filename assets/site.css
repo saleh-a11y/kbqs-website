@@ -217,6 +217,9 @@ body:not(.home) main{padding-top:132px}
 .shot:first-child{grid-column:span 2;grid-row:span 2}
 .shot:first-child{position:relative;min-height:240px}
 .shot:first-child img{position:absolute;inset:0;aspect-ratio:auto}
+.shots--even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots--even .shot:first-child{grid-column:auto;grid-row:auto;min-height:0}
+.shots--even .shot:first-child img{position:static;aspect-ratio:4/3}
 .also b{color:var(--ink)}
 
 /* filters, map, schedule */

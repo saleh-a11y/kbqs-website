@@ -47,6 +47,7 @@ CATS = [
 P = [
     {"n": "Levisons turnkey shop fit-out, Tubatse Crossing Mall", "c": "shop", "y": "2026", "t": "tubatse", "tk": 1},
     {"n": "Levisons turnkey shop fit-out, Thavhani Mall", "c": "shop", "y": "2026", "t": "thohoyandou", "tk": 1},
+    {"n": "Office kitchen refit for a corporate client", "c": "ind", "y": "2026", "t": None, "tk": 1},
     {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
     {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
     {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
@@ -194,6 +195,14 @@ WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating th
 WH_WHERE = "New warehouse, in progress since November 2026"
 
 
+KITCHEN = [  # own photos: office kitchen refit (2026), completed in one week; client name withheld
+    ("office-kitchen-after-2", 820, 615, "After: the refitted office kitchen with new sage green super-matt doors and panels"),
+    ("office-kitchen-after-1", 820, 615, "After: refitted kitchen units with integrated ovens, new mixer tap and stone-look worktop"),
+    ("office-kitchen-before-1", 820, 615, "Before: the existing black office kitchen"),
+    ("office-kitchen-before-2", 820, 620, "Before: the existing black wall units and worktop"),
+]
+KITCHEN_WHERE = "Office kitchen refit for a corporate client, 2026"
+
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
     ("warehouse-electrical-2", 640, 1138, "New distribution board with isolator and circuit breakers"),
@@ -250,9 +259,9 @@ def img_size(name, fallback):
         return fallback
 
 
-def shots(items, where="Levisons, Tubatse Crossing Mall: turnkey shop fit-out, November 2026"):
+def shots(items, where="Levisons, Tubatse Crossing Mall: turnkey shop fit-out, November 2026", even=False):
     cells = "".join(f'''<a class="shot" href="img/{f}.jpg" data-lightbox data-caption="{e(alt)}. {e(where)}."><img src="img/{f}-sm.jpg" alt="{e(alt)}" width="{img_size(f + "-sm.jpg", (w, h))[0]}" height="{img_size(f + "-sm.jpg", (w, h))[1]}" loading="lazy"></a>''' for f, w, h, alt in items)
-    return f'<div class="shots">{cells}</div>'
+    return f'<div class="shots{" shots--even" if even else ""}">{cells}</div>'
 
 
 CLIENTS = ["City of Ekurhuleni", "City of Tshwane", "City of Johannesburg", "Department of Public Works", "Department of Transport",
@@ -810,6 +819,12 @@ def projects_page():
   <div class="head" style="margin-top:56px"><span class="kicker">Shopfitting</span><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>
   {shots(LEVISONS_TH, THAVHANI_WHERE)}
   <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
+ </div>
+</section>
+<section class="band" aria-labelledby="kit-h">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Commercial refurbishment</span><h2 id="kit-h">Office kitchen refit</h2><p>A complete refit of an existing office kitchen for a corporate client, finished in one week. The old black units were replaced with new super-matt PG Bison boards on Blum hinges, and a new kitchen mixer was fitted. Client name withheld. Top row: after. Bottom row: before. Tap a photo to view it.</p></div>
+  {shots(KITCHEN, KITCHEN_WHERE, even=True)}
  </div>
 </section>
 <section class="band band--soft" aria-labelledby="tk-h">
