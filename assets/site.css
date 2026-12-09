@@ -201,6 +201,7 @@ body:not(.home) main{padding-top:132px}
 .onsite-text h2{font-size:clamp(34px,4.2vw,54px);font-weight:900;line-height:1.05}
 .onsite-text .lead{margin-top:16px;font-size:19px}
 .onsite-text p{margin-top:12px}
+.client-line{color:var(--ink)}
 .onsite .shots{margin-top:56px}
 .elec{margin-top:72px;padding-top:56px;border-top:1px solid #E6DCEB}
 .elec-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}

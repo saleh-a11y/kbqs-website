@@ -47,7 +47,7 @@ CATS = [
 P = [
     {"n": "Levisons turnkey shop fit-out, Tubatse Crossing Mall", "c": "shop", "y": "2026", "t": "tubatse", "tk": 1},
     {"n": "Levisons turnkey shop fit-out, Thavhani Mall", "c": "shop", "y": "2026", "t": "thohoyandou", "tk": 1},
-    {"n": "Office kitchen refit for a corporate client", "c": "ind", "y": "2026", "t": None, "tk": 1},
+    {"n": "Office kitchen refit (client name withheld)", "c": "ind", "y": "2026", "t": None, "tk": 1},
     {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
     {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
     {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
@@ -82,7 +82,7 @@ P = [
     {"n": "Balavista housing", "c": "house", "y": "2012", "t": "joburg"},
     {"n": "Rosabel Flats", "c": "house", "y": "2011", "t": "joburg"},
     {"n": "Citrine Court: 79 social housing units", "c": "house", "y": "2010", "t": "joburg"},
-    {"n": "New warehouse: portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
+    {"n": "New warehouse (client name withheld): portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
     {"n": "Bliss Brands: new plastic plant extension", "c": "ind", "y": "Started December 2025", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: tank farm, roads and generator plinths", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: masjid, truckport and guardhouse", "c": "ind", "y": "2022", "t": "wadeville", "tk": 1},
@@ -115,11 +115,11 @@ AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germisto
 AREA_NAMES = [a for a, _ in AREAS]
 
 GALLERY = [  # own project photos, used only in project sections
-    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Crown Med Clinic, Fordsburg", "2025"),
-    ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Benoni Primary School, Benoni", "2021"),
-    ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Willowmoore Secondary School, Benoni", "2020"),
-    ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Private clients", "2018 and 2019"),
-    ("masjidul-muslimeen-3.png", 515, 388, "Masjidul Muslimeen, Mackenzie Park: front view with minarets", "Masjidul Muslimeen", "Masjidul Muslimeen, Mackenzie Park, Benoni (client: Mifta ul Khair)", "2024"),
+    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Client: Crown Med Clinic. Fordsburg", "2025"),
+    ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Client: Benoni Primary School. Benoni", "2021"),
+    ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Client: Willowmoore Secondary School. Benoni", "2020"),
+    ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Client: private clients", "2018 and 2019"),
+    ("masjidul-muslimeen-3.png", 515, 388, "Masjidul Muslimeen, Mackenzie Park: front view with minarets", "Masjidul Muslimeen", "Client: Mifta ul Khair. Mackenzie Park, Benoni", "2024"),
 ]
 GALLERY.sort(key=lambda g: int(g[6][-4:]), reverse=True)  # newest first
 
@@ -191,7 +191,7 @@ WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (sti
     ("warehouse-laying-paving", 640, 1138, "Laying interlocking paving outside the warehouse"),
     ("warehouse-paving", 640, 1138, "Paving outside the warehouse"),
 ]
-WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating the new warehouse floor at dusk", "New warehouse, turnkey", "Steel structure, power-floated floor and paving", "In progress")
+WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating the new warehouse floor at dusk", "New warehouse, turnkey", "Client name withheld. Steel structure, power-floated floor, paving and electrical", "In progress")
 WH_WHERE = "New warehouse, in progress since November 2026"
 
 
@@ -237,6 +237,7 @@ def onsite_band():
     <h2 id="wh-h">New warehouse</h2>
     <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
     <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving. The roof sheeting and side cladding are now going up.</p>
+    <p class="client-line"><b>Client:</b> name withheld at the client's request.</p>
     <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door"])}</ul>
    </div>
   </div>
@@ -247,7 +248,7 @@ def onsite_band():
 """
 
 
-LEV_CARD = ("levisons-storefront-sm.jpg", 820, 615, "Levisons store entrance at Tubatse Crossing Mall", "Turnkey shop fit-out, 4 weeks", "Levisons, Tubatse Crossing Mall, Burgersfort", "2026")
+LEV_CARD = ("levisons-storefront-sm.jpg", 820, 615, "Levisons store entrance at Tubatse Crossing Mall", "Turnkey shop fit-out, 4 weeks", "Client: Levisons. Tubatse Crossing Mall, Burgersfort", "2026")
 
 
 def img_size(name, fallback):
@@ -780,8 +781,8 @@ def service_page(s):
         extra = f"""<section class="band" aria-labelledby="qual-h"><div class="wrap"><div class="head"><h2 id="qual-h">Qualifications</h2><p>Nawaaz Bismilla’s degree, professional registration and membership. Tap a certificate to view it.</p></div>{cert_grid()}</div></section>
 <section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
     if s["slug"] == "shopfitting":
-        extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>
-<section class="band" aria-labelledby="levth-h"><div class="wrap"><div class="head"><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>{shots(LEVISONS_TH, THAVHANI_WHERE)}</div></section>\n"""
+        extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Client: Levisons. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>
+<section class="band" aria-labelledby="levth-h"><div class="wrap"><div class="head"><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Client: Levisons. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>{shots(LEVISONS_TH, THAVHANI_WHERE)}</div></section>\n"""
     if s["slug"] == "new-builds-turnkey":
         extra = f"""<section class="band band--soft" aria-labelledby="tk-h"><div class="wrap"><div class="head"><h2 id="tk-h">Turnkey projects we have delivered</h2></div>{gallery([WH_CARD, LEV_CARD] + GALLERY)}</div></section>\n"""
     body = banner(s["short"], s["h1"], s["lede"], s["photo"], cta_pair(s["wa"])) + urgent + trust() + f"""<section class="band" aria-labelledby="what-h">
@@ -814,16 +815,16 @@ def service_page(s):
 def projects_page():
     body = banner("Projects", "Our projects", "Turnkey builds by our own team, and quantity surveying on public and private projects across Gauteng and beyond.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""{onsite_band()}<section class="band band--soft" aria-labelledby="lev-h">
  <div class="wrap">
-  <div class="head"><span class="kicker">Shopfitting</span><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>
+  <div class="head"><span class="kicker">Shopfitting</span><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Client: Levisons. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>
   {shots(LEVISONS)}
-  <div class="head" style="margin-top:56px"><span class="kicker">Shopfitting</span><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>
+  <div class="head" style="margin-top:56px"><span class="kicker">Shopfitting</span><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Client: Levisons. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>
   {shots(LEVISONS_TH, THAVHANI_WHERE)}
   <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
  </div>
 </section>
 <section class="band" aria-labelledby="kit-h">
  <div class="wrap">
-  <div class="head"><span class="kicker">Commercial refurbishment</span><h2 id="kit-h">Office kitchen refit</h2><p>A complete refit of an existing office kitchen for a corporate client, finished in one week. The old black units were replaced with new super-matt PG Bison boards on Blum hinges, and a new kitchen mixer was fitted. Client name withheld. Top row: after. Bottom row: before. Tap a photo to view it.</p></div>
+  <div class="head"><span class="kicker">Commercial refurbishment</span><h2 id="kit-h">Office kitchen refit</h2><p>A complete refit of an existing office kitchen for a corporate client, finished in one week. The old black units were replaced with new super-matt PG Bison boards on Blum hinges, and a new kitchen mixer was fitted. Client: name withheld at the client's request. Top row: after. Bottom row: before. Tap a photo to view it.</p></div>
   {shots(KITCHEN, KITCHEN_WHERE, even=True)}
  </div>
 </section>
@@ -835,7 +836,7 @@ def projects_page():
 </section>
 <section class="band band--soft" aria-labelledby="pm-h">
  <div class="wrap">
-  <div class="head"><h2 id="pm-h">Project management</h2><p>New masjid in Rustenburg, managed by our team from start to finish. Tap a photo to view it.</p></div>
+  <div class="head"><h2 id="pm-h">Project management</h2><p>New masjid in Rustenburg, managed by our team from start to finish. Client: Masjid Asharah Mubasharah. Tap a photo to view it.</p></div>
   {shots(RUSTENBURG_SHOTS, "New masjid, Rustenburg: project management, 2025")}
  </div>
 </section>
