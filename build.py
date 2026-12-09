@@ -410,6 +410,9 @@ def org_jsonld():
         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE_INTL, "email": EMAIL,
                           "areaServed": "ZA", "availableLanguage": ["English"]}],
         "areaServed": [{"@type": "City", "name": n} for n in AREA_NAMES],
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "16:30"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "12:00"}],
         "slogan": "From plans to handover",
         "knowsAbout": [s["short"] for s in SERVICES],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["short"], "url": f"{SITE}/{s['slug']}.html"}} for s in SERVICES],
@@ -937,6 +940,7 @@ def contact_page():
     <div><b>Call or WhatsApp Nawaaz</b><span><a href="tel:{PHONE_INTL}">{PHONE}</a></span></div>
     <div><b>Email</b><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
     <div><b>Office</b><span>{ADDRESS}</span></div>
+    <div><b>Office hours</b><span>Monday to Thursday 8:00 to 16:30<br>Friday 8:00 to 12:00</span></div>
    </div>
    <iframe class="map-embed" title="Map showing our office in Beyers Park, Boksburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=14+Manie+Maritz+Street,+Beyers+Park,+Boksburg&amp;output=embed"></iframe>
   </div>
