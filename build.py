@@ -391,17 +391,32 @@ SVC = {s["slug"]: s for s in SERVICES}
 NAV_PAGES = [("qs-project-management.html", "Quantity surveying"), ("upload-plans.html", "Submit plans"), ("projects.html", "Projects"), ("areas.html", "Areas"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
+# Google Business Profile links. Fill in once the profile exists (set as environment variables); they then appear in the site's business data and as a review link.
+GBP_URL = os.environ.get("GBP_URL", "")            # the business's Google Maps / profile link
+GBP_REVIEW_URL = os.environ.get("GBP_REVIEW_URL", "")  # the "write a review" link from the profile
+
+
 def org_jsonld():
-    return json.dumps({
-        "@context": "https://schema.org", "@type": "GeneralContractor", "name": "Bismilla & Associates",
+    data = {
+        "@context": "https://schema.org", "@type": "GeneralContractor", "@id": SITE + "/#business",
+        "name": "Bismilla & Associates", "legalName": "Bismilla & Associates",
+        "description": "Turnkey construction, quantity surveying, project management and maintenance in Boksburg and across Gauteng.",
         "url": SITE + "/", "logo": SITE + "/logo.svg", "image": SITE + "/og-image.png",
-        "telephone": PHONE_INTL, "email": EMAIL,
+        "telephone": PHONE_INTL, "email": EMAIL, "vatID": "433 0165 319", "taxID": "433 0165 319",
+        "identifier": "1997/009628/23",
         "address": {"@type": "PostalAddress", "streetAddress": "14 Manie Maritz Street", "addressLocality": "Beyers Park, Boksburg",
                     "addressRegion": "Gauteng", "addressCountry": "ZA"},
+        "hasMap": "https://www.google.com/maps?q=14+Manie+Maritz+Street,+Beyers+Park,+Boksburg",
+        "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE_INTL, "email": EMAIL,
+                          "areaServed": "ZA", "availableLanguage": ["English"]}],
         "areaServed": [{"@type": "City", "name": n} for n in AREA_NAMES],
         "slogan": "From plans to handover",
         "knowsAbout": [s["short"] for s in SERVICES],
-    }, ensure_ascii=False)
+        "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["short"], "url": f"{SITE}/{s['slug']}.html"}} for s in SERVICES],
+    }
+    if GBP_URL:
+        data["sameAs"] = [GBP_URL]
+    return json.dumps(data, ensure_ascii=False)
 
 
 _VER = None
@@ -515,12 +530,13 @@ def quote_form(job=""):
 
 
 def footer(wa_text="Hi Nawaaz, I found you on your website."):
+    review_li = f'<li><a href="{GBP_REVIEW_URL}" rel="noopener">Leave us a Google review</a></li>' if GBP_REVIEW_URL else ""
     svc_links = "".join(f'<li><a href="{s["slug"]}.html">{e(s["short"])}</a></li>' for s in SERVICES)
     return f"""<footer class="foot">
  <div class="wrap">
   <div class="foot-col1"><div class="foot-brand"><img src="logo.svg" alt="" width="72" height="72"><div><b>BISMILLA &amp; ASSOCIATES</b>Turnkey construction and maintenance. From plans to handover.</div></div></div>
   <div><h3>Services</h3><ul>{svc_links}</ul></div>
-  <div><h3>Company</h3><ul><li><a href="projects.html">Projects</a></li><li><a href="areas.html">Areas we cover</a></li><li><a href="about.html">About us</a></li><li><a href="upload-plans.html">Submit your plans</a></li><li><a href="contact.html">Contact and quote</a></li></ul></div>
+  <div><h3>Company</h3><ul><li><a href="projects.html">Projects</a></li><li><a href="areas.html">Areas we cover</a></li><li><a href="about.html">About us</a></li><li><a href="upload-plans.html">Submit your plans</a></li><li><a href="contact.html">Contact and quote</a></li>{review_li}</ul></div>
   <div><h3>Contact</h3><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li></ul></div>
   <div class="legal"><span>© <span data-year>2026</span> Bismilla &amp; Associates. Reg. no. 1997/009628/23, VAT no. 433 0165 319</span><span>Stock video: Mixkit. Stock photos: Unsplash. Map: © OpenStreetMap contributors, © CARTO</span></div>
  </div>
