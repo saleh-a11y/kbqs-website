@@ -175,7 +175,7 @@ THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, De
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
     ("warehouse-sheeting-2", 640, 853, "New warehouse progress: roof sheeting started over the portal frames, with high-bay lights already hung"),
     ("warehouse-sheeting-1", 640, 853, "New warehouse progress: roof sheeting and side cladding going up"),
-    ("warehouse-sheeting-3", 640, 853, "New warehouse progress: green cladding on the gate end beside the new boundary wall"),
+    ("warehouse-sheeting-3", 640, 427, "New warehouse progress: green cladding on the gate end beside the new boundary wall"),
     ("warehouse-roller-shutter", 640, 853, "Roller shutter door with a pedestrian access door, installed in the new warehouse"),
     ("warehouse-progress-3", 640, 853, "New warehouse progress: green sheeting on the end wall, paving in front"),
     ("warehouse-progress-1", 820, 461, "New warehouse progress: steel portal frames erected on the slab"),
