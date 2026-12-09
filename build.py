@@ -173,6 +173,9 @@ LEVISONS_TH = [  # own photos: Levisons, Thavhani Mall, Thohoyandou (completed 4
 ]
 THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, December 2026"
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
+    ("warehouse-sheeting-2", 640, 853, "New warehouse progress: roof sheeting started over the portal frames, with high-bay lights already hung"),
+    ("warehouse-sheeting-1", 640, 853, "New warehouse progress: roof sheeting and side cladding going up"),
+    ("warehouse-sheeting-3", 640, 853, "New warehouse progress: green cladding on the gate end beside the new boundary wall"),
     ("warehouse-roller-shutter", 640, 853, "Roller shutter door with a pedestrian access door, installed in the new warehouse"),
     ("warehouse-progress-3", 640, 853, "New warehouse progress: green sheeting on the end wall, paving in front"),
     ("warehouse-progress-1", 820, 461, "New warehouse progress: steel portal frames erected on the slab"),
@@ -224,8 +227,8 @@ def onsite_band():
     <span class="kicker">On site now: turnkey project</span>
     <h2 id="wh-h">New warehouse</h2>
     <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
-    <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving.</p>
-    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door"])}</ul>
+    <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving. The roof sheeting and side cladding are now going up.</p>
+    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door"])}</ul>
    </div>
   </div>
   {shots(WAREHOUSE, WH_WHERE)}
