@@ -174,6 +174,11 @@ LEVISONS_TH = [  # own photos: Levisons, Thavhani Mall, Thohoyandou (completed 4
 ]
 THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, December 2026"
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
+    ("warehouse-shutter-front", 820, 615, "The new warehouse entrance with the roller shutter door fitted and the green cladding complete"),
+    ("warehouse-floodlights", 640, 853, "Floodlights installed on the corner of the new warehouse, with the green cladding and brick plinth complete"),
+    ("warehouse-interior", 640, 853, "Inside the new warehouse: steel portal frames, lined roof, high-bay lights and the power-floated floor"),
+    ("warehouse-roof-ridge", 640, 853, "Green roof sheeting with the ridge capping fixed along the top of the new warehouse"),
+    ("warehouse-side-wall", 640, 853, "Side of the new warehouse: face-brick plinth, green side cladding, translucent light sheets and electrical conduit"),
     ("warehouse-sheeting-2", 640, 853, "New warehouse progress: roof sheeting started over the portal frames, with high-bay lights already hung"),
     ("warehouse-sheeting-1", 640, 853, "New warehouse progress: roof sheeting and side cladding going up"),
     ("warehouse-sheeting-3", 640, 427, "New warehouse progress: green cladding on the gate end beside the new boundary wall"),
@@ -185,6 +190,10 @@ WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (sti
     ("warehouse-power-float", 640, 1138, "Power floating machines on the new floor slab"),
     ("warehouse-slab-floating", 640, 1138, "Floor slab being finished with power floats"),
     ("warehouse-finished-slab", 640, 1138, "The finished power-floated warehouse floor"),
+    ("warehouse-slab-complete-1", 820, 615, "The completed floor slab and brick boundary wall beside the palisade fence, before the steel went up"),
+    ("warehouse-slab-complete-2", 820, 615, "Brick boundary wall along the palisade fence at the finished slab stage"),
+    ("warehouse-slab-complete-3", 820, 615, "The completed slab and boundary wall at the back of the site"),
+    ("warehouse-slab-complete-4", 820, 615, "The completed warehouse slab with the boundary wall on three sides"),
     ("warehouse-plastic", 820, 379, "Plastic laid under the floor slab"),
     ("warehouse-foundation-pour", 640, 1138, "Concrete truck pouring the foundations"),
     ("warehouse-boundary-wall", 640, 1138, "New boundary wall along the palisade fence"),
@@ -236,9 +245,9 @@ def onsite_band():
     <span class="kicker">On site now: turnkey project</span>
     <h2 id="wh-h">New warehouse</h2>
     <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
-    <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving. The roof sheeting and side cladding are now going up.</p>
+    <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving. The roof sheeting, side cladding, roller shutter door and floodlights are now on, and the building is nearly complete.</p>
     <p class="client-line"><b>Client:</b> name withheld at the client's request.</p>
-    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door"])}</ul>
+    <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door", "External floodlights"])}</ul>
    </div>
   </div>
   {shots(WAREHOUSE, WH_WHERE)}
