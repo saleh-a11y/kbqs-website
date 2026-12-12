@@ -48,6 +48,7 @@ P = [
     {"n": "Levisons turnkey shop fit-out, Tubatse Crossing Mall", "c": "shop", "y": "2026", "t": "tubatse", "tk": 1},
     {"n": "Levisons turnkey shop fit-out, Thavhani Mall", "c": "shop", "y": "2026", "t": "thohoyandou", "tk": 1},
     {"n": "Office kitchen refit (client name withheld)", "c": "ind", "y": "2026", "t": None, "tk": 1},
+    {"n": "Plastic Plant Extension (client name withheld)", "c": "ind", "y": "2026", "t": None},
     {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
     {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
     {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
@@ -211,6 +212,33 @@ KITCHEN = [  # own photos: office kitchen refit (2026), completed in one week; c
     ("office-kitchen-before-2", 820, 620, "Before: the existing black wall units and worktop"),
 ]
 KITCHEN_WHERE = "Office kitchen refit for a corporate client, 2026"
+
+PLASTIC = [  # own photos: Plastic Plant Extension, Nov 2025 to Oct 2026, client name withheld, people removed; first = cover
+    ("plastic-plant-19", 640, 1138, "Inside the finished hall under the curved steel roof"),
+    ("plastic-plant-01", 820, 462, "The cleared site next to the existing warehouses, before work started"),
+    ("plastic-plant-02", 820, 379, "Reinforced concrete columns up across the site"),
+    ("plastic-plant-03", 640, 853, "Column shutters braced and ready for the concrete"),
+    ("plastic-plant-04", 640, 1138, "A row of column shutters along the length of the building"),
+    ("plastic-plant-05", 640, 853, "Beam formwork going up on the first columns"),
+    ("plastic-plant-06", 640, 989, "Props and formwork under the first-floor slab"),
+    ("plastic-plant-07", 640, 1303, "Beam reinforcement laid in the slab formwork"),
+    ("plastic-plant-08", 640, 796, "Concrete pump pouring the first-floor slab"),
+    ("plastic-plant-09", 640, 1136, "Face-brick walls starting between the columns"),
+    ("plastic-plant-10", 820, 336, "Face-brick infill walls with window openings"),
+    ("plastic-plant-11", 820, 504, "Curved roof trusses lifted onto the first floor at sunset"),
+    ("plastic-plant-12", 820, 461, "Curved steel trusses standing on the concrete frame"),
+    ("plastic-plant-13", 820, 461, "The curved steel roof structure seen across the garden"),
+    ("plastic-plant-14", 640, 1138, "Roof trusses and steel columns over the face-brick ground floor"),
+    ("plastic-plant-15", 640, 1138, "Roof sheeting going on over the curved trusses"),
+    ("plastic-plant-16", 640, 1138, "Side cladding complete above the face-brick walls"),
+    ("plastic-plant-17", 640, 1138, "Steel arms for the front canopy being fixed"),
+    ("plastic-plant-18", 640, 1138, "The finished front canopy over the loading entrance"),
+    ("plastic-plant-20", 820, 461, "The finished hall with high-bay lights on"),
+    ("plastic-plant-21", 640, 1138, "The finished building seen across the garden"),
+    ("plastic-plant-22", 640, 1138, "The finished side wall: face brick below, cladding above"),
+    ("plastic-plant-23", 640, 1138, "The finished building at night with the new floodlights on"),
+]
+PLASTIC_WHERE = "Plastic Plant Extension, Gauteng, November 2025 to October 2026"
 
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
@@ -829,6 +857,12 @@ def projects_page():
   <div class="head" style="margin-top:56px"><span class="kicker">Shopfitting</span><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Client: Levisons. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>
   {shots(LEVISONS_TH, THAVHANI_WHERE)}
   <p class="also"><a class="btn btn--line" href="shopfitting.html">Shopfitting services</a></p>
+ </div>
+</section>
+<section class="band band--soft" aria-labelledby="pp-h">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Industrial</span><h2 id="pp-h">Plastic Plant Extension</h2><p>A new two-storey extension to a plastic manufacturing plant, from bare ground to a finished hall: concrete columns and first-floor slab, face-brick walls, a curved steel roof with full cladding, and a steel canopy over the loading entrance. Client: name withheld at the client's request. November 2025 to October 2026, Gauteng. Tap a photo to view it.</p></div>
+  {shots(PLASTIC, PLASTIC_WHERE)}
  </div>
 </section>
 <section class="band" aria-labelledby="kit-h">
