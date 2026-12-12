@@ -132,7 +132,7 @@ AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germisto
 AREA_NAMES = [a for a, _ in AREAS]
 
 GALLERY = [  # own project photos, used only in project sections
-    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Client: Crownmed Day Hospital. Fordsburg", "2025"),
+    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room and ablution area", "Client: Crownmed Day Hospital. Fordsburg", "2025"),
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Client: Benoni Primary School. Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Client: Willowmoore Secondary School. Benoni", "2020"),
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Client: private clients", "2018 and 2019"),
@@ -335,7 +335,7 @@ def onsite_band():
 """
 
 
-LEV_CARD = ("levisons-storefront-sm.jpg", 820, 615, "Levisons store entrance at Tubatse Crossing Mall", "Turnkey shop fit-out, 4 weeks", "Client: Levisons. Tubatse Crossing Mall, Burgersfort", "2026")
+LEV_CARD = ("levisons-storefront-sm.jpg", 820, 615, "Levisons store entrance at Tubatse Crossing Mall", "Turnkey shop fit-out in four weeks", "Client: Levisons. Tubatse Crossing Mall, Burgersfort", "2026")
 
 
 def img_size(name, fallback):
@@ -444,7 +444,7 @@ SERVICES = [
          wa="Hi Nawaaz, I'd like to discuss a new build.", urgent=None,
          jobs=["Plans by our architects", "Council approval", "Costing and bills of quantities", "Project management",
                "Building and civil work", "Handover and final account", "Houses and apartments", "Warehouses, factories and masjids"],
-         body=["Since 2017 we have delivered full turnkey projects, with our own professional and building team of consultants and artisans.",
+         body=["Since 2017 we have delivered full turnkey projects, with a professional team of consultants and skilled artisans.",
                "Recent turnkey projects include Masjidul Muslimeen in Mackenzie Park, built for Mifta ul Khair, and warehouses, roads and a plant extension for Bliss Brands. We also project-managed the new masjid in Rustenburg."],
          related=["tk"]),
     dict(slug="shopfitting", short="Shopfitting", icon="shop", blurb="Shops and stores, fitted out and ready to trade",
@@ -599,7 +599,7 @@ def job_options(selected=""):
     return "".join(f'<option{" selected" if o == selected else ""}>{e(o)}</option>' for o in opts)
 
 
-def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quote", intro="Tell us what you need. Send photos on WhatsApp and we will come back to you with a plan and a price."):
+def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quote", intro="Tell us about your project. Send photos on WhatsApp and we will respond with a proposed approach and a quotation."):
     return f"""<section class="band quote" id="quote" style="background-image:url('{img(bg)}')" aria-labelledby="quote-h">
  <div class="wrap">
   <div>
@@ -731,11 +731,11 @@ SVC_CARDS = "".join(f'<a class="svc-card" href="{s["slug"]}.html"><span class="i
 
 # ---------------------------------------------------------------- home
 STAGES = [
-    ("s1", "01", "Design", "photo-1503387762-592deb58ef4e", "We turn your idea into architectural plans and drawings, and take them through council approval so your project is ready to build.", ["Architectural plans", "Drawings", "Approvals"]),
-    ("s2", "02", "Cost", "photo-1554224155-8d04cb21cd6c", "Our registered quantity surveyor prices every item before you commit, so you know what the job will cost and where the money goes.", ["Feasibility", "Cost planning", "Bills of quantities", "Tender documents"]),
-    ("s3", "03", "Manage", "photo-1647735282077-c12699af40be", "We run the programme, the contractors and the site meetings, and keep you updated with progress reports and cash-flow projections.", ["Project management", "Contractor selection", "Progress reports"]),
-    ("s4", "04", "Build", "photo-1535732759880-bbd5c7265e3f", "Our construction team and trusted subcontractors carry out the work, from earthworks and slabs to the final finishes, with valuations along the way.", ["New buildings", "Extensions", "Civil and structural", "Final account"]),
-    ("s5", "05", "Maintain", "photo-1589325999888-06f95cc11f61", "After handover, we continue to support you: planned and call-out maintenance keeps your building in good working order.", ["Repairs", "Planned maintenance", "Facilities management"]),
+    ("s1", "01", "Design", "photo-1503387762-592deb58ef4e", "Your concept is developed into architectural plans and drawings, and taken through council approval so the project is ready to build.", ["Architectural plans", "Drawings", "Approvals"]),
+    ("s2", "02", "Cost", "photo-1554224155-8d04cb21cd6c", "A registered quantity surveyor prices every item before you commit, giving you a clear view of the full cost and where the budget is spent.", ["Feasibility", "Cost planning", "Bills of quantities", "Tender documents"]),
+    ("s3", "03", "Manage", "photo-1647735282077-c12699af40be", "We manage the programme, contractors and site meetings, and keep you informed with progress reports and cash-flow projections.", ["Project management", "Contractor selection", "Progress reports"]),
+    ("s4", "04", "Build", "photo-1535732759880-bbd5c7265e3f", "Construction is delivered from earthworks and slabs through to the final finishes, with valuations at each stage.", ["New buildings", "Extensions", "Civil and structural", "Final account"]),
+    ("s5", "05", "Maintain", "photo-1589325999888-06f95cc11f61", "Support continues after handover, with planned and call-out maintenance to keep your building in good working order.", ["Repairs", "Planned maintenance", "Facilities management"]),
 ]
 
 
@@ -750,7 +750,7 @@ def qs_band():
   <div>
    <span class="kicker">Where we started</span>
    <h2 id="qs-h">Quantity surveyors since 1965</h2>
-   <p class="lead">Before we built anything, we priced it. Our practice began in quantity surveying, and our principal, Nawaaz Bismilla, has worked as a quantity surveyor since 1995. We provide QS services on their own, for clients, developers and contractors, as well as on our own projects.</p>
+   <p class="lead">Our practice was founded in quantity surveying, and our principal, Nawaaz Bismilla, has worked as a quantity surveyor since 1995. We provide QS services on their own, for clients, developers and contractors, as well as on our own projects.</p>
    <ul class="jobs">{"".join(f"<li>{e(j)}</li>" for j in jobs)}</ul>
    <div class="qs-facts">
     <div><b>Registered QS</b><span>SACQSP no. 2827, since 1998</span></div>
@@ -800,7 +800,7 @@ def home():
  <div class="wrap hero-inner">
   <p class="eyebrow">Quantity surveying and turnkey construction in Gauteng</p>
   <h1 id="hero-h">One call, from minor repairs to complete turnkey projects.</h1>
-  <p class="lede">Quantity surveying and project management, plumbing, electrical, waterproofing, maintenance, renovations and new builds. Every job priced by a registered quantity surveyor and handled by one team.</p>
+  <p class="lede">Quantity surveying and project management, plumbing, electrical, waterproofing, maintenance, renovations and new builds. Every project is priced by a registered quantity surveyor and managed through a single point of contact.</p>
   <div class="ctas">{cta_pair("Hi Nawaaz, I found you on your website.")}</div>
  </div>
  <div class="counters" aria-label="At a glance">
@@ -815,7 +815,7 @@ def home():
 
 <section class="band" aria-labelledby="need-h">
  <div class="wrap">
-  <div class="head head--center"><h2 id="need-h">What do you need?</h2><p>Choose the kind of job, then the service. Every service we offer is listed here.</p></div>
+  <div class="head head--center"><h2 id="need-h">How can we help?</h2><p>Select the type of work, then the service you need.</p></div>
   <div class="entries">{entry_cards()}</div>
  </div>
 </section>
@@ -826,7 +826,7 @@ def home():
  <div class="wrap head head--center">
   <span class="kicker">Turnkey since 2017</span>
   <h2 id="story-h">From plans to handover, step by step</h2>
-  <p>For bigger jobs, one team takes your project through every stage. Scroll to follow a project from the first drawing to the keys.</p>
+  <p>For larger projects, we manage every stage, from the first drawing to handover.</p>
  </div>
 </section>
 <section class="story" aria-label="The five stages of a turnkey project">
@@ -837,7 +837,7 @@ def home():
 
 <section class="band band--soft" aria-labelledby="recent-h">
  <div class="wrap">
-  <div class="head"><h2 id="recent-h">Recent jobs</h2><p>Recent work by our own team.</p></div>
+  <div class="head"><h2 id="recent-h">Recent projects</h2><p>A selection of our recent work.</p></div>
   {gallery([WH_CARD, LEV_CARD] + GALLERY[:6])}
   <p class="also"><a class="btn btn--line" href="projects.html">See all projects</a></p>
  </div>
@@ -845,7 +845,7 @@ def home():
 
 <section class="band" aria-labelledby="areas-h">
  <div class="wrap">
-  <div class="head"><h2 id="areas-h">Areas we cover</h2><p>Based in Beyers Park, Boksburg. We work across Gauteng.</p></div>
+  <div class="head"><h2 id="areas-h">Areas we cover</h2><p>Based in Beyers Park, Boksburg, serving clients across Gauteng.</p></div>
   <ul class="area-list">{"".join(f'<li>{e(n)}{f"<span>{area_counts[k]} project{'s' if area_counts[k] != 1 else ''}</span>" if k and area_counts.get(k) else ""}</li>' for n, k in AREAS)}</ul>
   <p class="also"><a class="btn btn--line" href="areas.html">See the project map</a></p>
  </div>
@@ -1110,7 +1110,7 @@ def about_page():
   <div class="prose">
    <h2 id="who-h">Who we are</h2>
    <p>Bismilla &amp; Associates is based in Beyers Park, Boksburg. Our practice grew from a quantity surveying partnership founded in 1965, and has traded as Bismilla &amp; Associates since 2021 under Managing Director Nawaaz Bismilla.</p>
-   <p>Since 2017 we have delivered full turnkey projects with our own professional and building team, and today we handle everything from minor repairs to complete turnkey projects: plumbing, electrical, waterproofing, maintenance, renovations, new builds, and quantity surveying and project management.</p>
+   <p>Since 2017 we have delivered full turnkey projects with a professional team of consultants and skilled artisans, and today we handle everything from minor repairs to complete turnkey projects: plumbing, electrical, waterproofing, maintenance, renovations, new builds, and quantity surveying and project management.</p>
    <h2>Registrations</h2>
    <div class="creds">
     <div><b>Registered Quantity Surveyor</b><span>SACQSP no. 2827 (Nawaaz Bismilla)</span></div>
@@ -1127,7 +1127,7 @@ def about_page():
    <li><span class="yr">1995</span><p>He graduates from Wits with a BSc in Quantity Surveying and starts his career as a quantity surveyor.</p></li>
    <li><span class="yr">1997</span><p>Nawaaz becomes a partner in the practice.</p></li>
    <li><span class="yr">1998</span><p>He is registered with the SACQSP as a quantity surveyor, no. 2827.</p></li>
-   <li><span class="yr">2017</span><p>We start delivering full turnkey projects with our own building team.</p></li>
+   <li><span class="yr">2017</span><p>We begin delivering full turnkey projects.</p></li>
    <li><span class="yr">2021</span><p>The practice becomes Bismilla &amp; Associates, led by Nawaaz Bismilla.</p></li>
   </ol>
  </div>
