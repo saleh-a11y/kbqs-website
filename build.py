@@ -904,6 +904,16 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          blurb="A new steel canopy over the loading bays of an existing warehouse.",
          text=["A new steel canopy over the loading bays of an existing warehouse.", "The steel was made in our workshop, lifted into place by crane, then roofed with sheeting."],
          photos=CANOPY, cap=CANOPY_WHERE),
+    dict(slug="warehouse-renovation", title="Warehouse renovation", tag="Refurbishment", where="Gauteng", when="May to June 2026", client=WITHHELD,
+         cover=("warehouse-reno-01-sm.jpg", 820, 461), alt="The renovated warehouse with the new steel mezzanine and stairs",
+         blurb="A full warehouse renovation, inside and out.",
+         text=["A full renovation of an existing warehouse, inside and out. The drone video follows the job from the first dig to the finished building."],
+         scope=["Bulletproof guardhouse", "New ramped paving areas", "Large retaining wall", "Borehole", "New fire sprinkler installation, with its concrete plinth",
+                "Mezzanine floor with steel grating", "Large drywall splitting the warehouse into two sections", "ClearVu fencing", "Evaporative (airport) coolers", "Bathrooms"],
+         video=("warehouse-renovation.mp4", "warehouse-reno-01.jpg", "Drone video of the warehouse renovation, from the dig to the finished building"),
+         photos=[("warehouse-reno-01", 1280, 720, "The renovated warehouse with the new mezzanine, stairs and sprinkler pipes"),
+                 ("warehouse-reno-02", 1280, 720, "Inside the warehouse under the new mezzanine")],
+         cap="Warehouse renovation, Gauteng, May to June 2026"),
     dict(slug="levisons-thavhani-mall", title="Levisons, Thavhani Mall", tag="Shopfitting", where="Thohoyandou, Limpopo", when="December 2026", client="Levisons",
          cover=("levisons-thavhani-01-sm.jpg", 820, 615), alt="Levisons store interior with ring pendant lights and display walls",
          blurb="A turnkey shop fit-out, from white box to finished store in 3 weeks.",
@@ -952,7 +962,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
 ]
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
     "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
-    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "office-kitchen-refit": "2026-00",
+    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "warehouse-renovation": "2026-06", "office-kitchen-refit": "2026-00",
     "rustenburg-masjid": "2025-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
     "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
 }
@@ -992,6 +1002,8 @@ def project_page(i, p):
     dl = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in facts)
     wa_msg = f"Hi Nawaaz, I saw your {p['title']} project and I'd like a quote."
     text = "".join(f"<p>{e(t)}</p>" for t in p.get("text", []))
+    if p.get("scope"):
+        text += '<h3 style="margin-top:24px">What we did</h3><ul class="jobs">' + "".join(f"<li>{e(x)}</li>" for x in p["scope"]) + "</ul>"
     if p.get("special") == "warehouse":
         main = onsite_band()
         about = ""
@@ -1007,6 +1019,9 @@ def project_page(i, p):
         else:
             body_photos = shots(p["photos"], p["cap"], even=p.get("even", False))
         cmp_ = f'<div class="head" style="margin-top:56px"><h2>Before and after</h2></div>{compare_block()}' if p.get("special") == "compare" else ""
+        if p.get("video"):
+            vf, vp, va = p["video"]
+            about += f"""<section class="band band--soft" aria-labelledby="vid-h"><div class="wrap"><div class="head"><h2 id="vid-h">Video</h2></div><div class="pvideo"><video muted playsinline controls preload="none" poster="img/{vp}" aria-label="{e(va)}"><source src="video/{vf}" type="video/mp4"></video></div></div></section>\n"""
         main = about + f"""<section class="band band--soft" aria-labelledby="ph-h"><div class="wrap"><div class="head"><h2 id="ph-h">Photos</h2><p>Tap a photo to view it.</p></div>{body_photos}{cmp_}</div></section>\n"""
     if p.get("special") == "warehouse":
         main = f"""<section class="band band--soft"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new warehouse built by our own team, as a turnkey project.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main

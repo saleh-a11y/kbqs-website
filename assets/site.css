@@ -509,3 +509,5 @@ body:not(.home) main{padding-top:132px}
 .shots--files{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .shots--files .shot:first-child{grid-column:auto;grid-row:auto;min-height:0}
 .shots--files .shot img,.shots--files .shot:first-child img{position:static;width:auto;height:auto;max-width:100%;max-height:520px;aspect-ratio:auto}
+.pvideo{aspect-ratio:16/9;max-width:960px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 30px 60px rgba(30,10,40,.25)}
+.pvideo video{display:block;width:100%;height:100%;object-fit:cover;background:var(--night)}
