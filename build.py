@@ -115,6 +115,16 @@ P = [
     {"n": "Roof upgrade, Daveyton", "c": "maint", "y": "2016", "t": "daveyton"},
 ]
 
+
+def _rec_key(p):  # newest first: in progress on top, then latest year, no year last
+    if p["y"] == "In progress":
+        return 9999
+    ys = [int(x) for x in __import__("re").findall(r"\d{4}", p["y"] or "")]
+    return max(ys) if ys else 0
+
+
+P.sort(key=_rec_key, reverse=True)  # stable: same year keeps the order above
+
 # Areas, nearest first (from the marketing plan)
 AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germiston"), ("Kempton Park", None), ("Brakpan", "brakpan"),
          ("Springs", "springs"), ("Alberton", None), ("Edenvale", None), ("Bedfordview", None), ("Johannesburg", "joburg"),
@@ -940,6 +950,13 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          blurb="Modern double-storey houses.", text=["Modern double-storey houses for private clients."],
          single=("new-house.jpg", "Modern double-storey house")),
 ]
+PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
+    "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
+    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "office-kitchen-refit": "2026-00",
+    "rustenburg-masjid": "2025-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
+    "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
+}
+PROJECTS.sort(key=lambda p: (bool(p.get("live")), PROJECT_END.get(p["slug"], "0")), reverse=True)  # on site now first, then newest
 for _p in PROJECTS:
     _p["n"] = len(_p["photos"]) if "photos" in _p else len(_p["files"]) if "files" in _p else 1
     _p["file"] = "project-" + _p["slug"] + ".html"
