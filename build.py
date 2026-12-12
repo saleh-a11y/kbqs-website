@@ -910,7 +910,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          text=["A complete refit of an existing office kitchen for a corporate client, finished in one week.", "The old black units were replaced with new super-matt PG Bison boards on Blum hinges, and a new kitchen mixer was fitted. Top row: after. Bottom row: before."],
          photos=KITCHEN, cap=KITCHEN_WHERE, even=True),
     dict(slug="rustenburg-masjid", title="New masjid, Rustenburg", tag="Project management", where="Rustenburg", when="2025", client="Masjid Asharah Mubasharah",
-         cover=("rustenburg-after.jpg", 528, 288), alt="The new masjid in Rustenburg",
+         cover=("masjid-asharah-cover.jpg", 765, 573), alt="The new masjid in Rustenburg at sunset",
          blurb="A new masjid, managed by our team from start to finish.",
          text=["A new masjid in Rustenburg, managed by our team from start to finish."], special="compare",
          photos=RUSTENBURG_SHOTS, cap="New masjid, Rustenburg: project management, 2025"),
