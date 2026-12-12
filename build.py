@@ -913,7 +913,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
                "The video follows the project from the initial excavation through to completion."],
          scope=["Bulk earthworks, excavation and site levelling", "Construction of a large retaining wall", "New ramped paving to the external areas",
                 "Bulletproof guardhouse at the main entrance", "ClearVu perimeter security fencing", "Borehole installation",
-                "Fire sprinkler installation, including the concrete tank plinth", "Grated steel mezzanine: excavated column bases, steel columns and beams, and a steel grating floor",
+                "Fire sprinkler installation, including the concrete tank plinth", "Grated steel mezzanine: excavated column bases, steel columns, main beams and cross beams, with a steel grating floor",
                 "Lighting beneath the mezzanine, installed on new cable trays",
                 "Large drywall partition dividing the warehouse into two sections", "Evaporative cooling system", "Solar power installation",
                 "New ablution facilities with tiled walls and showers"],
