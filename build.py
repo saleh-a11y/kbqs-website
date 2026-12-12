@@ -49,6 +49,7 @@ P = [
     {"n": "Levisons turnkey shop fit-out, Thavhani Mall", "c": "shop", "y": "2026", "t": "thohoyandou", "tk": 1},
     {"n": "Office kitchen refit (client name withheld)", "c": "ind", "y": "2026", "t": None, "tk": 1},
     {"n": "Plastic Plant Extension (client name withheld)", "c": "ind", "y": "2026", "t": None},
+    {"n": "Canopy Extension (client name withheld)", "c": "ind", "y": "2026", "t": None},
     {"n": "Vosloorus Bus Depot", "c": "fire", "y": "2021", "t": "vosloorus"},
     {"n": "New Olifantsfontein Fire Station", "c": "fire", "y": "2020", "t": "olifants"},
     {"n": "Restoration of the old Germiston Fire Station", "c": "fire", "y": "2019", "t": "germiston"},
@@ -239,6 +240,26 @@ PLASTIC = [  # own photos: Plastic Plant Extension, Nov 2025 to Oct 2026, client
     ("plastic-plant-23", 640, 1138, "The finished building at night with the new floodlights on"),
 ]
 PLASTIC_WHERE = "Plastic Plant Extension, Gauteng, November 2025 to October 2026"
+
+CANOPY = [  # own photos: Canopy Extension on an existing warehouse, Sep to Dec 2026, client name withheld, people removed; first = cover
+    ("canopy-ext-01", 820, 461, "The finished canopy over the loading bays, seen from the yard"),
+    ("canopy-ext-02", 820, 332, "The existing loading bays before work started"),
+    ("canopy-ext-03", 640, 1138, "The loading bay wall opened up for the new canopy"),
+    ("canopy-ext-04", 640, 851, "A steel bracket made in the workshop"),
+    ("canopy-ext-05", 640, 851, "A painted steel section with bolt holes, ready to go up"),
+    ("canopy-ext-06", 640, 1458, "The first steel beam lifted by crane"),
+    ("canopy-ext-07", 640, 1138, "Steel frames going up with the crane standing by"),
+    ("canopy-ext-08", 640, 1356, "A steel frame hoisted into position against the warehouse wall"),
+    ("canopy-ext-09", 820, 461, "The canopy steel frame going up on the crane"),
+    ("canopy-ext-10", 820, 461, "The full steel frame in place over the loading bays"),
+    ("canopy-ext-11", 640, 1138, "The frame at sunset, ready for roof sheeting"),
+    ("canopy-ext-12", 640, 1138, "The first roof sheets fixed at the canopy edge"),
+    ("canopy-ext-13", 640, 1138, "Roof sheeting nearly complete, seen from below"),
+    ("canopy-ext-14", 820, 461, "The roofed canopy seen from the side"),
+    ("canopy-ext-15", 820, 461, "The finished canopy over the brick building"),
+    ("canopy-ext-16", 640, 1138, "The finished canopy from below, above the roller shutter doors"),
+]
+CANOPY_WHERE = "Canopy Extension, Gauteng, September to December 2026"
 
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
@@ -863,6 +884,12 @@ def projects_page():
  <div class="wrap">
   <div class="head"><span class="kicker">Industrial</span><h2 id="pp-h">Plastic Plant Extension</h2><p>A new two-storey extension to a plastic manufacturing plant, from bare ground to a finished hall: concrete columns and first-floor slab, face-brick walls, a curved steel roof with full cladding, and a steel canopy over the loading entrance. Client: name withheld at the client's request. November 2025 to October 2026, Gauteng. Tap a photo to view it.</p></div>
   {shots(PLASTIC, PLASTIC_WHERE)}
+ </div>
+</section>
+<section class="band" aria-labelledby="cx-h">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Industrial</span><h2 id="cx-h">Canopy Extension</h2><p>A new steel canopy over the loading bays of an existing warehouse: the steel made in our workshop, lifted into place by crane, then roofed with sheeting. Client: name withheld at the client's request. September to December 2026, Gauteng. Tap a photo to view it.</p></div>
+  {shots(CANOPY, CANOPY_WHERE)}
  </div>
 </section>
 <section class="band" aria-labelledby="kit-h">
