@@ -293,11 +293,10 @@ SILO_WHERE = "Industrial Silo Coating, Gauteng, October 2026"
 TANK = [  # own photos: 2024 tank farm, client name withheld, people and logos removed; first = cover
     ("tank-farm-01", 820, 615, "The completed tank farm seen from above, with the storage tanks inside the bund walls"),
     ("tank-farm-02", 820, 461, "The reinforced concrete bund wall under construction around the storage tanks"),
-    ("tank-farm-03", 820, 461, "A completed section of the reinforced concrete bund wall"),
-    ("tank-farm-04", 640, 853, "A storage tank on its concrete plinth inside the bund"),
-    ("tank-farm-05", 640, 853, "A storage tank finished in a grey protective coating"),
-    ("tank-farm-06", 640, 1138, "Grey-coated storage tanks inside the bunded area"),
-    ("tank-farm-07", 640, 853, "The red-coated storage tanks on their plinths"),
+    ("tank-farm-03", 640, 853, "A storage tank on its concrete plinth inside the bund"),
+    ("tank-farm-04", 640, 853, "A storage tank finished in a grey protective coating"),
+    ("tank-farm-05", 640, 1138, "Grey-coated storage tanks inside the bunded area"),
+    ("tank-farm-06", 640, 853, "The red-coated storage tanks on their plinths"),
 ]
 TANK_WHERE = "Industrial Tank Farm, Gauteng, 2024"
 
