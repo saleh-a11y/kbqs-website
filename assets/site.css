@@ -493,6 +493,9 @@ body:not(.home) main{padding-top:132px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
 .ptext h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .ptext p{margin-top:14px;font-size:18px}
+.ptext .pscope-h{margin-top:22px;font-size:20px;font-weight:800}
+.ptext .pscope{margin:10px 0 0;padding-left:22px;font-size:18px}
+.ptext .pscope li{margin-top:6px}
 .pfacts{background:var(--soft);border-radius:14px;padding:26px 28px}
 .band--soft .pfacts{background:#fff}
 .pfacts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0 0 22px}
