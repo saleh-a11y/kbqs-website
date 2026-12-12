@@ -276,6 +276,20 @@ CANOPY = [  # own photos: Canopy Extension on an existing warehouse, Sep to Dec 
 ]
 CANOPY_WHERE = "Canopy Extension, Gauteng, September to December 2026"
 
+SILO = [  # own photos: silo painting on a plant tower, client name withheld, people removed; first = cover
+    ("silo-painting-01", 640, 827, "The three silos on the tower in their new grey coat"),
+    ("silo-painting-02", 640, 1138, "Scaffolding going up around the first silo"),
+    ("silo-painting-03", 640, 1138, "The silo fully scaffolded, ready for preparation"),
+    ("silo-painting-04", 640, 1293, "Red oxide primer going on over the old steel"),
+    ("silo-painting-05", 640, 1138, "Red oxide primer done on the silos"),
+    ("silo-painting-06", 820, 461, "The grey top coat going on over the primer"),
+    ("silo-painting-07", 820, 461, "A silo finished in grey, with the next one waiting"),
+    ("silo-painting-08", 640, 1138, "Stripping the scaffolding from the first finished silo"),
+    ("silo-painting-09", 640, 1138, "The last scaffolding coming down"),
+    ("silo-painting-10", 640, 738, "A finished silo on the tower"),
+]
+SILO_WHERE = "Silo Painting, Gauteng, October 2026"
+
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
     ("warehouse-electrical-2", 640, 1138, "New distribution board with isolator and circuit breakers"),
@@ -899,6 +913,11 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          text=["Construction of a two-storey extension to a plastic manufacturing plant, taken from a cleared site through to a completed hall.",
                "The scope included concrete columns and a first-floor slab, face-brick walls, a curved steel roof with full cladding, and a steel canopy over the loading entrance."],
          photos=_pl, cap=PLASTIC_WHERE),
+    dict(slug="silo-painting", title="Silo Painting", tag="Painting", where="Gauteng", when="October 2026", client=WITHHELD,
+         cover=("silo-painting-01-sm.jpg", 640, 827), alt="The three silos on the tower in their new grey coat",
+         blurb="Repainting of the steel silos on an industrial plant tower, completed in two weeks.",
+         text=["Surface preparation and repainting of the steel silos on an industrial plant tower, completed in two weeks.", "The scope included scaffolding to each silo, preparation of the steel surfaces, a red oxide primer and a grey top coat, with the scaffolding struck silo by silo as each was completed."],
+         photos=SILO, cap=SILO_WHERE),
     dict(slug="canopy-extension", title="Canopy Extension", tag="Extension", where="Gauteng", when="September to December 2026", client=WITHHELD,
          cover=("canopy-ext-01-sm.jpg", 820, 461), alt="The finished canopy over the loading bays",
          blurb="A new structural steel canopy over the loading bays of an existing warehouse.",
@@ -952,7 +971,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
 ]
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
     "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
-    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "office-kitchen-refit": "2026-00",
+    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "silo-painting": "2026-10", "office-kitchen-refit": "2026-00",
     "rustenburg-masjid": "2025-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
     "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
 }
