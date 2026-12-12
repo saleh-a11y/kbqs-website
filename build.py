@@ -325,7 +325,7 @@ def electrical_block():
 
 
 def onsite_band():
-    return f"""<section class="band onsite" id="on-site" aria-labelledby="wh-h">
+    return f"""<section class="band band--soft onsite" id="on-site" aria-labelledby="wh-h">
  <div class="wrap">
   <div class="onsite-grid">
    <div class="reel"><video id="wh-video" muted playsinline loop controls preload="none" poster="img/warehouse-video-poster.jpg" aria-label="Progress video of the new warehouse"><source src="video/warehouse-progress.mp4" type="video/mp4"></video></div>
@@ -845,13 +845,7 @@ def home():
 </section>
 
 
-<section class="band band--soft" aria-labelledby="recent-h">
- <div class="wrap">
-  <div class="head"><h2 id="recent-h">Recent projects</h2><p>A selection of our recent work.</p></div>
-  {gallery([WH_CARD, LEV_CARD] + GALLERY[:6])}
-  <p class="also"><a class="btn btn--line" href="projects.html">See all projects</a></p>
- </div>
-</section>
+{home_projects()}
 
 <section class="band" aria-labelledby="areas-h">
  <div class="wrap">
@@ -875,8 +869,8 @@ def service_page(s):
     others = "".join(f'<a class="svc-card" href="{o["slug"]}.html"><span class="ic">{icon(o["icon"], width="1.8")}</span><h3>{e(o["short"])}</h3><p>{e(o["blurb"])}</p></a>' for o in SERVICES if o["slug"] != s["slug"])
     extra = ""
     if s["slug"] == "qs-project-management":
-        extra = f"""<section class="band" aria-labelledby="qual-h"><div class="wrap"><div class="head"><h2 id="qual-h">Qualifications</h2><p>Nawaaz Bismilla’s degree, professional registration and membership. Tap a certificate to view it.</p></div>{cert_grid()}</div></section>
-<section class="band band--soft" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
+        extra = f"""<section class="band band--soft" aria-labelledby="qual-h"><div class="wrap"><div class="head"><h2 id="qual-h">Qualifications</h2><p>Nawaaz Bismilla’s degree, professional registration and membership. Tap a certificate to view it.</p></div>{cert_grid()}</div></section>
+<section class="band" aria-labelledby="exp-h"><div class="wrap"><div class="head"><h2 id="exp-h">Quantity surveying experience</h2><p>Public and private projects across Gauteng and beyond. Choose a type to filter the list.</p></div>{schedule("all fire police health edu lib house ind rel maint")}</div></section>\n"""
     if s["slug"] == "shopfitting":
         extra = f"""<section class="band band--soft" aria-labelledby="lev-h"><div class="wrap"><div class="head"><h2 id="lev-h">Levisons, Tubatse Crossing Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks. Client: Levisons. Completed November 2026, Burgersfort. Tap a photo to view it.</p></div>{shots(LEVISONS)}</div></section>
 <section class="band" aria-labelledby="levth-h"><div class="wrap"><div class="head"><h2 id="levth-h">Levisons, Thavhani Mall</h2><p>A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks. Client: Levisons. Completed December 2026, Thohoyandou. Tap a photo to view it.</p></div>{shots(LEVISONS_TH, THAVHANI_WHERE)}</div></section>\n"""
@@ -902,8 +896,8 @@ def service_page(s):
   </aside>
  </div>
 </section>
-{extra}{quote_band(s["short"])}
-<section class="band band--soft" aria-labelledby="more-h"><div class="wrap"><div class="head"><h2 id="more-h">Other services</h2></div><div class="svc-grid">{others}</div></div></section>
+{extra}<section class="band{"" if extra.rstrip().splitlines()[-1:] and "band--soft" in extra.rstrip().splitlines()[-1] else " band--soft"}" aria-labelledby="more-h"><div class="wrap"><div class="head"><h2 id="more-h">Other services</h2></div><div class="svc-grid">{others}</div></div></section>
+{quote_band(s["short"])}
 """
     page(s["slug"] + ".html", s["title"], s["desc"], body, wa_text=s["wa"])
 
@@ -1059,6 +1053,30 @@ def p_feature(p):
     return f"""<a class="pfeat" href="{p['file']}" data-cat="{e(p['tag'])}"><img src="img/{f}" alt="{e(p['alt'])}" width="{w}" height="{h}"><span class="pfeat-body"><span><span class="ptag ptag--live">On site now</span> <span class="ptag">{e(p['tag'])}</span></span><h2>{e(p['title'])}</h2><span class="pfeat-text">{e(p['blurb'])} Progress video and {p['n']} photos.</span><span class="pclient"><b>Client:</b> {e(p['client'])}<br><b>When:</b> {e(p['when'])}</span><span class="pmore">Watch the video and see all photos &rarr;</span></span></a>"""
 
 
+def home_projects():
+    """Homepage projects: newest project as a dark feature card, then the next 4. Built from PROJECTS, so it updates itself."""
+    f = PROJECTS[0]
+    fw, fh = img_size(f["cover"][0], (f["cover"][1], f["cover"][2]))
+    if f.get("live"):
+        badge, when_k, when_v, more = '<span class="ptag ptag--live">On site now</span>', "Started", f["when"].split(" to ")[0], "See progress photos"
+    else:
+        badge, when_k, when_v, more = '<span class="ptag ptag--live">Latest project</span>', "Completed", f["when"].split(" to ")[-1], "See all photos"
+    facts = f'<div class="qs-facts hp-facts"><div><b>{e(when_v)}</b><span>{when_k}</span></div><div><b>{e(f["tag"])}</b><span>Type of work</span></div><div><b>{f["n"]} photo{"s" if f["n"] != 1 else ""}</b><span>{"Progress so far" if f.get("live") else "On the project page"}</span></div></div>'
+    feat = f'<a class="hp-feat" href="{f["file"]}"><img src="img/{f["cover"][0]}" alt="{e(f["alt"])}" width="{fw}" height="{fh}" loading="lazy"><span class="hp-fb"><span>{badge}</span><h3>{e(f["title"])}</h3><span class="hp-blurb">{e(f["blurb"])}</span>{facts}<span class="hp-more">{more} &rarr;</span></span></a>'
+    def card(p):
+        w, h = img_size(p["cover"][0], (p["cover"][1], p["cover"][2]))
+        return f'<a class="hp-card" href="{p["file"]}"><img src="img/{p["cover"][0]}" alt="{e(p["alt"])}" width="{w}" height="{h}" loading="lazy"><span><span class="ptag">{e(p["tag"])}</span><b>{e(p["title"])}</b><small>{e(p["when"])}</small></span></a>'
+    return f"""<section class="band band--soft" aria-labelledby="recent-h">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Our projects</span><h2 id="recent-h">{"On site now, and recently completed" if f.get("live") else "Recently completed projects"}</h2><p>Every project comes with photos and the full scope of work.</p></div>
+  {feat}
+  <h3 class="hp-sub">Recently completed</h3>
+  <div class="hp-cards">{"".join(card(p) for p in PROJECTS[1:5])}</div>
+  <p class="hp-all"><a class="btn btn--purple" href="projects.html">View all projects</a></p>
+ </div>
+</section>"""
+
+
 def project_page(i, p):
     f, w, h = p["cover"]
     prev_p = PROJECTS[i - 1] if i > 0 else PROJECTS[-1]
@@ -1089,10 +1107,10 @@ def project_page(i, p):
         cmp_ = f'<div class="head" style="margin-top:56px"><h2>Before and after</h2></div>{compare_block()}' if p.get("special") == "compare" else ""
         if p.get("video"):
             vf, vp, va = p["video"]
-            about += f"""<section class="band band--soft" aria-labelledby="vid-h"><div class="wrap"><div class="head"><h2 id="vid-h">Video</h2></div><div class="pvideo"><video muted playsinline controls preload="none" poster="img/{vp}" aria-label="{e(va)}"><source src="video/{vf}" type="video/mp4"></video></div></div></section>\n"""
+            about += f"""<section class="band band--dark" aria-labelledby="vid-h"><div class="wrap"><div class="head"><h2 id="vid-h">Video</h2></div><div class="pvideo"><video muted playsinline controls preload="none" poster="img/{vp}" aria-label="{e(va)}"><source src="video/{vf}" type="video/mp4"></video></div></div></section>\n"""
         main = about + f"""<section class="band band--soft" aria-labelledby="ph-h"><div class="wrap"><div class="head"><h2 id="ph-h">Photos</h2><p>Tap a photo to view it.</p></div>{body_photos}{cmp_}</div></section>\n"""
     if p.get("special") == "warehouse":
-        main = f"""<section class="band band--soft"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new industrial warehouse, delivered as a turnkey project.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main
+        main = f"""<section class="band"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new industrial warehouse, delivered as a turnkey project.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main
     hero = f"""<section class="phero" style="background-image:url('img/{f}')"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / {e(p['title'])}</p><span class="ptag ptag--live">{e(p['tag'])}</span><h1>{e(p['title'])}</h1><p class="lede">{e(p['blurb'])}</p></div></section>
 """
     nav = f"""<section class="pnav"><div class="wrap"><a href="projects.html">&larr; All projects</a><a href="{next_p['file']}">Next project: {e(next_p['title'])} &rarr;</a></div></section>
