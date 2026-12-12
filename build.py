@@ -300,6 +300,18 @@ TANK = [  # own photos: 2024 tank farm, client name withheld, people and logos r
 ]
 TANK_WHERE = "Industrial Tank Farm, Gauteng, 2024"
 
+TRUCK = [  # own photos: 3 sunken truck offloading bays filled in inside a warehouse, Nov to Dec 2026, client name withheld, brand boxes cropped; first = cover
+    ("truck-bays-01", 640, 1138, "A truck bay freshly cast level with the warehouse floor"),
+    ("truck-bays-02", 640, 1138, "A sunken truck offloading bay inside the warehouse before the works"),
+    ("truck-bays-03", 640, 1138, "Brick retaining walls built and backfilling under way"),
+    ("truck-bays-04", 640, 1138, "Brick retaining wall closing off a bay at the dock opening"),
+    ("truck-bays-05", 820, 660, "Fill material delivered for backfilling the bays"),
+    ("truck-bays-06", 820, 461, "Reinforcing mesh fixed over the damp-proof membrane, with casting under way"),
+    ("truck-bays-07", 640, 1138, "Concrete being placed over the reinforcing mesh in the third bay"),
+    ("truck-bays-08", 640, 1138, "The second bay cast level with the existing floor"),
+]
+TRUCK_WHERE = "Truck Bay Infill, Gauteng, November to December 2026"
+
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
     ("warehouse-electrical-2", 640, 1138, "New distribution board with isolator and circuit breakers"),
@@ -927,6 +939,18 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
                 "Application of a grey top coat",
                 "Dismantling of the scaffolding silo by silo as each was completed"],
          photos=SILO, cap=SILO_WHERE),
+    dict(slug="truck-bay-infill", title="Truck Bay Infill", tag="Civil Works", where="Gauteng", when="November to December 2026", client=WITHHELD,
+         cover=("truck-bays-01-sm.jpg", 640, 1138), alt="A truck bay freshly cast level with the warehouse floor",
+         blurb="Three sunken truck offloading bays filled in and cast level, to become part of the warehouse floor.",
+         text=["Infilling of three sunken truck offloading bays inside an existing warehouse, so that the area could be used as part of the warehouse floor.",
+               "Each bay was closed off with brick retaining walls and backfilled, then finished with a reinforced concrete slab cast level with the existing floor. The bays were completed one at a time."],
+         scope=["Construction of brick retaining walls to close off each bay",
+                "Backfilling of the bays",
+                "Installation of a plastic damp-proof membrane",
+                "Steel fixing of the reinforcing mesh",
+                "Casting of the reinforced concrete floor slab, level with the existing warehouse floor",
+                "Three bays completed, one at a time"],
+         photos=TRUCK, cap=TRUCK_WHERE),
     dict(slug="canopy-extension", title="Canopy Extension", tag="Extension", where="Gauteng", when="September to December 2026", client=WITHHELD,
          cover=("canopy-ext-01-sm.jpg", 820, 461), alt="The finished canopy over the loading bays",
          blurb="A new structural steel canopy over the loading bays of an existing warehouse.",
@@ -1023,7 +1047,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          single=("new-house.jpg", "Modern double-storey house")),
 ]
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
-    "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
+    "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12", "truck-bay-infill": "2026-12",
     "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "industrial-silo-coating": "2026-10", "warehouse-renovation": "2026-06", "office-kitchen-refit": "2026-00",
     "rustenburg-masjid": "2025-00", "industrial-tank-farm": "2024-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
     "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
