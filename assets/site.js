@@ -226,3 +226,18 @@
   }
   render();
 })();
+
+/* Projects page: filter the cover cards by type of work */
+(function () {
+  var box = document.getElementById('pchips');
+  if (!box) return;
+  var btns = Array.prototype.slice.call(box.querySelectorAll('button'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pfeat[data-cat], .pcard[data-cat]'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      items.forEach(function (it) { it.hidden = !!f && it.getAttribute('data-cat') !== f; });
+    });
+  });
+})();

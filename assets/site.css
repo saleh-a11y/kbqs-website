@@ -458,3 +458,51 @@ body:not(.home) main{padding-top:132px}
  .qs-facts div+div{padding-left:0;border-left:0}
  .cert img{max-width:calc(100% - 36px);max-height:calc(100% - 36px)}
 }
+
+/* Projects: cover cards and project pages */
+.ptag{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--purple-soft);color:var(--purple);font-weight:700;font-size:13px;line-height:1.5}
+.ptag--live{background:var(--yellow);color:var(--night);font-weight:800}
+.pfeat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:40px;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 14px 40px rgba(30,10,40,.12)}
+.pfeat img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.pfeat-body{display:flex;flex-direction:column;gap:12px;padding:36px;justify-content:center}
+.pfeat h2{font-size:clamp(28px,3.2vw,40px);font-weight:900;line-height:1.1}
+.pfeat-text{font-size:18px;color:var(--text)}
+.pclient{display:block;font-size:15px;color:var(--text)}
+.pmore{font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;color:var(--purple);margin-top:6px}
+.pfeat:hover .pmore,.pcard:hover .pmore{text-decoration:underline}
+#pchips{margin-top:48px}
+.pgrid-cards{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,10,40,.12)}
+.pcard-img{position:relative;display:block}
+.pcard-img img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pcount{position:absolute;right:10px;bottom:10px;background:rgba(28,15,36,.82);color:#fff;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pcard-img .ptag{position:absolute;left:10px;top:10px}
+.pcard-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px;align-items:flex-start}
+.pcard h3{font-size:18px;line-height:1.25;margin-top:4px}
+.pmeta{font-size:14px;color:var(--muted)}
+.pcard .pclient{font-size:14px}
+[data-cat][hidden]{display:none}
+.projects-page .tk-badge{display:none}
+.phero{position:relative;color:#fff;background:var(--night) center/cover no-repeat;overflow:hidden}
+.phero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,28,.93) 0%,rgba(20,8,28,.72) 55%,rgba(20,8,28,.4) 100%)}
+.phero .wrap{position:relative;padding-top:80px;padding-bottom:72px}
+.phero h1{margin-top:14px;color:#fff;font-size:clamp(34px,5vw,58px);font-weight:900;line-height:1.05;max-width:860px}
+.phero .lede{margin-top:16px;font-size:20px;color:#E8E0EC;max-width:640px}
+.phero .crumbs{margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+.ptext h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.ptext p{margin-top:14px;font-size:18px}
+.pfacts{background:var(--soft);border-radius:14px;padding:26px 28px}
+.band--soft .pfacts{background:#fff}
+.pfacts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0 0 22px}
+.pfacts dt{font-weight:700;color:var(--ink)}
+.pfacts dd{margin:0}
+.shots--one{grid-template-columns:minmax(0,520px)}
+.shots--one .shot:first-child{grid-column:auto;grid-row:auto;min-height:0}
+.shots--one .shot:first-child img{position:static;aspect-ratio:auto;height:auto}
+.pnav .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;font-family:Montserrat,sans-serif;font-weight:700}
+@media (max-width:1100px){.pgrid-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.pgrid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pfeat{grid-template-columns:1fr}.pfeat img{min-height:240px}.pfeat-body{padding:24px}.pgrid{grid-template-columns:1fr;gap:28px}.phero .wrap{padding-top:56px;padding-bottom:48px}}
+@media (max-width:520px){.pgrid-cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pcard,.pcard:hover{transition:none;transform:none}}
