@@ -100,7 +100,7 @@ P = [
     {"n": "Bliss Chemicals industrial plant", "c": "ind", "y": "2013", "t": None},
     {"n": "Nigel Shopping Centre", "c": "ind", "y": "2010", "t": "nigel"},
     {"n": "New masjid, Rustenburg", "c": "rel", "y": "2025", "t": "rustenburg", "pm": 1},
-    {"n": "Prayer room, Crown Med Clinic, Fordsburg", "c": "rel", "y": "2025", "t": "joburg", "tk": 1},
+    {"n": "Prayer room, Crownmed Day Hospital, Fordsburg", "c": "rel", "y": "2025", "t": "joburg", "tk": 1},
     {"n": "Masjidul Muslimeen, Mackenzie Park (client: Mifta ul Khair)", "c": "rel", "y": "2024", "t": "benoni", "tk": 1},
     {"n": "Saxonwold apartments", "c": "rel", "y": "2016", "t": "joburg"},
     {"n": "Boksburg housing", "c": "rel", "y": "2014", "t": "boksburg"},
@@ -120,7 +120,7 @@ AREAS = [("Boksburg", "boksburg"), ("Benoni", "benoni"), ("Germiston", "germisto
 AREA_NAMES = [a for a, _ in AREAS]
 
 GALLERY = [  # own project photos, used only in project sections
-    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Client: Crown Med Clinic. Fordsburg", "2025"),
+    ("crownmed-jamaat-khana.jpg", 485, 364, "New prayer room with ablution area", "Prayer room", "Client: Crownmed Day Hospital. Fordsburg", "2025"),
     ("benoni-primary.jpg", 346, 462, "New face-brick school block", "New school block", "Client: Benoni Primary School. Benoni", "2021"),
     ("willowmoore-secondary.jpg", 634, 308, "New school block with a red roof", "New school block", "Client: Willowmoore Secondary School. Benoni", "2020"),
     ("new-house.jpg", 346, 462, "Modern double-storey house", "New houses", "Client: private clients", "2018 and 2019"),
@@ -912,7 +912,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          blurb="A new masjid, managed by our team from start to finish.",
          text=["A new masjid in Rustenburg, managed by our team from start to finish."], special="compare",
          photos=RUSTENBURG_SHOTS, cap="New masjid, Rustenburg: project management, 2025"),
-    dict(slug="prayer-room-crown-med", title="Prayer room, Crown Med Clinic", tag="New build", where="Fordsburg, Johannesburg", when="2025", client="Crown Med Clinic",
+    dict(slug="prayer-room-crownmed", title="Prayer room, Crownmed Day Hospital", tag="New build", where="Fordsburg, Johannesburg", when="2025", client="Crownmed Day Hospital",
          cover=("crownmed-jamaat-khana.jpg", 485, 364), alt="New prayer room with ablution area",
          blurb="A new prayer room with an ablution area.", text=["A new prayer room with an ablution area."],
          single=("crownmed-jamaat-khana.jpg", "New prayer room with ablution area")),
