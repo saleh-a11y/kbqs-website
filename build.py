@@ -290,6 +290,17 @@ SILO = [  # own photos: silo painting on a plant tower, client name withheld, pe
 ]
 SILO_WHERE = "Industrial Silo Coating, Gauteng, October 2026"
 
+TANK = [  # own photos: 2024 tank farm, client name withheld, people and logos removed; first = cover
+    ("tank-farm-01", 820, 615, "The completed tank farm seen from above, with the storage tanks inside the bund walls"),
+    ("tank-farm-02", 820, 461, "The reinforced concrete bund wall under construction around the storage tanks"),
+    ("tank-farm-03", 820, 461, "A completed section of the reinforced concrete bund wall"),
+    ("tank-farm-04", 640, 853, "A storage tank on its concrete plinth inside the bund"),
+    ("tank-farm-05", 640, 853, "A storage tank finished in a grey protective coating"),
+    ("tank-farm-06", 640, 1138, "Grey-coated storage tanks inside the bunded area"),
+    ("tank-farm-07", 640, 853, "The red-coated storage tanks on their plinths"),
+]
+TANK_WHERE = "Industrial Tank Farm, Gauteng, 2024"
+
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
     ("warehouse-electrical-2", 640, 1138, "New distribution board with isolator and circuit breakers"),
@@ -958,6 +969,16 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
                  ("warehouse-reno-12", 615, 820, "Toilet with a bidet spray"),
                  ("warehouse-reno-13", 615, 820, "Second tiled shower")],
          cap="Industrial Warehouse Renovation, Gauteng, May to June 2026"),
+    dict(slug="industrial-tank-farm", title="Industrial Tank Farm", tag="Civil Works", where="Gauteng", when="2024", client=WITHHELD,
+         cover=("tank-farm-01-sm.jpg", 820, 615), alt="The completed tank farm seen from above, with the storage tanks inside the bund walls",
+         blurb="Construction of a bunded tank farm for bulk liquid storage at an industrial plant.",
+         text=["Construction of a bunded tank farm for bulk liquid storage tanks at an industrial plant, completed in 2024.",
+               "The scope included reinforced concrete tank plinths, a reinforced concrete bund wall enclosing the tank area for spill containment, and the protective coating of the steel storage tanks."],
+         scope=["Excavation and preparation of the tank farm area",
+                "Reinforced concrete plinths for the storage tanks",
+                "Reinforced concrete bund wall enclosing the tanks for spill containment",
+                "Surface preparation and protective coating of the steel storage tanks"],
+         photos=TANK, cap=TANK_WHERE),
     dict(slug="levisons-thavhani-mall", title="Levisons, Thavhani Mall", tag="Shopfitting", where="Thohoyandou, Limpopo", when="December 2026", client="Levisons",
          cover=("levisons-thavhani-01-sm.jpg", 820, 615), alt="Levisons store interior with ring pendant lights and display walls",
          blurb="A turnkey shop fit-out, from white box to a fully finished store in three weeks.",
@@ -1007,7 +1028,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
     "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
     "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "industrial-silo-coating": "2026-10", "warehouse-renovation": "2026-06", "office-kitchen-refit": "2026-00",
-    "rustenburg-masjid": "2025-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
+    "rustenburg-masjid": "2025-00", "industrial-tank-farm": "2024-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
     "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
 }
 PROJECTS.sort(key=lambda p: (bool(p.get("live")), PROJECT_END.get(p["slug"], "0")), reverse=True)  # on site now first, then newest
