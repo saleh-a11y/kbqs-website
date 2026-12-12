@@ -419,7 +419,7 @@ SERVICES = [
          jobs=["Plans by our architects", "Council approval", "Costing and bills of quantities", "Project management",
                "Building and civil work", "Handover and final account", "Houses and apartments", "Warehouses, factories and masjids"],
          body=["Since 2017 we have delivered full turnkey projects, with our own professional and building team of consultants and artisans.",
-               "Recent turnkey projects include Masjidul Muslimeen in Mackenzie Park, built for Mifta ul Khair, and warehouses, roads and a plant extension for an industrial client. We also project-managed the new masjid in Rustenburg."],
+               "Recent turnkey projects include Masjidul Muslimeen in Mackenzie Park, built for Mifta ul Khair, and warehouses, roads and a plant extension for Bliss Brands. We also project-managed the new masjid in Rustenburg."],
          related=["tk"]),
     dict(slug="shopfitting", short="Shopfitting", icon="shop", blurb="Shops and stores, fitted out and ready to trade",
          title="Shopfitting & Retail Fit-outs | Bismilla & Associates",
