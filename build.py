@@ -919,7 +919,12 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
     dict(slug="masjidul-muslimeen", title="Masjidul Muslimeen", tag="New build", where="Mackenzie Park, Benoni", when="2024", client="Mifta ul Khair",
          cover=("masjidul-muslimeen-3.png", 515, 388), alt="Masjidul Muslimeen: front view with minarets",
          blurb="A new masjid with minarets, built for Mifta ul Khair.", text=["A new masjid in Mackenzie Park, built for Mifta ul Khair."],
-         single=("masjidul-muslimeen-3.png", "Masjidul Muslimeen, Mackenzie Park: front view with minarets")),
+         files=[("masjidul-muslimeen-3.png", "Front view with a minaret and arched entrance"),
+                ("masjidul-muslimeen-4.png", "The front of the masjid with its two minarets"),
+                ("masjidul-muslimeen-5.png", "Minaret and arched entrance"),
+                ("masjid-mackenzie-park.jpg", "Entrance tower and minaret"),
+                ("masjidul-muslimeen-1.png", "Minaret with a blue dome"),
+                ("masjidul-muslimeen-2.png", "Inside the prayer hall under the domed ceiling")]),
     dict(slug="benoni-primary-school", title="School block, Benoni Primary", tag="New build", where="Benoni", when="2021", client="Benoni Primary School",
          cover=("benoni-primary.jpg", 346, 462), alt="New face-brick school block",
          blurb="A new face-brick school block.", text=["A new face-brick school block."],
@@ -934,7 +939,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          single=("new-house.jpg", "Modern double-storey house")),
 ]
 for _p in PROJECTS:
-    _p["n"] = len(_p["photos"]) if "photos" in _p else 1
+    _p["n"] = len(_p["photos"]) if "photos" in _p else len(_p["files"]) if "files" in _p else 1
     _p["file"] = "project-" + _p["slug"] + ".html"
 PTAGS = ["New build", "Extension", "Shopfitting", "Refurbishment", "Project management"]
 
@@ -973,7 +978,10 @@ def project_page(i, p):
         about = ""
     else:
         about = f"""<section class="band" aria-labelledby="ab-h"><div class="wrap pgrid"><div class="ptext"><h2 id="ab-h">About the project</h2>{text}</div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n"""
-        if p.get("single"):
+        if p.get("files"):
+            cells = "".join(f'<a class="shot" href="img/{ff}" data-lightbox data-caption="{e(fa)}. {e(p["title"])}, {e(p["when"])}."><img src="img/{ff}" alt="{e(fa)}" width="{img_size(ff, (400, 300))[0]}" height="{img_size(ff, (400, 300))[1]}" loading="lazy"></a>' for ff, fa in p["files"])
+            body_photos = f'<div class="shots shots--files">{cells}</div>'
+        elif p.get("single"):
             sf, salt = p["single"]
             sw, sh = img_size(sf, (p["cover"][1], p["cover"][2]))
             body_photos = f'<div class="shots shots--one"><a class="shot" href="img/{sf}" data-lightbox data-caption="{e(salt)}. {e(p["title"])}, {e(p["when"])}."><img src="img/{sf}" alt="{e(salt)}" width="{sw}" height="{sh}" loading="lazy"></a></div>'

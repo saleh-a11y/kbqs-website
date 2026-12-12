@@ -506,3 +506,6 @@ body:not(.home) main{padding-top:132px}
 @media (max-width:800px){.pgrid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pfeat{grid-template-columns:1fr}.pfeat img{min-height:240px}.pfeat-body{padding:24px}.pgrid{grid-template-columns:1fr;gap:28px}.phero .wrap{padding-top:56px;padding-bottom:48px}}
 @media (max-width:520px){.pgrid-cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pcard,.pcard:hover{transition:none;transform:none}}
+.shots--files{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.shots--files .shot:first-child{grid-column:auto;grid-row:auto;min-height:0}
+.shots--files .shot img,.shots--files .shot:first-child img{position:static;width:auto;height:auto;max-width:100%;max-height:520px;aspect-ratio:auto}
