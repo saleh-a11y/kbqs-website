@@ -86,7 +86,7 @@ P = [
     {"n": "Balavista housing", "c": "house", "y": "2012", "t": "joburg"},
     {"n": "Rosabel Flats", "c": "house", "y": "2011", "t": "joburg"},
     {"n": "Citrine Court: 79 social housing units", "c": "house", "y": "2010", "t": "joburg"},
-    {"n": "New warehouse (client name withheld): portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
+    {"n": "Industrial Warehouse Development (client name withheld): portal frame steel structure, power-floated floor and paving", "c": "ind", "y": "In progress", "t": None, "tk": 1},
     {"n": "Bliss Brands: Tank farm", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: Road construction", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
     {"n": "Bliss Brands: Generator plinth", "c": "ind", "y": "2024", "t": "wadeville", "tk": 1},
@@ -196,13 +196,13 @@ WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (sti
     ("warehouse-interior", 640, 853, "Inside the new warehouse: steel portal frames, lined roof, high-bay lights and the power-floated floor"),
     ("warehouse-roof-ridge", 640, 853, "Green roof sheeting with the ridge capping fixed along the top of the new warehouse"),
     ("warehouse-side-wall", 640, 853, "Side of the new warehouse: face-brick plinth, green side cladding, translucent light sheets and electrical conduit"),
-    ("warehouse-sheeting-2", 640, 853, "New warehouse progress: roof sheeting started over the portal frames, with high-bay lights already hung"),
-    ("warehouse-sheeting-1", 640, 853, "New warehouse progress: roof sheeting and side cladding going up"),
-    ("warehouse-sheeting-3", 640, 427, "New warehouse progress: green cladding on the gate end beside the new boundary wall"),
+    ("warehouse-sheeting-2", 640, 853, "Progress: roof sheeting started over the portal frames, with high-bay lights already hung"),
+    ("warehouse-sheeting-1", 640, 853, "Progress: roof sheeting and side cladding going up"),
+    ("warehouse-sheeting-3", 640, 427, "Progress: green cladding on the gate end beside the new boundary wall"),
     ("warehouse-roller-shutter", 640, 853, "Roller shutter door with a pedestrian access door, installed in the new warehouse"),
-    ("warehouse-progress-3", 640, 853, "New warehouse progress: green sheeting on the end wall, paving in front"),
-    ("warehouse-progress-1", 820, 461, "New warehouse progress: steel portal frames erected on the slab"),
-    ("warehouse-progress-2", 640, 1138, "New warehouse progress: close-up of the steel frame"),
+    ("warehouse-progress-3", 640, 853, "Progress: green sheeting on the end wall, paving in front"),
+    ("warehouse-progress-1", 820, 461, "Progress: steel portal frames erected on the slab"),
+    ("warehouse-progress-2", 640, 1138, "Progress: close-up of the steel frame"),
     ("warehouse-power-floating-dusk", 640, 1138, "Power floating the warehouse floor at dusk"),
     ("warehouse-power-float", 640, 1138, "Power floating machines on the new floor slab"),
     ("warehouse-slab-floating", 640, 1138, "Floor slab being finished with power floats"),
@@ -217,8 +217,8 @@ WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (sti
     ("warehouse-laying-paving", 640, 1138, "Laying interlocking paving outside the warehouse"),
     ("warehouse-paving", 640, 1138, "Paving outside the warehouse"),
 ]
-WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating the new warehouse floor at dusk", "New warehouse, turnkey", "Client name withheld. Steel structure, power-floated floor, paving and electrical", "In progress")
-WH_WHERE = "New warehouse, in progress since November 2026"
+WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating the new warehouse floor at dusk", "Industrial Warehouse Development, turnkey", "Client name withheld. Steel structure, power-floated floor, paving and electrical", "In progress")
+WH_WHERE = "Industrial Warehouse Development, in progress since November 2026"
 
 
 KITCHEN = [  # own photos: office kitchen refit (2026), completed in one week; client name withheld
@@ -281,7 +281,7 @@ WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December
     ("warehouse-electrical-2", 640, 1138, "New distribution board with isolator and circuit breakers"),
     ("warehouse-electrical-3", 640, 1138, "Distribution board mounted on the warehouse wall with the supply cable connected"),
 ]
-WH_ELECTRICAL_WHERE = "New warehouse: electrical installation, December 2026"
+WH_ELECTRICAL_WHERE = "Industrial Warehouse Development: electrical installation, December 2026"
 
 
 def electrical_block():
@@ -307,7 +307,7 @@ def onsite_band():
    <div class="reel"><video id="wh-video" muted playsinline loop controls preload="none" poster="img/warehouse-video-poster.jpg" aria-label="Progress video of the new warehouse"><source src="video/warehouse-progress.mp4" type="video/mp4"></video></div>
    <div class="onsite-text">
     <span class="kicker">On site now: turnkey project</span>
-    <h2 id="wh-h">New warehouse</h2>
+    <h2 id="wh-h">Industrial Warehouse Development</h2>
     <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
     <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving. The roof sheeting, side cladding, roller shutter door and floodlights are now on, and the building is nearly complete.</p>
     <p class="client-line"><b>Client:</b> name withheld at the client's request.</p>
@@ -889,7 +889,7 @@ WITHHELD = "Name withheld at the client's request"
 _pl = [x for x in PLASTIC if x[0] == "plastic-plant-11"] + [x for x in PLASTIC if x[0] != "plastic-plant-11"]  # sunset photo first = cover
 
 PROJECTS = [  # newest first. One entry per project: a cover card on projects.html and its own page, project-<slug>.html
-    dict(slug="new-warehouse", title="New warehouse", tag="New build", where="", when="November 2026 to now", client=WITHHELD, live=True,
+    dict(slug="new-warehouse", title="Industrial Warehouse Development", tag="New build", where="", when="November 2026 to now", client=WITHHELD, live=True,
          cover=("warehouse-shutter-front-sm.jpg", 640, 480), alt="The new warehouse entrance with the roller shutter door fitted",
          blurb="Steel structure, power-floated floor, paving and electrical.", special="warehouse",
          photos=WAREHOUSE + WH_ELECTRICAL),
