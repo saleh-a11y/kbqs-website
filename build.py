@@ -260,7 +260,7 @@ CANOPY = [  # own photos: Canopy Extension on an existing warehouse, Sep to Dec 
     ("canopy-ext-01", 820, 461, "The finished canopy over the loading bays, seen from the yard"),
     ("canopy-ext-02", 820, 332, "The existing loading bays before work started"),
     ("canopy-ext-03", 640, 1138, "The loading bay wall opened up for the new canopy"),
-    ("canopy-ext-04", 640, 851, "A steel bracket made in the workshop"),
+    ("canopy-ext-04", 640, 851, "A fabricated steel bracket, ready for installation"),
     ("canopy-ext-05", 640, 851, "A painted steel section with bolt holes, ready to go up"),
     ("canopy-ext-06", 640, 1458, "The first steel beam lifted by crane"),
     ("canopy-ext-07", 640, 1138, "Steel frames going up with the crane standing by"),
@@ -308,8 +308,8 @@ def onsite_band():
    <div class="onsite-text">
     <span class="kicker">On site now: turnkey project</span>
     <h2 id="wh-h">Industrial Warehouse Development</h2>
-    <p class="lead">Work started on 1 November 2026. The job takes in a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
-    <p>The video follows the work so far, from clearing the site to the finished floor slab and the paving. The roof sheeting, side cladding, roller shutter door and floodlights are now on, and the building is nearly complete.</p>
+    <p class="lead">Work started on 1 November 2026. The scope includes a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
+    <p>The progress video documents the work to date, from site clearance to the completed floor slab and paving. The roof sheeting, side cladding, roller shutter door and floodlights are now installed, and the building is nearing completion.</p>
     <p class="client-line"><b>Client:</b> name withheld at the client's request.</p>
     <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door", "External floodlights"])}</ul>
    </div>
@@ -891,46 +891,46 @@ _pl = [x for x in PLASTIC if x[0] == "plastic-plant-11"] + [x for x in PLASTIC i
 PROJECTS = [  # newest first. One entry per project: a cover card on projects.html and its own page, project-<slug>.html
     dict(slug="new-warehouse", title="Industrial Warehouse Development", tag="New build", where="", when="November 2026 to now", client=WITHHELD, live=True,
          cover=("warehouse-shutter-front-sm.jpg", 640, 480), alt="The new warehouse entrance with the roller shutter door fitted",
-         blurb="Steel structure, power-floated floor, paving and electrical.", special="warehouse",
+         blurb="Turnkey construction of a new industrial warehouse: steel structure, power-floated floor, paving and electrical.", special="warehouse",
          photos=WAREHOUSE + WH_ELECTRICAL),
     dict(slug="plastic-plant-extension", title="Plastic Plant Extension", tag="Extension", where="Gauteng", when="November 2025 to October 2026", client=WITHHELD,
          cover=("plastic-plant-11-sm.jpg", 820, 504), alt="Curved roof trusses lifted onto the first floor at sunset",
-         blurb="Two-storey extension to a plastic manufacturing plant, with a curved steel roof.",
-         text=["A new two-storey extension to a plastic manufacturing plant, from bare ground to a finished hall.",
-               "The work took in concrete columns and a first-floor slab, face-brick walls, a curved steel roof with full cladding, and a steel canopy over the loading entrance."],
+         blurb="A two-storey extension to a plastic manufacturing plant, with a curved steel roof.",
+         text=["Construction of a two-storey extension to a plastic manufacturing plant, taken from a cleared site through to a completed hall.",
+               "The scope included concrete columns and a first-floor slab, face-brick walls, a curved steel roof with full cladding, and a steel canopy over the loading entrance."],
          photos=_pl, cap=PLASTIC_WHERE),
     dict(slug="canopy-extension", title="Canopy Extension", tag="Extension", where="Gauteng", when="September to December 2026", client=WITHHELD,
          cover=("canopy-ext-01-sm.jpg", 820, 461), alt="The finished canopy over the loading bays",
-         blurb="A new steel canopy over the loading bays of an existing warehouse.",
-         text=["A new steel canopy over the loading bays of an existing warehouse.", "The steel was made in our workshop, lifted into place by crane, then roofed with sheeting."],
+         blurb="A new structural steel canopy over the loading bays of an existing warehouse.",
+         text=["Construction of a new steel canopy over the loading bays of an existing warehouse.", "The structural steel was fabricated and installed, with each frame lifted into position by crane, and the canopy was then finished with roof sheeting."],
          photos=CANOPY, cap=CANOPY_WHERE),
     dict(slug="levisons-thavhani-mall", title="Levisons, Thavhani Mall", tag="Shopfitting", where="Thohoyandou, Limpopo", when="December 2026", client="Levisons",
          cover=("levisons-thavhani-01-sm.jpg", 820, 615), alt="Levisons store interior with ring pendant lights and display walls",
-         blurb="A turnkey shop fit-out, from white box to finished store in 3 weeks.",
-         text=["A turnkey shop fit-out, from an empty white box to a finished store in 3 weeks.", "Completed 4 December 2026 at Thavhani Mall, Thohoyandou."],
+         blurb="A turnkey shop fit-out, from white box to a fully finished store in three weeks.",
+         text=["A turnkey retail fit-out for Levisons, taking an empty white-box unit to a fully finished store in three weeks.", "The store was completed on 4 December 2026 at Thavhani Mall, Thohoyandou."],
          photos=LEVISONS_TH, cap=THAVHANI_WHERE),
     dict(slug="levisons-tubatse-crossing", title="Levisons, Tubatse Crossing Mall", tag="Shopfitting", where="Burgersfort, Limpopo", when="November 2026", client="Levisons",
          cover=("levisons-storefront-sm.jpg", 820, 615), alt="Levisons shopfront with illuminated signage and display windows",
-         blurb="A turnkey shop fit-out, from white box to finished store in 4 weeks.",
-         text=["A turnkey shop fit-out, from an empty white box to a finished store in 4 weeks.", "Completed in November 2026 at Tubatse Crossing Mall, Burgersfort."],
+         blurb="A turnkey shop fit-out, from white box to a fully finished store in four weeks.",
+         text=["A turnkey retail fit-out for Levisons, taking an empty white-box unit to a fully finished store in four weeks.", "The store was completed in November 2026 at Tubatse Crossing Mall, Burgersfort."],
          photos=LEVISONS, cap="Levisons, Tubatse Crossing Mall: turnkey shop fit-out, November 2026"),
     dict(slug="office-kitchen-refit", title="Office kitchen refit", tag="Refurbishment", where="", when="2026", client=WITHHELD,
          cover=("office-kitchen-after-2-sm.jpg", 820, 615), alt="The refitted office kitchen with sage green doors",
-         blurb="A complete refit of an office kitchen, finished in one week.",
-         text=["A complete refit of an existing office kitchen for a corporate client, finished in one week.", "The old black units were replaced with new super-matt PG Bison boards on Blum hinges, and a new kitchen mixer was fitted. Top row: after. Bottom row: before."],
+         blurb="A complete office kitchen refit, completed within one week.",
+         text=["A complete refit of an existing office kitchen for a corporate client, completed within one week.", "The existing black units were replaced with new super-matt PG Bison boards fitted with Blum hinges, and a new kitchen mixer was installed.", "In the photos, the top row shows the kitchen after the refit and the bottom row shows it before."],
          photos=KITCHEN, cap=KITCHEN_WHERE, even=True),
     dict(slug="rustenburg-masjid", title="New masjid, Rustenburg", tag="Project management", where="Rustenburg", when="2025", client="Masjid Asharah Mubasharah",
          cover=("masjid-asharah-cover.jpg", 765, 573), alt="The new masjid in Rustenburg at sunset",
-         blurb="A new masjid, managed by our team from start to finish.",
-         text=["A new masjid in Rustenburg, managed by our team from start to finish."], special="compare",
+         blurb="Project management of a new masjid, from start to completion.",
+         text=["Full project management of a new masjid in Rustenburg, from start to completion."], special="compare",
          photos=RUSTENBURG_SHOTS, cap="New masjid, Rustenburg: project management, 2025"),
     dict(slug="prayer-room-crownmed", title="Prayer room, Crownmed Day Hospital", tag="New build", where="Fordsburg, Johannesburg", when="2025", client="Crownmed Day Hospital",
          cover=("crownmed-jamaat-khana.jpg", 485, 364), alt="New prayer room with ablution area",
-         blurb="A new prayer room with an ablution area.", text=["A new prayer room with an ablution area."],
+         blurb="Construction of a new prayer room with an ablution area.", text=["Construction of a new prayer room with an ablution area at Crownmed Day Hospital, Fordsburg."],
          single=("crownmed-jamaat-khana.jpg", "New prayer room with ablution area")),
     dict(slug="masjidul-muslimeen", title="Masjidul Muslimeen", tag="New build", where="Mackenzie Park, Benoni", when="2024", client="Mifta ul Khair",
          cover=("masjidul-muslimeen-3.png", 515, 388), alt="Masjidul Muslimeen: front view with minarets",
-         blurb="A new masjid with minarets, built for Mifta ul Khair.", text=["A new masjid in Mackenzie Park, built for Mifta ul Khair."],
+         blurb="Construction of a new masjid with minarets for Mifta ul Khair.", text=["Construction of a new masjid in Mackenzie Park, Benoni, for Mifta ul Khair, including its minarets and domed prayer hall."],
          files=[("masjidul-muslimeen-3.png", "Front view with a minaret and arched entrance"),
                 ("masjidul-muslimeen-4.png", "The front of the masjid with its two minarets"),
                 ("masjidul-muslimeen-5.png", "Minaret and arched entrance"),
@@ -939,15 +939,15 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
                 ("masjidul-muslimeen-2.png", "Inside the prayer hall under the domed ceiling")]),
     dict(slug="benoni-primary-school", title="School block, Benoni Primary", tag="New build", where="Benoni", when="2021", client="Benoni Primary School",
          cover=("benoni-primary.jpg", 346, 462), alt="New face-brick school block",
-         blurb="A new face-brick school block.", text=["A new face-brick school block."],
+         blurb="Construction of a new face-brick school block.", text=["Construction of a new face-brick school block for Benoni Primary School."],
          single=("benoni-primary.jpg", "New face-brick school block")),
     dict(slug="willowmoore-secondary-school", title="School block, Willowmoore Secondary", tag="New build", where="Benoni", when="2020", client="Willowmoore Secondary School",
          cover=("willowmoore-secondary.jpg", 634, 308), alt="New school block with a red roof",
-         blurb="A new school block with a red roof.", text=["A new school block with a red roof."],
+         blurb="Construction of a new school block for Willowmoore Secondary School.", text=["Construction of a new school block for Willowmoore Secondary School, finished with a red roof."],
          single=("willowmoore-secondary.jpg", "New school block with a red roof")),
     dict(slug="new-houses", title="New houses", tag="New build", where="", when="2018 and 2019", client="Private clients",
          cover=("new-house.jpg", 346, 462), alt="Modern double-storey house",
-         blurb="Modern double-storey houses.", text=["Modern double-storey houses for private clients."],
+         blurb="Modern double-storey homes for private clients.", text=["Construction of modern double-storey houses for private clients, completed in 2018 and 2019."],
          single=("new-house.jpg", "Modern double-storey house")),
 ]
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
@@ -1009,7 +1009,7 @@ def project_page(i, p):
         cmp_ = f'<div class="head" style="margin-top:56px"><h2>Before and after</h2></div>{compare_block()}' if p.get("special") == "compare" else ""
         main = about + f"""<section class="band band--soft" aria-labelledby="ph-h"><div class="wrap"><div class="head"><h2 id="ph-h">Photos</h2><p>Tap a photo to view it.</p></div>{body_photos}{cmp_}</div></section>\n"""
     if p.get("special") == "warehouse":
-        main = f"""<section class="band band--soft"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new warehouse built by our own team, as a turnkey project.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main
+        main = f"""<section class="band band--soft"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new industrial warehouse, delivered as a turnkey project.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main
     hero = f"""<section class="phero" style="background-image:url('img/{f}')"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / {e(p['title'])}</p><span class="ptag ptag--live">{e(p['tag'])}</span><h1>{e(p['title'])}</h1><p class="lede">{e(p['blurb'])}</p></div></section>
 """
     nav = f"""<section class="pnav"><div class="wrap"><a href="projects.html">&larr; All projects</a><a href="{next_p['file']}">Next project: {e(next_p['title'])} &rarr;</a></div></section>
@@ -1022,7 +1022,7 @@ def projects_page():
     chips = '<div class="chips" id="pchips" role="group" aria-label="Filter projects by type of work"><button class="chip" type="button" data-f="" aria-pressed="true">All</button>' + "".join(f'<button class="chip" type="button" data-f="{e(t)}" aria-pressed="false">{e(t)}</button>' for t in PTAGS) + "</div>"
     cards = "".join(p_card(p) for p in PROJECTS[1:])
     qs_cats = " ".join(c[0] for c in CATS if c[0] != "tk")
-    body = banner("Projects", "Our projects", "Quantity surveying on public and private projects across Gauteng and beyond, and the jobs our own team has built, refitted or managed.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""<section class="band band--soft" aria-labelledby="pr-h">
+    body = banner("Projects", "Our projects", "Quantity surveying on public and private projects across Gauteng and beyond, and the projects we have built, refitted or managed.", "photo-1694521787162-5373b598945c", cta_pair("Hi Nawaaz, I saw your projects and I'd like a quote.")) + f"""<section class="band band--soft" aria-labelledby="pr-h">
  <div class="wrap">
   <div class="head"><h2 id="pr-h">Projects we have done</h2><p>Tap a project to see all its photos and details.</p></div>
   {p_feature(PROJECTS[0])}
