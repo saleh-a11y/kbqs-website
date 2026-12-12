@@ -288,7 +288,7 @@ SILO = [  # own photos: silo painting on a plant tower, client name withheld, pe
     ("silo-painting-09", 640, 1138, "The last scaffolding coming down"),
     ("silo-painting-10", 640, 738, "A finished silo on the tower"),
 ]
-SILO_WHERE = "Silo Painting, Gauteng, October 2026"
+SILO_WHERE = "Industrial Silo Coating, Gauteng, October 2026"
 
 WH_ELECTRICAL = [  # own photos: new warehouse electrical installation (December 2026)
     ("warehouse-electrical-1", 820, 461, "High-bay lights suspended from the warehouse steel roof structure"),
@@ -913,7 +913,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          text=["Construction of a two-storey extension to a plastic manufacturing plant, taken from a cleared site through to a completed hall.",
                "The scope included concrete columns and a first-floor slab, face-brick walls, a curved steel roof with full cladding, and a steel canopy over the loading entrance."],
          photos=_pl, cap=PLASTIC_WHERE),
-    dict(slug="silo-painting", title="Silo Painting", tag="Painting", where="Gauteng", when="October 2026", client=WITHHELD,
+    dict(slug="industrial-silo-coating", title="Industrial Silo Coating", tag="Protective Coatings", where="Gauteng", when="October 2026", client=WITHHELD,
          cover=("silo-painting-01-sm.jpg", 640, 827), alt="The three silos on the tower in their new grey coat",
          blurb="Surface preparation and protective coating of steel silos on an industrial plant tower.",
          text=["Surface preparation and repainting of the steel storage silos on an industrial plant tower, completed within two weeks."],
@@ -1004,7 +1004,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
 ]
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
     "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
-    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "silo-painting": "2026-10", "warehouse-renovation": "2026-06", "office-kitchen-refit": "2026-00",
+    "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "industrial-silo-coating": "2026-10", "warehouse-renovation": "2026-06", "office-kitchen-refit": "2026-00",
     "rustenburg-masjid": "2025-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
     "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
 }
