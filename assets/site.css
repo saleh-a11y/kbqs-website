@@ -544,3 +544,11 @@ body:not(.home) main{padding-top:132px}
  .hp-all{margin-top:28px}.hp-all .btn{width:100%;min-width:0}
 }
 .band--dark{background:var(--night);color:#E8E0EC}.band--dark .head h2{color:#fff}.band--dark .head p{color:#D2C7D8}
+
+/* Google reviews (home page) */
+.rev-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rev-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.rev-card blockquote{margin:0;font-size:1.02rem;line-height:1.6;color:var(--text)}
+.rev-card figcaption{font-weight:700;color:var(--purple);font-size:.92rem}
+.rev-src{font-weight:400;color:#7A6A7E;font-size:.82rem}
+@media (max-width:820px){.rev-grid{grid-template-columns:1fr}}

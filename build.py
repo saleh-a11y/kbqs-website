@@ -609,6 +609,28 @@ def job_options(selected=""):
     return "".join(f'<option{" selected" if o == selected else ""}>{e(o)}</option>' for o in opts)
 
 
+REVIEWS = [  # quoted word for word from Google reviews (screenshot, Dec 2026); first name and initial only
+    ("Faadil C.", "Excellent service from start to finish. Professional, reliable and committed to delivering quality workmanship."),
+    ("Rifick B.", "Always on point… timing is everything."),
+    ("Muhammed I.", "Excellent service and always very helpful. Highly recommend."),
+    ("Huzaifa S.", "Exceptional service. Highly recommend."),
+    ("Atif A.", "Friendly people. Excellence service."),
+    ("Sulayman C.", "Nawaaz is a wealth of knowledge, they really go above and beyond."),
+]
+GOOGLE_REVIEWS_URL = "https://g.page/r/CXNIBkvmlsMZEAI/review"
+
+
+def reviews_band():
+    cards = "".join(f'<figure class="rev-card"><blockquote>&ldquo;{e(q)}&rdquo;</blockquote><figcaption>{e(n)} <span class="rev-src">on Google</span></figcaption></figure>' for n, q in REVIEWS)
+    return f"""<section class="band band--soft" aria-labelledby="rev-h">
+ <div class="wrap">
+  <div class="head"><h2 id="rev-h">What our clients say</h2><p>Reviews from our Google Business Profile, quoted word for word.</p></div>
+  <div class="rev-grid">{cards}</div>
+  <p class="also"><a class="btn btn--line" href="{GOOGLE_REVIEWS_URL}" rel="noopener">Read all our reviews on Google</a></p>
+ </div>
+</section>
+"""
+
 def quote_band(job="", bg="photo-1581006867287-9f90a3f3a8b0", heading="Get a quote", intro="Tell us about your project. Send photos on WhatsApp and we will respond with a proposed approach and a quotation."):
     return f"""<section class="band quote" id="quote" style="background-image:url('{img(bg)}')" aria-labelledby="quote-h">
  <div class="wrap">
@@ -855,6 +877,7 @@ def home():
  </div>
 </section>
 
+{reviews_band()}
 {quote_band()}"""
     page("index.html", "Bismilla & Associates | Quantity Surveying, Construction & Maintenance in Gauteng",
          "One call, from minor repairs to complete turnkey projects. Quantity surveying, project management, plumbing, electrical, waterproofing, maintenance, renovations and turnkey construction in Gauteng. Call or WhatsApp 082 321 3329.",
