@@ -500,7 +500,7 @@ NAV_PAGES = [("qs-project-management.html", "Quantity surveying"), ("upload-plan
 
 # Google Business Profile links. Fill in once the profile exists (set as environment variables); they then appear in the site's business data and as a review link.
 GBP_URL = os.environ.get("GBP_URL", "")            # the business's Google Maps / profile link
-GBP_REVIEW_URL = os.environ.get("GBP_REVIEW_URL", "")  # the "write a review" link from the profile
+GBP_REVIEW_URL = os.environ.get("GBP_REVIEW_URL", "https://g.page/r/CXNIBkvmlsMZEAI/review")  # the "write a review" link from the profile
 
 
 def org_jsonld():
