@@ -190,6 +190,23 @@ LEVISONS_TH = [  # own photos: Levisons, Thavhani Mall, Thohoyandou (completed 4
     ("levisons-thavhani-10", 615, 820, "Levisons shopfront with illuminated sign and glass entrance doors"),
 ]
 THAVHANI_WHERE = "Levisons, Thavhani Mall, Thohoyandou: turnkey shop fit-out, December 2026"
+WH_DONE = [  # own photos: the completed warehouse, December 2026 (people and phone watermark removed); first = cover
+    ("warehouse-done-front", 820, 379, "The completed warehouse: green cladding, face-brick plinth, entrance opening and new paving"),
+    ("warehouse-done-side", 820, 379, "The finished warehouse from the corner: curved eaves, translucent light sheets and face-brick plinth"),
+    ("warehouse-done-long", 820, 379, "The full length of the completed warehouse along the embankment"),
+    ("warehouse-done-entrance", 820, 379, "Front of the finished warehouse with ventilation louvres either side of the entrance"),
+    ("warehouse-done-paving", 820, 379, "New interlocking paving in the yard, with the palisade fence"),
+    ("warehouse-done-corner", 640, 1386, "Corner of the finished warehouse with the face-brick plinth and louvres"),
+    ("warehouse-done-walkway", 640, 1386, "Paved walkway between the warehouse and the boundary fence"),
+    ("warehouse-done-floodlights", 640, 1386, "Floodlights fixed to the corner of the completed warehouse"),
+    ("warehouse-done-inside-1", 820, 379, "Inside the finished warehouse: steel portal frames, high-bay lights and natural light through the wall sheets"),
+    ("warehouse-done-inside-2", 820, 379, "The full length of the warehouse interior with the power-floated floor"),
+    ("warehouse-done-inside-3", 820, 379, "Interior looking towards the entrance, with louvres on the end wall"),
+    ("warehouse-done-inside-4", 820, 379, "Interior view of the end wall and entrance"),
+    ("warehouse-done-inside-5", 640, 1386, "Looking along the warehouse to the open entrance"),
+    ("warehouse-done-inside-6", 640, 1386, "High-bay lights hung from the steel roof structure"),
+    ("warehouse-done-inside-7", 640, 1386, "Steel frames and translucent light sheets along the side wall"),
+]
 WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (stills from site videos, upscaled)
     ("warehouse-shutter-front", 820, 615, "The new warehouse entrance with the roller shutter door fitted and the green cladding complete"),
     ("warehouse-floodlights", 640, 853, "Floodlights installed on the corner of the new warehouse, with the green cladding and brick plinth complete"),
@@ -218,7 +235,7 @@ WAREHOUSE = [  # own photos: new warehouse, in progress since November 2026 (sti
     ("warehouse-paving", 640, 1138, "Paving outside the warehouse"),
 ]
 WH_CARD = ("warehouse-power-floating-dusk-sm.jpg", 640, 1138, "Power floating the new warehouse floor at dusk", "Industrial Warehouse Development, turnkey", "Client name withheld. Steel structure, power-floated floor, paving and electrical", "In progress")
-WH_WHERE = "Industrial Warehouse Development, in progress since November 2026"
+WH_WHERE = "Industrial Warehouse Development, November to December 2026"
 
 
 KITCHEN = [  # own photos: office kitchen refit (2026), completed in one week; client name withheld
@@ -330,14 +347,17 @@ def onsite_band():
   <div class="onsite-grid">
    <div class="reel"><video id="wh-video" muted playsinline loop controls preload="none" poster="img/warehouse-video-poster.jpg" aria-label="Progress video of the new warehouse"><source src="video/warehouse-progress.mp4" type="video/mp4"></video></div>
    <div class="onsite-text">
-    <span class="kicker">On site now: turnkey project</span>
+    <span class="kicker">Completed: turnkey project</span>
     <h2 id="wh-h">Industrial Warehouse Development</h2>
-    <p class="lead">Work started on 1 November 2026. The scope includes a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
-    <p>The progress video documents the work to date, from site clearance to the completed floor slab and paving. The roof sheeting, side cladding, roller shutter door and floodlights are now installed, and the building is nearing completion.</p>
+    <p class="lead">Work started on 1 November 2026 and the warehouse was completed in December 2026. The scope included a portal frame steel structure, a power-floated concrete floor inside the warehouse and paving outside.</p>
+    <p>The progress video documents the early stages, from site clearance to the completed floor slab and paving. The finished building has green roof sheeting and side cladding on a face-brick plinth, ventilation louvres, translucent light sheets, a roller shutter door, floodlights and a full electrical installation.</p>
     <p class="client-line"><b>Client:</b> name withheld at the client's request.</p>
     <ul class="jobs">{"".join(f"<li>{e(x)}</li>" for x in ["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor", "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, high-bay lighting and plug points", "Roller shutter door with access door", "External floodlights"])}</ul>
    </div>
   </div>
+  <div class="head" style="margin-top:56px"><h3>The finished warehouse</h3><p>Tap a photo to view it.</p></div>
+  {shots(WH_DONE, WH_WHERE)}
+  <div class="head" style="margin-top:56px"><h3>Progress photos</h3><p>From site clearance to the finished building.</p></div>
   {shots(WAREHOUSE, WH_WHERE)}
   {electrical_block()}
  </div>
@@ -930,10 +950,17 @@ WITHHELD = "Name withheld at the client's request"
 _pl = [x for x in PLASTIC if x[0] == "plastic-plant-11"] + [x for x in PLASTIC if x[0] != "plastic-plant-11"]  # sunset photo first = cover
 
 PROJECTS = [  # newest first. One entry per project: a cover card on projects.html and its own page, project-<slug>.html
-    dict(slug="new-warehouse", title="Industrial Warehouse Development", tag="New build", where="", when="November 2026 to now", client=WITHHELD, live=True,
-         cover=("warehouse-shutter-front-sm.jpg", 640, 480), alt="The new warehouse entrance with the roller shutter door fitted",
-         blurb="Turnkey construction of a new industrial warehouse: steel structure, power-floated floor, paving and electrical.", special="warehouse",
-         photos=WAREHOUSE + WH_ELECTRICAL),
+    dict(slug="new-warehouse", title="Industrial Warehouse Development", tag="New build", where="", when="November to December 2026", client=WITHHELD,
+         cover=("warehouse-done-front-sm.jpg", 820, 379), alt="The completed warehouse with green cladding, a face-brick plinth and new paving",
+         blurb="Turnkey construction of a new industrial warehouse, completed in December 2026: steel structure, power-floated floor, paving and electrical.",
+         text=["Construction of a new industrial warehouse, delivered as a turnkey project. Work started on 1 November 2026 and the building was completed in December 2026.",
+               "The warehouse is a portal frame steel structure with green roof sheeting and side cladding on a face-brick plinth, a power-floated concrete floor and paving outside. It has ventilation louvres, translucent light sheets, a roller shutter door, floodlights and a full electrical installation."],
+         scope=["Earthworks and levelling", "Foundations and boundary wall", "Compacted base and plastic under the slab", "Power-floated concrete floor",
+                "Portal frame steel structure", "Roof sheeting and side cladding", "Paving outside", "Electrical supply, distribution board, high-bay lighting and plug points",
+                "Roller shutter door with access door", "External floodlights"],
+         videos=[("warehouse-progress.mp4", "warehouse-video-poster.jpg", "Progress video of the new warehouse, from site clearance to the floor slab and paving", "Progress: site clearance to slab and paving", True),
+                 ("warehouse-electrical.mp4", "warehouse-electrical-poster.jpg", "Video of the warehouse electrical installation, with high-bay lights fixed to the steel structure", "Electrical installation", False)],
+         photos=WH_DONE + WAREHOUSE + WH_ELECTRICAL, cap=WH_WHERE),
     dict(slug="plastic-plant-extension", title="Plastic Plant Extension", tag="Extension", where="Gauteng", when="November 2025 to October 2026", client=WITHHELD,
          cover=("plastic-plant-11-sm.jpg", 820, 504), alt="Curved roof trusses lifted onto the first floor at sunset",
          blurb="A two-storey extension to a plastic manufacturing plant, with a curved steel roof.",
@@ -1046,7 +1073,7 @@ PROJECTS = [  # newest first. One entry per project: a cover card on projects.ht
          single=("new-house.jpg", "Modern double-storey house")),
 ]
 PROJECT_END = {  # for ordering: end month, or start month if still on site (YYYY-MM)
-    "new-warehouse": "2026-11", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
+    "new-warehouse": "2026-12", "levisons-thavhani-mall": "2026-12", "canopy-extension": "2026-12",
     "levisons-tubatse-crossing": "2026-11", "plastic-plant-extension": "2026-10", "industrial-silo-coating": "2026-10", "warehouse-renovation": "2026-06", "office-kitchen-refit": "2026-00",
     "rustenburg-masjid": "2025-00", "industrial-tank-farm": "2024-00", "prayer-room-crownmed": "2025-00", "masjidul-muslimeen": "2024-00",
     "benoni-primary-school": "2021-00", "willowmoore-secondary-school": "2020-00", "new-houses": "2019-00",
@@ -1131,9 +1158,12 @@ def project_page(i, p):
         if p.get("video"):
             vf, vp, va = p["video"]
             about += f"""<section class="band band--dark" aria-labelledby="vid-h"><div class="wrap"><div class="head"><h2 id="vid-h">Video</h2></div><div class="pvideo"><video muted playsinline controls preload="none" poster="img/{vp}" aria-label="{e(va)}"><source src="video/{vf}" type="video/mp4"></video></div></div></section>\n"""
+        if p.get("videos"):
+            cells = "".join(f'<figure class="pvideo-item"><div class="pvideo{" pvideo--tall" if tall else ""}"><video muted playsinline controls preload="none" poster="img/{vp}" aria-label="{e(va)}"><source src="video/{vf}" type="video/mp4"></video></div><figcaption>{e(vc)}</figcaption></figure>' for vf, vp, va, vc, tall in p["videos"])
+            about += f"""<section class="band band--dark" aria-labelledby="vid-h"><div class="wrap"><div class="head"><h2 id="vid-h">Videos</h2></div><div class="pvideos">{cells}</div></div></section>\n"""
         main = about + f"""<section class="band band--soft" aria-labelledby="ph-h"><div class="wrap"><div class="head"><h2 id="ph-h">Photos</h2><p>Tap a photo to view it.</p></div>{body_photos}{cmp_}</div></section>\n"""
     if p.get("special") == "warehouse":
-        main = f"""<section class="band"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new industrial warehouse, delivered as a turnkey project.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main
+        main = f"""<section class="band"><div class="wrap pgrid"><div class="ptext"><h2>About the project</h2><p>A new industrial warehouse, delivered as a turnkey project. Work started on 1 November 2026 and the building was completed in December 2026.</p></div><aside class="pfacts"><dl>{dl}</dl><a class="btn btn--yellow" href="{wa(wa_msg)}">{icon("wa")}WhatsApp Nawaaz</a></aside></div></section>\n""" + main
     hero = f"""<section class="phero" style="background-image:url('img/{f}')"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / {e(p['title'])}</p><span class="ptag ptag--live">{e(p['tag'])}</span><h1>{e(p['title'])}</h1><p class="lede">{e(p['blurb'])}</p></div></section>
 """
     nav = f"""<section class="pnav"><div class="wrap"><a href="projects.html">&larr; All projects</a><a href="{next_p['file']}">Next project: {e(next_p['title'])} &rarr;</a></div></section>
